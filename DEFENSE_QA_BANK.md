@@ -7,6 +7,130 @@
 
 ---
 
+# PHẦN CẬP NHẬT (ROUND 2) — ĐỌC PHẦN NÀY TRƯỚC
+
+Phần này thay thế các câu trả lời cũ ở phần AI/ML bên dưới khi chúng mâu thuẫn. Căn cứ: `experiments/round2/README.md` và `experiments/defense_followup/`. Các câu sinh học (Q10–Q13) để nguyên, chưa cập nhật theo yêu cầu.
+
+**Bảng số liệu nên dùng khi trả lời:**
+
+| Số | Giá trị | Nguồn |
+|---|---|---|
+| Headline TokenOSCAR 256×32 (BRCA / LUNG / COADREAD / Avg F1) | 89.93 / 97.34 / 89.26 / **92.18** | Table 5.1 |
+| Concat dmid 256, seed 42 / trung bình 3 seed | 91.44 / **90.56** | Table 5.3; `exp5` |
+| Concat khớp tham số (dmid 257), seed 42 / trung bình 3 seed | 89.19 / **90.66** | `round2/concat_matched_seeds.json` |
+| TokenOSCAR trung bình 3 seed | **91.83** | `exp5` |
+| Chọn T lồng nhau (inner-val, T ∈ {128, 256}) | **92.44** | `round2/nested_T_selection.json` |
+| T=128 cố định | 92.41 | `round2/t128_seed42.json` |
+| Permutation nhãn (kiểm tra rò rỉ) | F1 23.37 ± 4.88 | `round2/perm_brca.json` |
+| Weight decay 1e-2 / 1e-1 (BRCA) | 90.29 / 89.59 (mặc định 89.93) | `round2/wd_brca.json` |
+| Pathway không self-attention vs OmicToTokens không self-attention (3 seed) | 91.33 vs 89.92 (+1.42, p = 0.56) | `round2/round2_pathway_summary.json` |
+| Pathway có self-attention vs OmicToTokens có self-attention (3 seed) | 91.20 vs 91.84 (−0.64, p = 0.71). **Nhiễu, xem Q17** | `round2/round2_pathway_summary.json` |
+| Gom nhóm gen ngẫu nhiên vs sinh học (seed 42, all-3, không SA) | 91.36 vs 92.30 (+0.94, không có ý nghĩa thống kê) | `round2/round2_pathway_summary.json` |
+
+**Các câu trả lời cần thay thế trong phần cũ:**
+- "Cấu hình 256×32 được cố định trước" (Q5) → **bỏ**. Không chứng minh được; luận văn đã ghi là post-hoc.
+- "Concat 91.44 vượt cả 5 baseline, phần lớn margin đến từ encoder" (Q2) → thay bằng số trung bình 3 seed (xem Q2 mới).
+- "Weight decay / dropout là yếu tố điều chuẩn chủ lực" dựa trên sweep wd (Q1, Appendix B.9) → chỉ giữ phần dropout 0.0 vs 0.4 (88.70 vs 89.93).
+- "Gate phụ thuộc bệnh nhân, tỷ lệ > 0.5 khác theo subtype" (Q3) → diễn đạt lại (xem Q3 mới).
+- "Kiểm định KW p = 1e-68 là pseudo-replication" → **sai, bỏ**. Kiểm định đã tính trên trung bình theo bệnh nhân (n = 511).
+- Mọi số bảng cũ: Q&A dùng số bảng cũ (Table 5.2 = ablation, nay là 5.3; Table 5.4 = T×M, nay là 5.5; Table 5.6 = Enrichr, nay là 5.14). Dùng số bảng của PDF.
+
+---
+
+### Q1 (mới). Bottleneck d_mid=256 và 16.42M tham số có overfit không?
+
+**Trả lời ngắn:** Đúng là sau `OmicToTokens`, rank của `Z_i` bị chặn bởi d_mid = 256. Nhưng các thí nghiệm cho thấy bottleneck này không phải điểm yếu:
+- Token không suy biến: effective rank 28.6–31.4 trên 32 (Exp 7a).
+- Tách chunk kiểu ViT làm giảm mạnh: −7.55 F1 (64×32) đến −27.01 F1 (256×32) (Exp 7c).
+- Mở rộng d_mid lên 512 (gấp đôi tham số, 32.7M) làm giảm −1.36 Avg F1 (Exp 8). Dấu hiệu overfit.
+- Ở cùng ngân sách tham số, TokenOSCAR vẫn đứng đầu: 92.18 so với mRNA-only matched 91.43 và 1×128 matched 91.03 (Exp 11, seed 42).
+- Regularization thật sự là dropout: 0.0 làm giảm −1.23 F1 (88.70 so với 89.93). Weight decay không đóng góp rõ (±0.4).
+
+**Thừa nhận:** 16.42M tham số trên N = 511 là lớn. Dropout và early stopping đang giữ cho mô hình không overfit, nhưng chưa có bằng chứng định lượng về số tham số hiệu dụng.
+
+### Q2 (mới). Attention có đóng góp không? Concat 91.44 có đáng tin không?
+
+**Trả lời ngắn:** Con số 91.44 là seed 42 của Concat dmid 256, và seed này thuận lợi nhất (seed 123: 89.59; seed 2024: 90.63). Trung bình 3 seed:
+- TokenOSCAR: **91.83**
+- Concat dmid 256: **90.56**
+- Concat khớp tham số (dmid 257): **90.66**
+
+Cross/self-attention đóng góp khoảng **1.2 điểm F1** so với Concat khớp tham số (trung bình 3 seed). Kiểm định Nadeau–Bengio cho từng cohort có p = 0.31 (BRCA), 0.34 (LUNG), 0.73 (COADREAD), nên đây là kết quả mô tả, không phải khẳng định thống kê.
+
+**Concat đã vượt baseline chưa?** Trung bình 3 seed, Concat khớp tham số (90.66) vượt MoXGATE (89.64) khoảng 1 điểm. Không nên nói "phần lớn margin đến từ encoder" như trước; chỉ nên nói biên độ với baseline ngoài nhỏ hơn con số 91.44 gợi ý.
+
+### Q3 (mới). Gate có chết quanh 0.5 không? Đại số F = Z + α⊙Δ có đúng không?
+
+**Đại số:** Đúng. Với `H = Z + Δ`, `F = α⊙H + (1−α)⊙Z = Z + α⊙Δ`. Nên nói gate là **residual scaling phụ thuộc đầu vào**, không phải "bỏ Z khi α → 1".
+
+**Gate có chết không?** Không hoàn toàn, nhưng diễn đạt cần chính xác hơn:
+- Trung bình theo bệnh nhân: mRNA 0.502, Proteomics 0.521, self 0.771. Ở cấp bệnh nhân gần như hằng số.
+- Khác biệt theo subtype có ý nghĩa thống kê (KW p = 1.1e-68 cho Proteomics) nhưng nhỏ: Basal 0.513, LumA 0.526, khoảng 1 điểm phần trăm.
+- Phân rã phương sai ở cấp tọa độ (trung bình 5 checkpoint BRCA, `round2/README.md` mục 5b): cross vào mRNA 58.9% là mặt nạ cố định theo vị trí, cross vào Proteomics 48.7%, self gate 46.0%. Phần còn lại là tương tác bệnh nhân × tọa độ (41–50%). Hiệu ứng chính theo bệnh nhân ≈ 0 với cross gate (0.2–0.9%).
+- Chỉ kiểm tra trên BRCA. Chưa kiểm chứng trên LUNG và COADREAD.
+- Đối chứng gate cố định (Exp 2): fixed α = 0.5 đạt 90.87 so với learned 92.18 (seed 42, trung bình 3 cohort).
+
+**Cách trả lời:** "Gate có thành phần phụ thuộc đầu vào, chiếm khoảng một nửa phương sai ở cấp tọa độ, nhưng độ lớn theo bệnh nhân nhỏ. Điều này cho thấy learned gate khác với fixed gate, nhưng không nên mô tả nó là bộ chọn bệnh nhân mạnh."
+
+### Q4 (mới). Dùng Z_T thay vì F_T ở bước 2, và e_i + P có dư thừa không?
+
+- **Z_T vs F_T:** Đã thử (Exp 3): chained F_T đạt 91.36 so với Z_T 92.18 (seed 42, 3 cohort). **Chỉ một seed**, chênh lệch 0.82, chưa có kiểm định. Trả lời: "Đây là kết quả một seed; chưa kiểm định nhiều seed."
+- **e_i + P:** Thừa nhận: cả hai đều là offset học được, có thể gộp thành một bảng tham số. Giữ tách biệt là lựa chọn tham số hóa, chưa được thử nghiệm riêng.
+
+### Q5 (cập nhật). Vì sao mặc định 256×32 khi 128×32 cũng tốt?
+
+Trả lời đúng: **không có bằng chứng 256 là tối ưu**. Kết quả lồng nhau:
+- Chọn T bằng inner-val: **92.44**
+- Cố định 256: 92.18
+- Cố định 128: 92.41 (với 3.2M tham số ít hơn)
+
+Chênh lệch nằm trong nhiễu. Phương án trung thực là giữ 256 làm mặc định đã báo cáo, và nêu 128 là cấu hình tiết kiệm tương đương. **Không** nói "cố định trước".
+
+### Q6 (cập nhật, phần ML). Baseline tuyến tính và single-omic
+
+- L2-LogReg mRNA-only: 91.47 Avg F1; TokenOSCAR: 92.18. Chênh lệch chỉ **0.71**, dưới độ lệch chuẩn fold. Nên nói rõ điều này.
+- mRNA-only MLP (cùng bottleneck): 90.80.
+- Bỏ 50 gen PAM50 khỏi mRNA (BRCA): TokenOSCAR 88.02 so với mRNA-only MLP 87.57 (+0.45, trong nhiễu).
+
+Trả lời: multi-omic có lợi nhỏ so với mRNA-only tuyến tính; lợi ích lớn hơn đến từ bottleneck token và cách huấn luyện. Phần label circularity (PAM50/CMS) là vấn đề sinh học, để nguyên.
+
+### Q7 (cập nhật). Thứ tự sinh học có đúng không? (thuần kiến trúc)
+
+- Synthetic XOR-chain với readout đối xứng: cả hai chiều đều đạt **100%** (Exp 12). Kiến trúc không phân biệt được hướng khi readout đối xứng.
+- Trên TCGA (45 fold): Biological **91.83** so với Reverse **91.77**; không khác biệt.
+
+Trả lời: không xác nhận, cũng không bác bỏ giả thuyết hướng. Kiến trúc hiện tại không đủ để xác định hướng. Đây là điểm mạnh về phương pháp: đã kiểm tra bằng đối chứng tổng hợp.
+
+### Q8 (cập nhật). Single seed và kiểm định thống kê
+
+- Có 3 seed cho TokenOSCAR, Concat, Reverse, mRNA-only (45 fold).
+- Nadeau–Bengio: không cặp nào p < 0.05 ở từng cohort.
+- Hai điểm cần nói thẳng: (1) 15 cặp không độc lập vì 3 seed chia cùng 5 partition, nên p-value thực tế lớn hơn; (2) std trong luận văn là độ lệch chuẩn quần thể (ddof = 0), sample SD lớn hơn khoảng 12%.
+
+### Q9 (cập nhật). Chọn epoch trên inner-val nhỏ và số bước gradient
+
+- Inner-val COADREAD khoảng 35 mẫu: đúng là nhiễu. Độ lệch chuẩn fold lớn trên COADREAD (đúng với phương sai quan sát được).
+- Early stopping không làm tăng F1 trung bình trên test: không có early stopping 90.62 so với 89.93. Lợi ích là giảm phương sai (2.15 so với 2.70).
+- Số bước gradient khi retrain (100% train so với 80%): **chưa kiểm chứng**. Nếu bị hỏi, nêu là hạn chế và đề xuất thử quy đổi theo số bước.
+
+### Q17 (mới, Round 2). Pathway prior có thật sự giúp không? Có phải nhờ sinh học?
+
+**Trả lời ngắn:** Chưa đủ bằng chứng để khẳng định. Kết quả là một kết quả "null có chỗ nhỉnh":
+- Khi **không có self-attention**, encoder pathway (gom nhóm gen theo Pathformer, 1,497 pathway) đạt 91.33 so với OmicToTokens không self-attention 89.92: +1.42, thắng ở cả 3 seed (+1.5, +2.1, +0.6), nhưng p = 0.56. Cấu hình này có 27.6M tham số so với 16.4M.
+- Khi **có self-attention**, pathway không giúp: 91.20 so với 91.84 (−0.64, p = 0.71).
+- **Đối chứng gom nhóm ngẫu nhiên** (giữ kích thước, số cạnh, độ phủ và bậc của từng gen, chỉ hoán vị danh tính gen; seed 42, 2 lần hoán vị): 91.36, so với 92.30 của gom nhóm sinh học (+0.94, p = 0.72 và 0.28). Chưa đủ để kết luận lợi ích đến từ cấu trúc thưa; chỉ là gợi ý.
+
+**Cảnh báo cần nói thẳng:** các cấu hình pathway có self-attention **không tất định** trên GPU này. Cùng seed, cùng fold 1 BRCA, pathway full cho 91.33 và 92.17 ở hai lần chạy; Hallmark cho 86.37 và 90.13. Vì vậy các chênh lệch dưới ~2 F1 với cấu hình này không đáng tin. Cần cố định determinism rồi chạy lại trước khi đưa các số này vào bảo vệ.
+
+**Cách trả lời:** "Đây là phần khám phá. Em không tuyên bố pathway biology giúp hay không giúp. Kết quả ổn định nhất là bỏ self-attention thì pathway nhỉnh hơn khoảng 1.4 điểm, không có ý nghĩa thống kê."
+
+### Q14–Q16 (ghi chú)
+
+- Q14 (tính mới so với CrossAttOmics, DoGMA): các số liệu và trích dẫn 2025–2026 **chưa được xác minh**. Trước khi bảo vệ cần mở lại từng bài.
+- Q16 (external validation, missing omics): thừa nhận là giới hạn; không có thí nghiệm mới.
+
+---
+
 ## MỤC LỤC NHANH — 16 CÂU HỎI "CHÍ MẠNG" THEO 5 NHÓM HỘI ĐỒNG
 
 | Nhóm | Vai trò phản biện | Các đòn tấn công chính |
