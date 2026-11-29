@@ -161,6 +161,10 @@ class TokenCrossAttention(nn.Module):
                 weights = _sparsemax(scores, dim=-1)
             elif self.attn_type == "sinkhorn":
                 weights = _sinkhorn(scores, n_iters=5)
+            elif self.attn_type == "uniform":
+                weights = torch.full(
+                    (B, H, Tq, Tk), 1.0 / float(Tk), device=q.device, dtype=q.dtype
+                )
             else:
                 raise ValueError(f"Unknown attn_type: {self.attn_type}")
             weights = self.attn_drop(weights)

@@ -27,6 +27,10 @@ def set_seed(seed: int) -> None:
 def configure_runtime() -> None:
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
+    # Opt-in (OSCAR_DETERMINISTIC=1): CUDA index_add_ (used by the pathway bottleneck) uses float atomics
+    # and is not run-to-run reproducible. Needs CUBLAS_WORKSPACE_CONFIG set before CUDA init.
+    if os.environ.get("OSCAR_DETERMINISTIC") == "1":
+        torch.use_deterministic_algorithms(True)
     if torch.cuda.is_available():
         torch.backends.cuda.enable_flash_sdp(False)
         torch.backends.cuda.enable_mem_efficient_sdp(False)
