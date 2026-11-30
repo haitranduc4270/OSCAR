@@ -67,6 +67,15 @@ VARIANTS: dict[str, dict] = {
         "use_self_attention": True,
         "cross_order": ("CNV", "mRNA", "Proteomics"),
     },
+    "no_cross_attn_pos": {
+        "label": "Without cross-attention (self-attn + pos_embed)",
+        "use_cross_attention": False,
+        "use_gated_fusion": False,
+        "use_self_attention": True,
+        "use_self_gate": False,
+        "use_pos_embed": True,
+        "cross_order": ("CNV", "mRNA", "Proteomics"),
+    },
     "no_cross_self_gate": {
         "label": "Without cross-attention (self-attn + gate)",
         "use_cross_attention": False,
