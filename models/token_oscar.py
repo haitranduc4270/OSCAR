@@ -265,6 +265,7 @@ class TokenOSCARModel(BaseLightningModel):
         edge_tau: float = 1.0,
         edge_cascade_steps: int = 1,
         readout_omic: str | None = None,
+        stage3_causal_mask: bool = False,
     ):
         super().__init__(num_classes=num_classes, lr=lr, weight_decay=weight_decay)
         if token_dim % n_heads != 0:
@@ -273,6 +274,8 @@ class TokenOSCARModel(BaseLightningModel):
             raise ValueError("use_self_gate requires use_self_attention=True")
         if use_pos_embed and not use_self_attention:
             raise ValueError("use_pos_embed requires use_self_attention=True")
+        if stage3_causal_mask and not use_self_attention:
+            raise ValueError("stage3_causal_mask requires use_self_attention=True")
         if learnable_edges and fixed_edge_weights is not None:
             raise ValueError("Cannot set both learnable_edges=True and fixed_edge_weights")
 
@@ -283,6 +286,7 @@ class TokenOSCARModel(BaseLightningModel):
         self.use_self_attention = use_self_attention
         self.use_self_gate = use_self_gate
         self.use_pos_embed = use_pos_embed
+        self.stage3_causal_mask = stage3_causal_mask
         self.cross_order = tuple(cross_order)
         self.learnable_edges = learnable_edges
         self.use_weighted_edges = learnable_edges or (fixed_edge_weights is not None)
@@ -460,6 +464,14 @@ class TokenOSCARModel(BaseLightningModel):
             if self.use_self_gate:
                 # Token-wise gated residual on the self-attention output (same form as cross-attn gate).
                 self.self_gate = TokenGatedFusion(token_dim, token_dim * 2, dropout, fixed_gate_value=fixed_gate_value)
+            if self.stage3_causal_mask:
+                self.register_buffer(
+                    "stage3_attn_mask",
+                    self._build_stage3_causal_mask(),
+                    persistent=False,
+                )
+            else:
+                self.stage3_attn_mask = None
             clf_in_dim = token_dim
         else:
             if self.readout_omic is not None:
@@ -473,6 +485,31 @@ class TokenOSCARModel(BaseLightningModel):
             nn.Dropout(dropout),
             nn.Linear(fusion_hidden, num_classes),
         )
+
+    def _build_stage3_causal_mask(self) -> torch.Tensor:
+        """Build (S, S) bool mask (True = blocked) for Stage 3 self-attention.
+
+        Allows each omic to attend within itself and to upstream omics in `self.cross_order`,
+        and allows [CLS] (index 0) to attend to all tokens. Omic tokens do not attend to [CLS]
+        to prevent reverse-direction leakage across encoder layers.
+        """
+        slices: dict[str, slice] = {}
+        offset = 1
+        for name in self.valid_omics:
+            n_tok = self.num_tokens_map[name]
+            slices[name] = slice(offset, offset + n_tok)
+            offset += n_tok
+        seq_len = offset
+
+        mask = torch.ones((seq_len, seq_len), dtype=torch.bool)
+        mask[0, :] = False  # [CLS] attends to all tokens (including itself)
+
+        rank = {name: idx for idx, name in enumerate(self.cross_order)}
+        for q_name in self.valid_omics:
+            for k_name in self.valid_omics:
+                if rank[k_name] <= rank[q_name]:
+                    mask[slices[q_name], slices[k_name]] = False
+        return mask
 
     def set_edge_temperature(self, tau: float) -> None:
         self.edge_tau = float(tau)
@@ -555,7 +592,7 @@ class TokenOSCARModel(BaseLightningModel):
             all_tokens = torch.cat([cls, *seq], dim=1)  # (B, 1 + 3*T, M)
             if self.use_pos_embed:
                 all_tokens = all_tokens + self.pos_embed
-            fused_seq = self.fusion(all_tokens)
+            fused_seq = self.fusion(all_tokens, mask=self.stage3_attn_mask)
             if self.use_self_gate:
                 fused_seq = self.self_gate(all_tokens, fused_seq)
             fused = fused_seq[:, 0]  # CLS token: (B, M)
