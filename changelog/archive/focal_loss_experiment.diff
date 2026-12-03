@@ -1,0 +1,84 @@
+diff --git a/models/self_attn_fusion.py b/models/self_attn_fusion.py
+index 20b2358..2b66d7a 100644
+--- a/models/self_attn_fusion.py
++++ b/models/self_attn_fusion.py
+@@ -252,6 +252,8 @@ class SelfAttentionFusionModel(BaseLightningModel):
+         use_original_for_proteomics: bool = True,
+         use_gated_fusion: bool = False,
+         gated_fusion_hidden: int = 128,
++        use_focal_loss: bool = False,
++        focal_gamma: float = 2.0,
+     ):
+         super().__init__(num_classes=num_classes, lr=lr, weight_decay=weight_decay)
+ 
+@@ -261,6 +263,14 @@ class SelfAttentionFusionModel(BaseLightningModel):
+         self.use_cross_attention = use_cross_attention
+         self.use_original_for_proteomics = use_original_for_proteomics
+         self.use_gated_fusion = use_gated_fusion
++        self.use_focal_loss = use_focal_loss
++        self.focal_gamma = focal_gamma
++        if use_focal_loss:
++            from .moxgate import FocalLoss
++
++            self.focal_loss = FocalLoss(gamma=focal_gamma)
++        else:
++            self.focal_loss = None
+ 
+         # Per-omic encoders (no reconstruction / decoder)
+         self.encoders = nn.ModuleDict(
+@@ -376,6 +386,28 @@ class SelfAttentionFusionModel(BaseLightningModel):
+         logits = self.classifier(fused)
+         return logits
+ 
+-    # Use default training/validation logic from BaseLightningModel
++    def _compute_loss(self, logits, y):
++        if self.use_focal_loss and self.focal_loss is not None:
++            return self.focal_loss(logits, y)
++        return F.cross_entropy(logits, y)
++
++    def training_step(self, batch, batch_idx):
++        logits = self.forward(batch)
++        y = batch["label"]
++        loss = self._compute_loss(logits, y)
++        self.train_acc(logits, y)
++        self.log("train_loss", loss, on_step=False, on_epoch=True)
++        self.log("train_acc", self.train_acc, on_step=False, on_epoch=True)
++        return loss
++
++    def validation_step(self, batch, batch_idx):
++        logits = self.forward(batch)
++        y = batch["label"]
++        loss = self._compute_loss(logits, y)
++        self.val_acc(logits, y)
++        self.val_f1(logits, y)
++        self.log("val_loss", loss, on_step=False, on_epoch=True, prog_bar=True)
++        self.log("val_acc", self.val_acc, on_step=False, on_epoch=True, prog_bar=True)
++        self.log("val_f1", self.val_f1, on_step=False, on_epoch=True, prog_bar=True)
+ 
+ 
+diff --git a/train_oscar_matched.py b/train_oscar_matched.py
+index 0c18835..de63576 100644
+--- a/train_oscar_matched.py
++++ b/train_oscar_matched.py
+@@ -83,6 +83,8 @@ def build_oscar(oscar_cfg: dict, dims: dict[str, int]) -> SelfAttentionFusionMod
+         use_original_for_proteomics=bool(model_cfg["use_original_for_proteomics"]),
+         use_gated_fusion=bool(model_cfg["use_gated_fusion"]),
+         gated_fusion_hidden=int(model_cfg["gated_fusion_hidden"]),
++        use_focal_loss=bool(model_cfg.get("use_focal_loss", False)),
++        focal_gamma=float(model_cfg.get("focal_gamma", 2.0)),
+     )
+ 
+ 
+@@ -98,7 +100,11 @@ def run_epoch(model, loader, optimizer, device) -> float:
+         }
+         y = y.to(device)
+         optimizer.zero_grad(set_to_none=True)
+-        loss = F.cross_entropy(model(batch), y)
++        logits = model(batch)
++        if hasattr(model, "_compute_loss"):
++            loss = model._compute_loss(logits, y)
++        else:
++            loss = F.cross_entropy(logits, y)
+         loss.backward()
+         optimizer.step()
+         total += float(loss.item()) * y.shape[0]
