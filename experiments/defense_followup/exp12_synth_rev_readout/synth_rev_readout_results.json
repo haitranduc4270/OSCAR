@@ -1,0 +1,1002 @@
+{
+  "seeds": [
+    42,
+    123,
+    2024,
+    7,
+    99
+  ],
+  "max_epochs": 70,
+  "settings": {
+    "S1_control_rev_2edge_prot_readout": {
+      "desc": "Original Exp 9: Reverse (Prot->mRNA->CNV), 2-step, readout_omic='Proteomics'",
+      "elapsed_sec": 40.6,
+      "summary": {
+        "f1_macro_mean": 0.24100639864762438,
+        "f1_macro_std": 0.032175609275332535,
+        "accuracy_mean": 0.24375,
+        "accuracy_std": 0.03087272258807117,
+        "f1_per_class_mean": [
+          0.2334712201378868,
+          0.27114248620577736,
+          0.23991792438253418,
+          0.21949396386429926
+        ]
+      },
+      "folds": [
+        {
+          "seed": 42,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 4.383888626098633,
+            "accuracy": 0.28125,
+            "f1_macro": 0.2801980913823019,
+            "f1_per_class": [
+              0.2571428571428571,
+              0.28846153846153844,
+              0.2894736842105263,
+              0.2857142857142857
+            ],
+            "support": [
+              30,
+              47,
+              36,
+              47
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 123,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 4.6813499450683596,
+            "accuracy": 0.1875,
+            "f1_macro": 0.18223504890171557,
+            "f1_per_class": [
+              0.12345679012345678,
+              0.2,
+              0.14285714285714285,
+              0.26262626262626265
+            ],
+            "support": [
+              49,
+              31,
+              34,
+              46
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 2024,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 4.068028450012207,
+            "accuracy": 0.25625,
+            "f1_macro": 0.25152292152292155,
+            "f1_per_class": [
+              0.18181818181818182,
+              0.28205128205128205,
+              0.35555555555555557,
+              0.18666666666666668
+            ],
+            "support": [
+              38,
+              42,
+              40,
+              40
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 7,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 4.069663333892822,
+            "accuracy": 0.24375,
+            "f1_macro": 0.24137735414639877,
+            "f1_per_class": [
+              0.2716049382716049,
+              0.35443037974683544,
+              0.22988505747126436,
+              0.1095890410958904
+            ],
+            "support": [
+              38,
+              38,
+              49,
+              35
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 99,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 4.121435642242432,
+            "accuracy": 0.25,
+            "f1_macro": 0.2496985772847842,
+            "f1_per_class": [
+              0.3333333333333333,
+              0.23076923076923078,
+              0.18181818181818182,
+              0.25287356321839083
+            ],
+            "support": [
+              48,
+              36,
+              42,
+              34
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        }
+      ]
+    },
+    "S1_control_rev_2edge_sym_readout": {
+      "desc": "Reverse (Prot->mRNA->CNV), 2-step, symmetric concat [CNV, mRNA, Prot] readout",
+      "elapsed_sec": 47.5,
+      "summary": {
+        "f1_macro_mean": 1.0,
+        "f1_macro_std": 0.0,
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "f1_per_class_mean": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "folds": [
+        {
+          "seed": 42,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 1.9348174464539625e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              30,
+              47,
+              36,
+              47
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 123,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 1.966185591300018e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              49,
+              31,
+              34,
+              46
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 2024,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 1.5876303223194554e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              38,
+              42,
+              40,
+              40
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 7,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 2.534278937673662e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              38,
+              38,
+              49,
+              35
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 99,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 3.582688586902805e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              48,
+              36,
+              42,
+              34
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        }
+      ]
+    },
+    "S1_control_rev_2edge_1step_sym": {
+      "desc": "Reverse (Prot->mRNA->CNV), 1-step, symmetric concat [CNV, mRNA, Prot] readout",
+      "elapsed_sec": 27.3,
+      "summary": {
+        "f1_macro_mean": 1.0,
+        "f1_macro_std": 0.0,
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "f1_per_class_mean": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "folds": [
+        {
+          "seed": 42,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 2.8123990341555326e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              30,
+              47,
+              36,
+              47
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 123,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 2.540758468967397e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              49,
+              31,
+              34,
+              46
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 2024,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 2.5441141406190582e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              38,
+              42,
+              40,
+              40
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 7,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 1.908967169583775e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              38,
+              38,
+              49,
+              35
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 99,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 2.676055664778687e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              48,
+              36,
+              42,
+              34
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        }
+      ]
+    },
+    "S1_control_rev_2edge_cnv_readout": {
+      "desc": "Reverse (Prot->mRNA->CNV), 2-step, reverse-terminal readout_omic='CNV'",
+      "elapsed_sec": 45.2,
+      "summary": {
+        "f1_macro_mean": 1.0,
+        "f1_macro_std": 0.0,
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "f1_per_class_mean": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "folds": [
+        {
+          "seed": 42,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 8.257538138423115e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              30,
+              47,
+              36,
+              47
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 123,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 5.7488284073770044e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              49,
+              31,
+              34,
+              46
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 2024,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 8.50226730108261e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              38,
+              42,
+              40,
+              40
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 7,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 7.551440212409944e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              38,
+              38,
+              49,
+              35
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 99,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 6.217278714757413e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              48,
+              36,
+              42,
+              34
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 0.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 1.0,
+            "mRNA->Proteomics": 0.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 1.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        }
+      ]
+    },
+    "S1_control_bio_2edge_sym_readout": {
+      "desc": "Forward Bio (CNV->mRNA->Prot), 2-step, symmetric concat [CNV, mRNA, Prot] readout",
+      "elapsed_sec": 62.3,
+      "summary": {
+        "f1_macro_mean": 1.0,
+        "f1_macro_std": 0.0,
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "f1_per_class_mean": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "folds": [
+        {
+          "seed": 42,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 1.5971652101143263e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              30,
+              47,
+              36,
+              47
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 1.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 0.0,
+            "mRNA->Proteomics": 1.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 0.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 123,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 3.1112362194107845e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              49,
+              31,
+              34,
+              46
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 1.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 0.0,
+            "mRNA->Proteomics": 1.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 0.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 2024,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 2.510585545678623e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              38,
+              42,
+              40,
+              40
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 1.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 0.0,
+            "mRNA->Proteomics": 1.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 0.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 7,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 2.374765281274449e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              38,
+              38,
+              49,
+              35
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 1.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 0.0,
+            "mRNA->Proteomics": 1.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 0.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        },
+        {
+          "seed": 99,
+          "n_inner_train": 512,
+          "n_inner_val": 128,
+          "n_retrain": 640,
+          "n_test": 160,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": null,
+          "test": {
+            "loss": 2.313077129656449e-05,
+            "accuracy": 1.0,
+            "f1_macro": 1.0,
+            "f1_per_class": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "support": [
+              48,
+              36,
+              42,
+              34
+            ]
+          },
+          "edge_gates": {
+            "CNV->mRNA": 1.0,
+            "CNV->Proteomics": 0.0,
+            "mRNA->CNV": 0.0,
+            "mRNA->Proteomics": 1.0,
+            "Proteomics->CNV": 0.0,
+            "Proteomics->mRNA": 0.0
+          },
+          "edge_logits": null,
+          "acyclicity": 0.0
+        }
+      ]
+    }
+  }
+}

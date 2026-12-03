@@ -1,0 +1,529 @@
+{
+  "configs": {
+    "pathway_nosa": {
+      "per_seed_avgF1": {
+        "42": 92.3,
+        "123": 91.27,
+        "2024": 90.42
+      },
+      "mean_over_3_seeds": 91.33,
+      "per_cohort_3seed_mean": {
+        "BRCA": 88.81,
+        "LUNG": 96.46,
+        "COADREAD": 88.72
+      }
+    },
+    "pathway_full": {
+      "per_seed_avgF1": {
+        "42": 91.52,
+        "123": 90.76,
+        "2024": 91.31
+      },
+      "mean_over_3_seeds": 91.2,
+      "per_cohort_3seed_mean": {
+        "BRCA": 87.97,
+        "LUNG": 96.07,
+        "COADREAD": 89.55
+      }
+    },
+    "pathway_concat": {
+      "per_seed_avgF1": {
+        "42": 90.17,
+        "123": 90.78,
+        "2024": 88.7
+      },
+      "mean_over_3_seeds": 89.88,
+      "per_cohort_3seed_mean": {
+        "BRCA": 86.56,
+        "LUNG": 96.36,
+        "COADREAD": 86.74
+      }
+    },
+    "unconstrained_nosa": {
+      "per_seed_avgF1": {
+        "42": 90.8,
+        "123": 89.16,
+        "2024": 89.79
+      },
+      "mean_over_3_seeds": 89.92,
+      "per_cohort_3seed_mean": {
+        "BRCA": 87.03,
+        "LUNG": 95.87,
+        "COADREAD": 86.85
+      }
+    },
+    "unconstrained_full": {
+      "per_seed_avgF1": {
+        "42": 92.18,
+        "123": 91.03,
+        "2024": 92.3
+      },
+      "mean_over_3_seeds": 91.84,
+      "per_cohort_3seed_mean": {
+        "BRCA": 89.84,
+        "LUNG": 96.66,
+        "COADREAD": 89.0
+      }
+    },
+    "unconstrained_concat": {
+      "per_seed_avgF1": {
+        "42": 91.44,
+        "123": 89.59,
+        "2024": 90.63
+      },
+      "mean_over_3_seeds": 90.55,
+      "per_cohort_3seed_mean": {
+        "BRCA": 87.01,
+        "LUNG": 95.73,
+        "COADREAD": 88.93
+      }
+    }
+  },
+  "paired_tests_3seed": {
+    "pathway_nosa_minus_unconstrained_nosa": {
+      "all_45": {
+        "n_pairs": 45,
+        "mean_diff": 1.415,
+        "t": 0.594,
+        "p": 0.5552,
+        "ci95": [
+          -3.381,
+          6.21
+        ]
+      },
+      "per_cohort": {
+        "BRCA": {
+          "n_pairs": 15,
+          "mean_diff": 1.786,
+          "t": 1.338,
+          "p": 0.2022,
+          "ci95": [
+            -1.076,
+            4.647
+          ]
+        },
+        "LUNG": {
+          "n_pairs": 15,
+          "mean_diff": 0.595,
+          "t": 1.393,
+          "p": 0.1853,
+          "ci95": [
+            -0.321,
+            1.512
+          ]
+        },
+        "COADREAD": {
+          "n_pairs": 15,
+          "mean_diff": 1.863,
+          "t": 0.434,
+          "p": 0.6707,
+          "ci95": [
+            -7.336,
+            11.061
+          ]
+        }
+      }
+    },
+    "pathway_full_minus_unconstrained_full": {
+      "all_45": {
+        "n_pairs": 45,
+        "mean_diff": -0.637,
+        "t": -0.38,
+        "p": 0.7057,
+        "ci95": [
+          -4.016,
+          2.742
+        ]
+      },
+      "per_cohort": {
+        "BRCA": {
+          "n_pairs": 15,
+          "mean_diff": -1.871,
+          "t": -1.317,
+          "p": 0.2091,
+          "ci95": [
+            -4.918,
+            1.176
+          ]
+        },
+        "LUNG": {
+          "n_pairs": 15,
+          "mean_diff": -0.585,
+          "t": -0.499,
+          "p": 0.6257,
+          "ci95": [
+            -3.099,
+            1.929
+          ]
+        },
+        "COADREAD": {
+          "n_pairs": 15,
+          "mean_diff": 0.544,
+          "t": 0.224,
+          "p": 0.826,
+          "ci95": [
+            -4.663,
+            5.751
+          ]
+        }
+      }
+    },
+    "pathway_nosa_minus_pathway_concat": {
+      "all_45": {
+        "n_pairs": 45,
+        "mean_diff": 1.444,
+        "t": 0.917,
+        "p": 0.3643,
+        "ci95": [
+          -1.73,
+          4.618
+        ]
+      },
+      "per_cohort": {
+        "BRCA": {
+          "n_pairs": 15,
+          "mean_diff": 2.257,
+          "t": 1.72,
+          "p": 0.1074,
+          "ci95": [
+            -0.557,
+            5.07
+          ]
+        },
+        "LUNG": {
+          "n_pairs": 15,
+          "mean_diff": 0.097,
+          "t": 0.254,
+          "p": 0.8035,
+          "ci95": [
+            -0.721,
+            0.914
+          ]
+        },
+        "COADREAD": {
+          "n_pairs": 15,
+          "mean_diff": 1.978,
+          "t": 0.79,
+          "p": 0.4425,
+          "ci95": [
+            -3.391,
+            7.347
+          ]
+        }
+      }
+    },
+    "pathway_full_minus_pathway_concat": {
+      "all_45": {
+        "n_pairs": 45,
+        "mean_diff": 1.31,
+        "t": 0.567,
+        "p": 0.5736,
+        "ci95": [
+          -3.348,
+          5.969
+        ]
+      },
+      "per_cohort": {
+        "BRCA": {
+          "n_pairs": 15,
+          "mean_diff": 1.413,
+          "t": 0.683,
+          "p": 0.506,
+          "ci95": [
+            -3.026,
+            5.852
+          ]
+        },
+        "LUNG": {
+          "n_pairs": 15,
+          "mean_diff": -0.292,
+          "t": -0.376,
+          "p": 0.7122,
+          "ci95": [
+            -1.958,
+            1.373
+          ]
+        },
+        "COADREAD": {
+          "n_pairs": 15,
+          "mean_diff": 2.811,
+          "t": 0.779,
+          "p": 0.4487,
+          "ci95": [
+            -4.924,
+            10.546
+          ]
+        }
+      }
+    },
+    "pathway_full_minus_pathway_nosa (self-attn effect, pathway)": {
+      "all_45": {
+        "n_pairs": 45,
+        "mean_diff": -0.133,
+        "t": -0.062,
+        "p": 0.9512,
+        "ci95": [
+          -4.506,
+          4.239
+        ]
+      },
+      "per_cohort": {
+        "BRCA": {
+          "n_pairs": 15,
+          "mean_diff": -0.844,
+          "t": -0.61,
+          "p": 0.5517,
+          "ci95": [
+            -3.812,
+            2.124
+          ]
+        },
+        "LUNG": {
+          "n_pairs": 15,
+          "mean_diff": -0.389,
+          "t": -0.521,
+          "p": 0.6103,
+          "ci95": [
+            -1.99,
+            1.212
+          ]
+        },
+        "COADREAD": {
+          "n_pairs": 15,
+          "mean_diff": 0.832,
+          "t": 0.221,
+          "p": 0.8285,
+          "ci95": [
+            -7.257,
+            8.922
+          ]
+        }
+      }
+    },
+    "unconstrained_full_minus_unconstrained_nosa (self-attn effect, unconstrained)": {
+      "all_45": {
+        "n_pairs": 45,
+        "mean_diff": 1.918,
+        "t": 0.984,
+        "p": 0.3305,
+        "ci95": [
+          -2.011,
+          5.848
+        ]
+      },
+      "per_cohort": {
+        "BRCA": {
+          "n_pairs": 15,
+          "mean_diff": 2.813,
+          "t": 2.083,
+          "p": 0.0561,
+          "ci95": [
+            -0.084,
+            5.709
+          ]
+        },
+        "LUNG": {
+          "n_pairs": 15,
+          "mean_diff": 0.791,
+          "t": 0.736,
+          "p": 0.4737,
+          "ci95": [
+            -1.513,
+            3.095
+          ]
+        },
+        "COADREAD": {
+          "n_pairs": 15,
+          "mean_diff": 2.151,
+          "t": 0.674,
+          "p": 0.5115,
+          "ci95": [
+            -4.698,
+            9.0
+          ]
+        }
+      }
+    },
+    "unconstrained_full_minus_unconstrained_concat": {
+      "all_45": {
+        "n_pairs": 45,
+        "mean_diff": 1.277,
+        "t": 0.646,
+        "p": 0.5214,
+        "ci95": [
+          -2.704,
+          5.258
+        ]
+      },
+      "per_cohort": {
+        "BRCA": {
+          "n_pairs": 15,
+          "mean_diff": 2.83,
+          "t": 1.508,
+          "p": 0.1539,
+          "ci95": [
+            -1.196,
+            6.855
+          ]
+        },
+        "LUNG": {
+          "n_pairs": 15,
+          "mean_diff": 0.931,
+          "t": 1.01,
+          "p": 0.3298,
+          "ci95": [
+            -1.047,
+            2.91
+          ]
+        },
+        "COADREAD": {
+          "n_pairs": 15,
+          "mean_diff": 0.069,
+          "t": 0.024,
+          "p": 0.9814,
+          "ci95": [
+            -6.197,
+            6.336
+          ]
+        }
+      }
+    }
+  },
+  "random_grouping_all3_nosa_seed42": {
+    "real_avgF1_seed42": 92.3,
+    "real_per_cohort_seed42": {
+      "BRCA": 89.58,
+      "LUNG": 96.16,
+      "COADREAD": 91.16
+    },
+    "random_draws": {
+      "draw1": {
+        "avgF1": 91.76,
+        "per_cohort": {
+          "BRCA": 90.12,
+          "LUNG": 96.31,
+          "COADREAD": 88.85
+        },
+        "real_minus_draw": {
+          "n_pairs": 15,
+          "mean_diff": 0.537,
+          "t": 0.362,
+          "p": 0.7229,
+          "ci95": [
+            -2.647,
+            3.722
+          ]
+        }
+      },
+      "draw2": {
+        "avgF1": 90.95,
+        "per_cohort": {
+          "BRCA": 88.99,
+          "LUNG": 96.61,
+          "COADREAD": 87.24
+        },
+        "real_minus_draw": {
+          "n_pairs": 15,
+          "mean_diff": 1.353,
+          "t": 1.119,
+          "p": 0.282,
+          "ci95": [
+            -1.24,
+            3.945
+          ]
+        }
+      }
+    },
+    "random_mean_over_draws": 91.36
+  },
+  "random_grouping_hallmark_bn_seed42": {
+    "real_avgF1_seed42": 89.6,
+    "real_per_cohort_seed42": {
+      "BRCA": 86.99,
+      "LUNG": 97.49,
+      "COADREAD": 84.32
+    },
+    "random_draws": {
+      "draw1": {
+        "avgF1": 87.9,
+        "per_cohort": {
+          "BRCA": 85.57,
+          "LUNG": 96.91,
+          "COADREAD": 81.22
+        },
+        "real_minus_draw": {
+          "n_pairs": 15,
+          "mean_diff": 1.705,
+          "t": 0.568,
+          "p": 0.5787,
+          "ci95": [
+            -4.727,
+            8.137
+          ]
+        }
+      },
+      "draw2": {
+        "avgF1": 87.09,
+        "per_cohort": {
+          "BRCA": 83.05,
+          "LUNG": 97.94,
+          "COADREAD": 80.27
+        },
+        "real_minus_draw": {
+          "n_pairs": 15,
+          "mean_diff": 2.515,
+          "t": 1.156,
+          "p": 0.267,
+          "ci95": [
+            -2.151,
+            7.181
+          ]
+        }
+      },
+      "draw3": {
+        "avgF1": 87.5,
+        "per_cohort": {
+          "BRCA": 86.65,
+          "LUNG": 97.78,
+          "COADREAD": 78.07
+        },
+        "real_minus_draw": {
+          "n_pairs": 15,
+          "mean_diff": 2.101,
+          "t": 0.614,
+          "p": 0.5492,
+          "ci95": [
+            -5.241,
+            9.443
+          ]
+        }
+      }
+    },
+    "random_mean_over_draws": 87.5
+  },
+  "reproduction_checks": {
+    "pathway_nosa_seed42_new_minus_suite_per_cohort": {
+      "BRCA": 0.0,
+      "LUNG": 0.0,
+      "COADREAD": 0.0
+    },
+    "suite_pathway_nosa_seed42_avg": 92.3,
+    "suite_pathway_full_seed42_avg": 91.52,
+    "suite_pathway_concat_seed42_avg": 90.17,
+    "unconstrained_nosa_seed42_new_per_cohort": {
+      "BRCA": 88.71,
+      "LUNG": 95.72,
+      "COADREAD": 87.96
+    },
+    "unconstrained_nosa_seed42_table53": {
+      "BRCA": 88.71,
+      "LUNG": 95.72,
+      "COADREAD": 87.96
+    },
+    "hallmark_bn_seed42_real_new_minus_exp10": {
+      "BRCA": 1.9898,
+      "LUNG": -0.0,
+      "COADREAD": 0.3227
+    }
+  }
+}

@@ -1,0 +1,3463 @@
+{
+  "BRCA": {
+    "pw_bn_hallmark_rppa64x16": {
+      "params_total": 989781,
+      "params_rppa_encoder": 47744,
+      "coverage": {
+        "mRNA": {
+          "n_features": 19580,
+          "n_mapped": 4377,
+          "n_unmapped": 15203,
+          "coverage_pct": 22.35,
+          "n_edges": 7315,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "CNV": {
+          "n_features": 19273,
+          "n_mapped": 4376,
+          "n_unmapped": 14897,
+          "coverage_pct": 22.71,
+          "n_edges": 7314,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8485212721846954,
+        "f1_macro_std": 0.023237999423134502,
+        "accuracy_mean": 0.8865219874357511,
+        "accuracy_std": 0.020024660804594956,
+        "f1_per_class_mean": [
+          0.931641456582633,
+          0.7156435788014736,
+          0.970702947845805,
+          0.7760971055088702
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 326,
+          "n_inner_val": 82,
+          "n_retrain": 408,
+          "n_test": 103,
+          "chosen_epoch": 54,
+          "inner_val_f1_macro": 0.8923471664435519,
+          "test": {
+            "loss": 0.5223832792699681,
+            "accuracy": 0.8737864077669902,
+            "f1_macro": 0.8385155864147461,
+            "f1_per_class": [
+              0.9215686274509803,
+              0.7567567567567568,
+              0.8979591836734694,
+              0.7777777777777778
+            ],
+            "support": [
+              50,
+              20,
+              22,
+              11
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 80,
+          "inner_val_f1_macro": 0.9065548780487804,
+          "test": {
+            "loss": 0.42854612013872934,
+            "accuracy": 0.9215686274509803,
+            "f1_macro": 0.8842131724484665,
+            "f1_per_class": [
+              0.9607843137254902,
+              0.8205128205128205,
+              0.9777777777777777,
+              0.7777777777777778
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 59,
+          "inner_val_f1_macro": 0.9072420634920635,
+          "test": {
+            "loss": 0.4401501357993659,
+            "accuracy": 0.8627450980392157,
+            "f1_macro": 0.812936753648828,
+            "f1_per_class": [
+              0.9142857142857143,
+              0.631578947368421,
+              1.0,
+              0.7058823529411765
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 83,
+          "inner_val_f1_macro": 0.8767441860465117,
+          "test": {
+            "loss": 0.46349092792062196,
+            "accuracy": 0.8921568627450981,
+            "f1_macro": 0.8511518661518661,
+            "f1_per_class": [
+              0.94,
+              0.7027027027027027,
+              1.0,
+              0.7619047619047619
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 112,
+          "inner_val_f1_macro": 0.9219434488251692,
+          "test": {
+            "loss": 0.7115168147166853,
+            "accuracy": 0.8823529411764706,
+            "f1_macro": 0.8557889822595705,
+            "f1_per_class": [
+              0.9215686274509803,
+              0.6666666666666666,
+              0.9777777777777777,
+              0.8571428571428571
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_bn_pathformer_res_rppa64x16": {
+      "params_total": 26940364,
+      "params_rppa_encoder": 47744,
+      "coverage": {
+        "mRNA": {
+          "n_features": 19580,
+          "n_mapped": 11407,
+          "n_unmapped": 8173,
+          "coverage_pct": 58.26,
+          "n_edges": 84847,
+          "num_pathways": 1497,
+          "n_active_pathways": 1497
+        },
+        "CNV": {
+          "n_features": 19273,
+          "n_mapped": 11345,
+          "n_unmapped": 7928,
+          "coverage_pct": 58.86,
+          "n_edges": 84611,
+          "num_pathways": 1497,
+          "n_active_pathways": 1497
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8718249094042658,
+        "f1_macro_std": 0.026835736015609103,
+        "accuracy_mean": 0.8923662668951075,
+        "accuracy_std": 0.0164104435996959,
+        "f1_per_class_mean": [
+          0.9225863133385219,
+          0.7502808002808002,
+          0.9739130434782609,
+          0.8405194805194804
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 326,
+          "n_inner_val": 82,
+          "n_retrain": 408,
+          "n_test": 103,
+          "chosen_epoch": 38,
+          "inner_val_f1_macro": 0.8976956279587858,
+          "test": {
+            "loss": 0.6101774718020183,
+            "accuracy": 0.8932038834951457,
+            "f1_macro": 0.8636914436640158,
+            "f1_per_class": [
+              0.9345794392523364,
+              0.75,
+              0.9130434782608695,
+              0.8571428571428571
+            ],
+            "support": [
+              50,
+              20,
+              22,
+              11
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 110,
+          "inner_val_f1_macro": 0.9461420932009168,
+          "test": {
+            "loss": 0.659375833530052,
+            "accuracy": 0.8921568627450981,
+            "f1_macro": 0.8741883116883117,
+            "f1_per_class": [
+              0.9166666666666666,
+              0.7619047619047619,
+              1.0,
+              0.8181818181818182
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 21,
+          "inner_val_f1_macro": 0.8923763736263737,
+          "test": {
+            "loss": 0.22251134351188062,
+            "accuracy": 0.9215686274509803,
+            "f1_macro": 0.9120748299319728,
+            "f1_per_class": [
+              0.9387755102040817,
+              0.8095238095238095,
+              1.0,
+              0.9
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 31,
+          "inner_val_f1_macro": 0.9418363107602825,
+          "test": {
+            "loss": 0.5273954821567909,
+            "accuracy": 0.8823529411764706,
+            "f1_macro": 0.8802224371373307,
+            "f1_per_class": [
+              0.8936170212765957,
+              0.7272727272727273,
+              1.0,
+              0.9
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 29,
+          "inner_val_f1_macro": 0.948051948051948,
+          "test": {
+            "loss": 0.42107685027169245,
+            "accuracy": 0.8725490196078431,
+            "f1_macro": 0.8289475245996987,
+            "f1_per_class": [
+              0.9292929292929293,
+              0.7027027027027027,
+              0.9565217391304348,
+              0.7272727272727273
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_hallmark_rppa64x16": {
+      "params_total": 247724,
+      "params_rppa_encoder": 47744,
+      "coverage": {
+        "mRNA": {
+          "n_features": 19580,
+          "n_mapped": 4377,
+          "n_unmapped": 15203,
+          "coverage_pct": 22.35,
+          "n_edges": 7315,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "CNV": {
+          "n_features": 19273,
+          "n_mapped": 4376,
+          "n_unmapped": 14897,
+          "coverage_pct": 22.71,
+          "n_edges": 7314,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8247174975885899,
+        "f1_macro_std": 0.03756571992605077,
+        "accuracy_mean": 0.8630116124119551,
+        "accuracy_std": 0.03038101627055901,
+        "f1_per_class_mean": [
+          0.9174688956821264,
+          0.6636303900777586,
+          0.9352960726919255,
+          0.7824746319025494
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 326,
+          "n_inner_val": 82,
+          "n_retrain": 408,
+          "n_test": 103,
+          "chosen_epoch": 35,
+          "inner_val_f1_macro": 0.8231095679012345,
+          "test": {
+            "loss": 0.5182884998113206,
+            "accuracy": 0.8640776699029126,
+            "f1_macro": 0.8276451357241926,
+            "f1_per_class": [
+              0.912621359223301,
+              0.7222222222222222,
+              0.8979591836734694,
+              0.7777777777777778
+            ],
+            "support": [
+              50,
+              20,
+              22,
+              11
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 97,
+          "inner_val_f1_macro": 0.8968662883313421,
+          "test": {
+            "loss": 0.4986020233116898,
+            "accuracy": 0.8431372549019608,
+            "f1_macro": 0.791769379961827,
+            "f1_per_class": [
+              0.912621359223301,
+              0.6285714285714286,
+              0.9302325581395349,
+              0.6956521739130435
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 50,
+          "inner_val_f1_macro": 0.9203289347867661,
+          "test": {
+            "loss": 0.7946553323783127,
+            "accuracy": 0.8431372549019608,
+            "f1_macro": 0.8037112507752519,
+            "f1_per_class": [
+              0.897196261682243,
+              0.5625,
+              0.9130434782608695,
+              0.8421052631578947
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 82,
+          "inner_val_f1_macro": 0.8705971393471393,
+          "test": {
+            "loss": 0.7276138698353487,
+            "accuracy": 0.8431372549019608,
+            "f1_macro": 0.8043035200614987,
+            "f1_per_class": [
+              0.8958333333333334,
+              0.6153846153846154,
+              0.9787234042553191,
+              0.7272727272727273
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 86,
+          "inner_val_f1_macro": 0.9051480051480052,
+          "test": {
+            "loss": 0.5826557325530232,
+            "accuracy": 0.9215686274509803,
+            "f1_macro": 0.8961582014201798,
+            "f1_per_class": [
+              0.9690721649484536,
+              0.7894736842105263,
+              0.9565217391304348,
+              0.8695652173913043
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_kegg_rppa64x16": {
+      "params_total": 301436,
+      "params_rppa_encoder": 47744,
+      "coverage": {
+        "mRNA": {
+          "n_features": 19580,
+          "n_mapped": 4922,
+          "n_unmapped": 14658,
+          "coverage_pct": 25.14,
+          "n_edges": 9832,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        },
+        "CNV": {
+          "n_features": 19273,
+          "n_mapped": 4877,
+          "n_unmapped": 14396,
+          "coverage_pct": 25.3,
+          "n_edges": 9783,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.7579707849274835,
+        "f1_macro_std": 0.07283152552155525,
+        "accuracy_mean": 0.8297924995240816,
+        "accuracy_std": 0.04476012669097704,
+        "f1_per_class_mean": [
+          0.9123386724497584,
+          0.604323208657574,
+          0.9342361872285145,
+          0.5809850713740874
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 326,
+          "n_inner_val": 82,
+          "n_retrain": 408,
+          "n_test": 103,
+          "chosen_epoch": 109,
+          "inner_val_f1_macro": 0.8737835875090776,
+          "test": {
+            "loss": 1.0971346611487092,
+            "accuracy": 0.8058252427184466,
+            "f1_macro": 0.7244531784005468,
+            "f1_per_class": [
+              0.9090909090909091,
+              0.631578947368421,
+              0.8571428571428571,
+              0.5
+            ],
+            "support": [
+              50,
+              20,
+              22,
+              11
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 118,
+          "inner_val_f1_macro": 0.805098365038797,
+          "test": {
+            "loss": 0.6592160323086906,
+            "accuracy": 0.8725490196078431,
+            "f1_macro": 0.8319794584500466,
+            "f1_per_class": [
+              0.9215686274509803,
+              0.6666666666666666,
+              0.9777777777777777,
+              0.7619047619047619
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 116,
+          "inner_val_f1_macro": 0.802141011443337,
+          "test": {
+            "loss": 0.9520168748556399,
+            "accuracy": 0.8431372549019608,
+            "f1_macro": 0.775813099155584,
+            "f1_per_class": [
+              0.9056603773584906,
+              0.5882352941176471,
+              0.9777777777777777,
+              0.631578947368421
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 64,
+          "inner_val_f1_macro": 0.8688999696264048,
+          "test": {
+            "loss": 0.9527429412393009,
+            "accuracy": 0.7549019607843137,
+            "f1_macro": 0.6341951571436746,
+            "f1_per_class": [
+              0.8865979381443299,
+              0.43243243243243246,
+              0.9019607843137255,
+              0.3157894736842105
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 117,
+          "inner_val_f1_macro": 0.8697779535128932,
+          "test": {
+            "loss": 0.7026373526702324,
+            "accuracy": 0.8725490196078431,
+            "f1_macro": 0.8234130314875657,
+            "f1_per_class": [
+              0.9387755102040817,
+              0.7027027027027027,
+              0.9565217391304348,
+              0.6956521739130435
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_hallmark_all3": {
+      "params_total": 207188,
+      "params_rppa_encoder": 6120,
+      "coverage": {
+        "mRNA": {
+          "n_features": 19580,
+          "n_mapped": 4377,
+          "n_unmapped": 15203,
+          "coverage_pct": 22.35,
+          "n_edges": 7315,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "CNV": {
+          "n_features": 19273,
+          "n_mapped": 4376,
+          "n_unmapped": 14897,
+          "coverage_pct": 22.71,
+          "n_edges": 7314,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "Proteomics": {
+          "n_features": 223,
+          "n_mapped": 179,
+          "n_unmapped": 44,
+          "coverage_pct": 80.27,
+          "n_edges": 477,
+          "num_pathways": 50,
+          "n_active_pathways": 49
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8033197656379641,
+        "f1_macro_std": 0.01787278338187541,
+        "accuracy_mean": 0.8571482962116885,
+        "accuracy_std": 0.009901923773950915,
+        "f1_per_class_mean": [
+          0.9177732147577509,
+          0.6604703247480403,
+          0.9783533765032377,
+          0.6566821465428276
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 326,
+          "n_inner_val": 82,
+          "n_retrain": 408,
+          "n_test": 103,
+          "chosen_epoch": 112,
+          "inner_val_f1_macro": 0.9065548780487804,
+          "test": {
+            "loss": 0.9031921139109012,
+            "accuracy": 0.8543689320388349,
+            "f1_macro": 0.80442253100254,
+            "f1_per_class": [
+              0.9278350515463918,
+              0.6666666666666666,
+              0.9565217391304348,
+              0.6666666666666666
+            ],
+            "support": [
+              50,
+              20,
+              22,
+              11
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 104,
+          "inner_val_f1_macro": 0.8640390816838543,
+          "test": {
+            "loss": 0.7650531951118918,
+            "accuracy": 0.8725490196078431,
+            "f1_macro": 0.8190598267163852,
+            "f1_per_class": [
+              0.9278350515463918,
+              0.723404255319149,
+              1.0,
+              0.625
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 80,
+          "inner_val_f1_macro": 0.7692841729993433,
+          "test": {
+            "loss": 0.7606471417227523,
+            "accuracy": 0.8431372549019608,
+            "f1_macro": 0.7703670942061035,
+            "f1_per_class": [
+              0.9142857142857143,
+              0.5789473684210527,
+              1.0,
+              0.5882352941176471
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 82,
+          "inner_val_f1_macro": 0.9085890375032784,
+          "test": {
+            "loss": 0.7452810885859471,
+            "accuracy": 0.8529411764705882,
+            "f1_macro": 0.8195163773796192,
+            "f1_per_class": [
+              0.8958333333333334,
+              0.6666666666666666,
+              0.9787234042553191,
+              0.7368421052631579
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 100,
+          "inner_val_f1_macro": 0.892773860418633,
+          "test": {
+            "loss": 0.8655439936647228,
+            "accuracy": 0.8627450980392157,
+            "f1_macro": 0.8032329988851729,
+            "f1_per_class": [
+              0.9230769230769231,
+              0.6666666666666666,
+              0.9565217391304348,
+              0.6666666666666666
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_kegg_all3": {
+      "params_total": 271148,
+      "params_rppa_encoder": 13296,
+      "coverage": {
+        "mRNA": {
+          "n_features": 19580,
+          "n_mapped": 4922,
+          "n_unmapped": 14658,
+          "coverage_pct": 25.14,
+          "n_edges": 9832,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        },
+        "CNV": {
+          "n_features": 19273,
+          "n_mapped": 4877,
+          "n_unmapped": 14396,
+          "coverage_pct": 25.3,
+          "n_edges": 9783,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        },
+        "Proteomics": {
+          "n_features": 223,
+          "n_mapped": 174,
+          "n_unmapped": 49,
+          "coverage_pct": 78.03,
+          "n_edges": 894,
+          "num_pathways": 146,
+          "n_active_pathways": 71
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.7896158536332194,
+        "f1_macro_std": 0.03506855741000082,
+        "accuracy_mean": 0.8473824481248811,
+        "accuracy_std": 0.01794929468910665,
+        "f1_per_class_mean": [
+          0.9121599595063102,
+          0.6522333522333522,
+          0.9534685990338163,
+          0.6406015037593985
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 326,
+          "n_inner_val": 82,
+          "n_retrain": 408,
+          "n_test": 103,
+          "chosen_epoch": 108,
+          "inner_val_f1_macro": 0.8737835875090776,
+          "test": {
+            "loss": 1.0637585558486058,
+            "accuracy": 0.8349514563106796,
+            "f1_macro": 0.7636723314472675,
+            "f1_per_class": [
+              0.9215686274509803,
+              0.6486486486486487,
+              0.9130434782608695,
+              0.5714285714285714
+            ],
+            "support": [
+              50,
+              20,
+              22,
+              11
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 81,
+          "inner_val_f1_macro": 0.8545566502463053,
+          "test": {
+            "loss": 0.5474733628478705,
+            "accuracy": 0.8627450980392157,
+            "f1_macro": 0.804042504042504,
+            "f1_per_class": [
+              0.9230769230769231,
+              0.6486486486486487,
+              0.9777777777777777,
+              0.6666666666666666
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 87,
+          "inner_val_f1_macro": 0.8075396825396826,
+          "test": {
+            "loss": 0.7176460082455557,
+            "accuracy": 0.8725490196078431,
+            "f1_macro": 0.8443894389438944,
+            "f1_per_class": [
+              0.9108910891089109,
+              0.6666666666666666,
+              1.0,
+              0.8
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 48,
+          "inner_val_f1_macro": 0.8661112720950449,
+          "test": {
+            "loss": 0.755458114193935,
+            "accuracy": 0.8235294117647058,
+            "f1_macro": 0.7421794871794871,
+            "f1_per_class": [
+              0.9,
+              0.6153846153846154,
+              0.92,
+              0.5333333333333333
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 82,
+          "inner_val_f1_macro": 0.869728150740809,
+          "test": {
+            "loss": 0.7073351940283935,
+            "accuracy": 0.8431372549019608,
+            "f1_macro": 0.7937955065529436,
+            "f1_per_class": [
+              0.9052631578947369,
+              0.6818181818181818,
+              0.9565217391304348,
+              0.631578947368421
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_bn_pathformer_res_all3": {
+      "params_total": 27680866,
+      "params_rppa_encoder": 788246,
+      "coverage": {
+        "mRNA": {
+          "n_features": 19580,
+          "n_mapped": 11407,
+          "n_unmapped": 8173,
+          "coverage_pct": 58.26,
+          "n_edges": 84847,
+          "num_pathways": 1497,
+          "n_active_pathways": 1497
+        },
+        "CNV": {
+          "n_features": 19273,
+          "n_mapped": 11345,
+          "n_unmapped": 7928,
+          "coverage_pct": 58.86,
+          "n_edges": 84611,
+          "num_pathways": 1497,
+          "n_active_pathways": 1497
+        },
+        "Proteomics": {
+          "n_features": 223,
+          "n_mapped": 218,
+          "n_unmapped": 5,
+          "coverage_pct": 97.76,
+          "n_edges": 8459,
+          "num_pathways": 1497,
+          "n_active_pathways": 1055
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8934465424944168,
+        "f1_macro_std": 0.028801053869482382,
+        "accuracy_mean": 0.9119169998096325,
+        "accuracy_std": 0.02155086875725045,
+        "f1_per_class_mean": [
+          0.9393251247253902,
+          0.793047735618115,
+          0.9733069567955439,
+          0.8681063528386183
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 326,
+          "n_inner_val": 82,
+          "n_retrain": 408,
+          "n_test": 103,
+          "chosen_epoch": 30,
+          "inner_val_f1_macro": 0.884375,
+          "test": {
+            "loss": 0.39502819591129507,
+            "accuracy": 0.9223300970873787,
+            "f1_macro": 0.9133437214958955,
+            "f1_per_class": [
+              0.9423076923076923,
+              0.8,
+              0.9545454545454546,
+              0.9565217391304348
+            ],
+            "support": [
+              50,
+              20,
+              22,
+              11
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 33,
+          "inner_val_f1_macro": 0.9118118401206636,
+          "test": {
+            "loss": 0.31837011179795455,
+            "accuracy": 0.9215686274509803,
+            "f1_macro": 0.909406239852122,
+            "f1_per_class": [
+              0.9387755102040817,
+              0.8421052631578947,
+              0.9767441860465116,
+              0.88
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 48,
+          "inner_val_f1_macro": 0.9244496878152872,
+          "test": {
+            "loss": 0.28485573521431756,
+            "accuracy": 0.9411764705882353,
+            "f1_macro": 0.9257223942208462,
+            "f1_per_class": [
+              0.9607843137254902,
+              0.8421052631578947,
+              1.0,
+              0.9
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 26,
+          "inner_val_f1_macro": 0.9085890375032784,
+          "test": {
+            "loss": 0.48583809300964953,
+            "accuracy": 0.8823529411764706,
+            "f1_macro": 0.8675694679548946,
+            "f1_per_class": [
+              0.9052631578947369,
+              0.7441860465116279,
+              0.9787234042553191,
+              0.8421052631578947
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 26,
+          "inner_val_f1_macro": 0.9385964912280702,
+          "test": {
+            "loss": 0.33514595011650933,
+            "accuracy": 0.8921568627450981,
+            "f1_macro": 0.851190888948326,
+            "f1_per_class": [
+              0.9494949494949495,
+              0.7368421052631579,
+              0.9565217391304348,
+              0.7619047619047619
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    }
+  },
+  "LUNG": {
+    "pw_bn_hallmark_rppa64x16": {
+      "params_total": 986310,
+      "params_rppa_encoder": 44992,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 4203,
+          "n_unmapped": 16327,
+          "coverage_pct": 20.47,
+          "n_edges": 7066,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 4228,
+          "n_unmapped": 20548,
+          "coverage_pct": 17.06,
+          "n_edges": 7102,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.9749284234385028,
+        "f1_macro_std": 0.003703800142492697,
+        "accuracy_mean": 0.9750644053241734,
+        "accuracy_std": 0.0036552503968216585,
+        "f1_per_class_mean": [
+          0.9767576478177732,
+          0.9730991990592324
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 63,
+          "inner_val_f1_macro": 0.9723280020309724,
+          "test": {
+            "loss": 0.1642959604692394,
+            "accuracy": 0.9781021897810219,
+            "f1_macro": 0.9779848947452997,
+            "f1_per_class": [
+              0.9795918367346939,
+              0.9763779527559056
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 61,
+          "inner_val_f1_macro": 0.963225371120108,
+          "test": {
+            "loss": 0.17024831119652864,
+            "accuracy": 0.9781021897810219,
+            "f1_macro": 0.9780272654370489,
+            "f1_per_class": [
+              0.9793103448275862,
+              0.9767441860465116
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 94,
+          "inner_val_f1_macro": 0.9817639257294429,
+          "test": {
+            "loss": 0.1573617757548003,
+            "accuracy": 0.9779411764705882,
+            "f1_macro": 0.9778441487917459,
+            "f1_per_class": [
+              0.9793103448275862,
+              0.9763779527559056
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 56,
+          "inner_val_f1_macro": 1.0,
+          "test": {
+            "loss": 0.21206837925916155,
+            "accuracy": 0.9705882352941176,
+            "f1_macro": 0.970357454228422,
+            "f1_per_class": [
+              0.972972972972973,
+              0.967741935483871
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 78,
+          "inner_val_f1_macro": 1.0,
+          "test": {
+            "loss": 0.22429029602019857,
+            "accuracy": 0.9705882352941176,
+            "f1_macro": 0.9704283539899978,
+            "f1_per_class": [
+              0.9726027397260274,
+              0.9682539682539683
+            ],
+            "support": [
+              71,
+              65
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_bn_pathformer_res_rppa64x16": {
+      "params_total": 27418920,
+      "params_rppa_encoder": 44992,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 10615,
+          "n_unmapped": 9915,
+          "coverage_pct": 51.7,
+          "n_edges": 78152,
+          "num_pathways": 1497,
+          "n_active_pathways": 1496
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 10877,
+          "n_unmapped": 13899,
+          "coverage_pct": 43.9,
+          "n_edges": 79240,
+          "num_pathways": 1497,
+          "n_active_pathways": 1496
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.9528251670939356,
+        "f1_macro_std": 0.017828493227173878,
+        "accuracy_mean": 0.9531021897810218,
+        "accuracy_std": 0.017676833573177213,
+        "f1_per_class_mean": [
+          0.9564006699632073,
+          0.9492496642246643
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 2,
+          "inner_val_f1_macro": 0.9538800033849539,
+          "test": {
+            "loss": 0.37189418817088554,
+            "accuracy": 0.9343065693430657,
+            "f1_macro": 0.9337986577181208,
+            "f1_per_class": [
+              0.9395973154362416,
+              0.928
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 96,
+          "inner_val_f1_macro": 0.963225371120108,
+          "test": {
+            "loss": 0.28583526417336225,
+            "accuracy": 0.9562043795620438,
+            "f1_macro": 0.9560145547945205,
+            "f1_per_class": [
+              0.958904109589041,
+              0.953125
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 3,
+          "inner_val_f1_macro": 0.9726163803833707,
+          "test": {
+            "loss": 0.2213945862124948,
+            "accuracy": 0.9852941176470589,
+            "f1_macro": 0.9852654387865656,
+            "f1_per_class": [
+              0.9859154929577465,
+              0.9846153846153847
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 6,
+          "inner_val_f1_macro": 0.9817941079112876,
+          "test": {
+            "loss": 0.20109956733444156,
+            "accuracy": 0.9411764705882353,
+            "f1_macro": 0.9408567079799957,
+            "f1_per_class": [
+              0.9452054794520548,
+              0.9365079365079365
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 4,
+          "inner_val_f1_macro": 0.9817639257294429,
+          "test": {
+            "loss": 0.22627469459000757,
+            "accuracy": 0.9485294117647058,
+            "f1_macro": 0.9481904761904761,
+            "f1_per_class": [
+              0.9523809523809523,
+              0.944
+            ],
+            "support": [
+              71,
+              65
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_hallmark_rppa64x16": {
+      "params_total": 241026,
+      "params_rppa_encoder": 44992,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 4203,
+          "n_unmapped": 16327,
+          "coverage_pct": 20.47,
+          "n_edges": 7066,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 4228,
+          "n_unmapped": 20548,
+          "coverage_pct": 17.06,
+          "n_edges": 7102,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.9734709507272827,
+        "f1_macro_std": 0.0100277450367999,
+        "accuracy_mean": 0.973604551309575,
+        "accuracy_std": 0.00994445457549539,
+        "f1_per_class_mean": [
+          0.9753204265821062,
+          0.9716214748724592
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 22,
+          "inner_val_f1_macro": 0.9631507775524003,
+          "test": {
+            "loss": 0.17444943718231506,
+            "accuracy": 0.9635036496350365,
+            "f1_macro": 0.9633081579088327,
+            "f1_per_class": [
+              0.9659863945578231,
+              0.9606299212598425
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 55,
+          "inner_val_f1_macro": 0.972393414943014,
+          "test": {
+            "loss": 0.11344222161395434,
+            "accuracy": 0.9854014598540146,
+            "f1_macro": 0.9853819889031157,
+            "f1_per_class": [
+              0.9859154929577465,
+              0.9848484848484849
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 105,
+          "inner_val_f1_macro": 1.0,
+          "test": {
+            "loss": 0.07681544721708633,
+            "accuracy": 0.9852941176470589,
+            "f1_macro": 0.9852430555555556,
+            "f1_per_class": [
+              0.9861111111111112,
+              0.984375
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 23,
+          "inner_val_f1_macro": 1.0,
+          "test": {
+            "loss": 0.15542700386825292,
+            "accuracy": 0.9705882352941176,
+            "f1_macro": 0.9704283539899978,
+            "f1_per_class": [
+              0.9726027397260274,
+              0.9682539682539683
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 28,
+          "inner_val_f1_macro": 1.0,
+          "test": {
+            "loss": 0.21928807957481375,
+            "accuracy": 0.9632352941176471,
+            "f1_macro": 0.9629931972789115,
+            "f1_per_class": [
+              0.9659863945578231,
+              0.96
+            ],
+            "support": [
+              71,
+              65
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_kegg_rppa64x16": {
+      "params_total": 294458,
+      "params_rppa_encoder": 44992,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 4752,
+          "n_unmapped": 15778,
+          "coverage_pct": 23.15,
+          "n_edges": 9555,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 4782,
+          "n_unmapped": 19994,
+          "coverage_pct": 19.3,
+          "n_edges": 9564,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.9764027508828648,
+        "f1_macro_std": 0.01278293738387993,
+        "accuracy_mean": 0.976524259338772,
+        "accuracy_std": 0.012669363818912973,
+        "f1_per_class_mean": [
+          0.9780187932621625,
+          0.9747867085035671
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 20,
+          "inner_val_f1_macro": 1.0,
+          "test": {
+            "loss": 0.07955089309354768,
+            "accuracy": 0.9854014598540146,
+            "f1_macro": 0.9853381849315068,
+            "f1_per_class": [
+              0.9863013698630136,
+              0.984375
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 45,
+          "inner_val_f1_macro": 0.9908133164770333,
+          "test": {
+            "loss": 0.17414500248910736,
+            "accuracy": 0.9781021897810219,
+            "f1_macro": 0.9780835066389377,
+            "f1_per_class": [
+              0.9787234042553191,
+              0.9774436090225563
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 58,
+          "inner_val_f1_macro": 1.0,
+          "test": {
+            "loss": 0.05337083403205992,
+            "accuracy": 0.9926470588235294,
+            "f1_macro": 0.9926275275112484,
+            "f1_per_class": [
+              0.993006993006993,
+              0.9922480620155039
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 17,
+          "inner_val_f1_macro": 1.0,
+          "test": {
+            "loss": 0.20997366539257414,
+            "accuracy": 0.9558823529411765,
+            "f1_macro": 0.955536181342633,
+            "f1_per_class": [
+              0.9594594594594594,
+              0.9516129032258065
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 23,
+          "inner_val_f1_macro": 1.0,
+          "test": {
+            "loss": 0.17705212511560497,
+            "accuracy": 0.9705882352941176,
+            "f1_macro": 0.9704283539899978,
+            "f1_per_class": [
+              0.9726027397260274,
+              0.9682539682539683
+            ],
+            "support": [
+              71,
+              65
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_hallmark_all3": {
+      "params_total": 202586,
+      "params_rppa_encoder": 5464,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 4203,
+          "n_unmapped": 16327,
+          "coverage_pct": 20.47,
+          "n_edges": 7066,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 4228,
+          "n_unmapped": 20548,
+          "coverage_pct": 17.06,
+          "n_edges": 7102,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "Proteomics": {
+          "n_features": 180,
+          "n_mapped": 150,
+          "n_unmapped": 30,
+          "coverage_pct": 83.33,
+          "n_edges": 395,
+          "num_pathways": 50,
+          "n_active_pathways": 49
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.9558401948748523,
+        "f1_macro_std": 0.013969309433095451,
+        "accuracy_mean": 0.9560218978102191,
+        "accuracy_std": 0.0138899986260375,
+        "f1_per_class_mean": [
+          0.9585338738938273,
+          0.9531465158558774
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 19,
+          "inner_val_f1_macro": 0.9630508474576271,
+          "test": {
+            "loss": 0.2740729077018961,
+            "accuracy": 0.9416058394160584,
+            "f1_macro": 0.9414529914529914,
+            "f1_per_class": [
+              0.9444444444444444,
+              0.9384615384615385
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 29,
+          "inner_val_f1_macro": 0.9540665823851664,
+          "test": {
+            "loss": 0.18431835844568964,
+            "accuracy": 0.9635036496350365,
+            "f1_macro": 0.9634725110648963,
+            "f1_per_class": [
+              0.9645390070921985,
+              0.9624060150375939
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 12,
+          "inner_val_f1_macro": 0.963527851458886,
+          "test": {
+            "loss": 0.10188133696861126,
+            "accuracy": 0.9779411764705882,
+            "f1_macro": 0.9778825825337454,
+            "f1_per_class": [
+              0.9790209790209791,
+              0.9767441860465116
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 78,
+          "inner_val_f1_macro": 0.972706972128029,
+          "test": {
+            "loss": 0.36168452374712456,
+            "accuracy": 0.9558823529411765,
+            "f1_macro": 0.955536181342633,
+            "f1_per_class": [
+              0.9594594594594594,
+              0.9516129032258065
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 105,
+          "inner_val_f1_macro": 0.9908902691511388,
+          "test": {
+            "loss": 0.4638631692471202,
+            "accuracy": 0.9411764705882353,
+            "f1_macro": 0.9408567079799957,
+            "f1_per_class": [
+              0.9452054794520548,
+              0.9365079365079365
+            ],
+            "support": [
+              71,
+              65
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_kegg_all3": {
+      "params_total": 265890,
+      "params_rppa_encoder": 12264,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 4752,
+          "n_unmapped": 15778,
+          "coverage_pct": 23.15,
+          "n_edges": 9555,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 4782,
+          "n_unmapped": 19994,
+          "coverage_pct": 19.3,
+          "n_edges": 9564,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        },
+        "Proteomics": {
+          "n_features": 180,
+          "n_mapped": 143,
+          "n_unmapped": 37,
+          "coverage_pct": 79.44,
+          "n_edges": 765,
+          "num_pathways": 146,
+          "n_active_pathways": 68
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.9602856621446113,
+        "f1_macro_std": 0.00999219481806404,
+        "accuracy_mean": 0.9604121940747101,
+        "accuracy_std": 0.009930784450655343,
+        "f1_per_class_mean": [
+          0.9625072898069498,
+          0.958064034482273
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 74,
+          "inner_val_f1_macro": 0.9630508474576271,
+          "test": {
+            "loss": 0.3710732216382549,
+            "accuracy": 0.948905109489051,
+            "f1_macro": 0.9487302860197808,
+            "f1_per_class": [
+              0.9517241379310345,
+              0.9457364341085271
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 45,
+          "inner_val_f1_macro": 0.9447261663286004,
+          "test": {
+            "loss": 0.194886166904883,
+            "accuracy": 0.9708029197080292,
+            "f1_macro": 0.9707264957264957,
+            "f1_per_class": [
+              0.9722222222222222,
+              0.9692307692307692
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 21,
+          "inner_val_f1_macro": 0.9726163803833707,
+          "test": {
+            "loss": 0.13915389943320086,
+            "accuracy": 0.9705882352941176,
+            "f1_macro": 0.9705308775731312,
+            "f1_per_class": [
+              0.971830985915493,
+              0.9692307692307692
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 49,
+          "inner_val_f1_macro": 0.972706972128029,
+          "test": {
+            "loss": 0.301302655144622,
+            "accuracy": 0.9485294117647058,
+            "f1_macro": 0.948303013847407,
+            "f1_per_class": [
+              0.9517241379310345,
+              0.9448818897637795
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 46,
+          "inner_val_f1_macro": 0.9817941079112876,
+          "test": {
+            "loss": 0.2536491573760834,
+            "accuracy": 0.9632352941176471,
+            "f1_macro": 0.9631376375562422,
+            "f1_per_class": [
+              0.965034965034965,
+              0.9612403100775194
+            ],
+            "support": [
+              71,
+              65
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_bn_pathformer_res_all3": {
+      "params_total": 28160873,
+      "params_rppa_encoder": 786945,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 10615,
+          "n_unmapped": 9915,
+          "coverage_pct": 51.7,
+          "n_edges": 78152,
+          "num_pathways": 1497,
+          "n_active_pathways": 1496
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 10877,
+          "n_unmapped": 13899,
+          "coverage_pct": 43.9,
+          "n_edges": 79240,
+          "num_pathways": 1497,
+          "n_active_pathways": 1496
+        },
+        "Proteomics": {
+          "n_features": 180,
+          "n_mapped": 176,
+          "n_unmapped": 4,
+          "coverage_pct": 97.78,
+          "n_edges": 7174,
+          "num_pathways": 1497,
+          "n_active_pathways": 993
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.9573111127524963,
+        "f1_macro_std": 0.0149992292134569,
+        "accuracy_mean": 0.9574924860455132,
+        "accuracy_std": 0.01494749385789543,
+        "f1_per_class_mean": [
+          0.9599266932500375,
+          0.9546955322549551
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 14,
+          "inner_val_f1_macro": 0.9631507775524003,
+          "test": {
+            "loss": 0.1985304251204442,
+            "accuracy": 0.9562043795620438,
+            "f1_macro": 0.9559202059202059,
+            "f1_per_class": [
+              0.9594594594594594,
+              0.9523809523809523
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 92,
+          "inner_val_f1_macro": 0.972393414943014,
+          "test": {
+            "loss": 0.3008069110378163,
+            "accuracy": 0.948905109489051,
+            "f1_macro": 0.9488615154908548,
+            "f1_per_class": [
+              0.950354609929078,
+              0.9473684210526315
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 3,
+          "inner_val_f1_macro": 0.9726163803833707,
+          "test": {
+            "loss": 0.27340664232478423,
+            "accuracy": 0.9852941176470589,
+            "f1_macro": 0.9852654387865656,
+            "f1_per_class": [
+              0.9859154929577465,
+              0.9846153846153847
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 19,
+          "inner_val_f1_macro": 0.9908902691511388,
+          "test": {
+            "loss": 0.26503310974358635,
+            "accuracy": 0.9558823529411765,
+            "f1_macro": 0.955536181342633,
+            "f1_per_class": [
+              0.9594594594594594,
+              0.9516129032258065
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 9,
+          "inner_val_f1_macro": 0.9817941079112876,
+          "test": {
+            "loss": 0.2452363108887392,
+            "accuracy": 0.9411764705882353,
+            "f1_macro": 0.9409722222222222,
+            "f1_per_class": [
+              0.9444444444444444,
+              0.9375
+            ],
+            "support": [
+              71,
+              65
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    }
+  },
+  "COADREAD": {
+    "pw_bn_hallmark_rppa64x16": {
+      "params_total": 984840,
+      "params_rppa_encoder": 43264,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 4203,
+          "n_unmapped": 16327,
+          "coverage_pct": 20.47,
+          "n_edges": 7066,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 4228,
+          "n_unmapped": 20548,
+          "coverage_pct": 17.06,
+          "n_edges": 7102,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8038877328525162,
+        "f1_macro_std": 0.07584230986644934,
+        "accuracy_mean": 0.8602020202020203,
+        "accuracy_std": 0.03684086400017731,
+        "f1_per_class_mean": [
+          0.9047224679345423,
+          0.943133903133903,
+          0.6147768897768897,
+          0.7529176705647294
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 107,
+          "inner_val_f1_macro": 0.8480286738351255,
+          "test": {
+            "loss": 0.5664899706840515,
+            "accuracy": 0.8666666666666667,
+            "f1_macro": 0.8354058222479275,
+            "f1_per_class": [
+              0.8947368421052632,
+              0.9230769230769231,
+              0.6666666666666666,
+              0.8571428571428571
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 53,
+          "inner_val_f1_macro": 0.9299358974358974,
+          "test": {
+            "loss": 0.3181728376282586,
+            "accuracy": 0.8888888888888888,
+            "f1_macro": 0.8554088680926917,
+            "f1_per_class": [
+              0.9375,
+              0.9333333333333333,
+              0.7272727272727273,
+              0.8235294117647058
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 54,
+          "inner_val_f1_macro": 0.9280791788856305,
+          "test": {
+            "loss": 0.6882194510915063,
+            "accuracy": 0.8181818181818182,
+            "f1_macro": 0.6822922691343744,
+            "f1_per_class": [
+              0.8947368421052632,
+              0.9333333333333333,
+              0.2857142857142857,
+              0.6153846153846154
+            ],
+            "support": [
+              17,
+              14,
+              6,
+              7
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 81,
+          "inner_val_f1_macro": 0.9205665024630542,
+          "test": {
+            "loss": 0.4463247626342557,
+            "accuracy": 0.9090909090909091,
+            "f1_macro": 0.8923890923890925,
+            "f1_per_class": [
+              0.9142857142857143,
+              0.9629629629629629,
+              0.7692307692307693,
+              0.9230769230769231
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              6
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 56,
+          "inner_val_f1_macro": 0.873963133640553,
+          "test": {
+            "loss": 0.42524800246412103,
+            "accuracy": 0.8181818181818182,
+            "f1_macro": 0.7539426123984947,
+            "f1_per_class": [
+              0.8823529411764706,
+              0.9629629629629629,
+              0.625,
+              0.5454545454545454
+            ],
+            "support": [
+              18,
+              13,
+              7,
+              6
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_bn_pathformer_res_rppa64x16": {
+      "params_total": 27417450,
+      "params_rppa_encoder": 43264,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 10615,
+          "n_unmapped": 9915,
+          "coverage_pct": 51.7,
+          "n_edges": 78152,
+          "num_pathways": 1497,
+          "n_active_pathways": 1496
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 10877,
+          "n_unmapped": 13899,
+          "coverage_pct": 43.9,
+          "n_edges": 79240,
+          "num_pathways": 1497,
+          "n_active_pathways": 1496
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8679197347722016,
+        "f1_macro_std": 0.019888070808616917,
+        "accuracy_mean": 0.8873737373737374,
+        "accuracy_std": 0.014108909251726056,
+        "f1_per_class_mean": [
+          0.8908038225685285,
+          0.9435674242125855,
+          0.7510256410256411,
+          0.8862820512820513
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 31,
+          "inner_val_f1_macro": 0.9487012987012987,
+          "test": {
+            "loss": 0.2753120111094581,
+            "accuracy": 0.9111111111111111,
+            "f1_macro": 0.8935473935473937,
+            "f1_per_class": [
+              0.918918918918919,
+              0.9629629629629629,
+              0.7692307692307693,
+              0.9230769230769231
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 56,
+          "inner_val_f1_macro": 0.9506688963210703,
+          "test": {
+            "loss": 0.47299536996417574,
+            "accuracy": 0.8666666666666667,
+            "f1_macro": 0.8535308105872622,
+            "f1_per_class": [
+              0.8666666666666667,
+              0.9032258064516129,
+              0.7692307692307693,
+              0.875
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 24,
+          "inner_val_f1_macro": 0.9583333333333334,
+          "test": {
+            "loss": 0.5001853027127006,
+            "accuracy": 0.8863636363636364,
+            "f1_macro": 0.842948717948718,
+            "f1_per_class": [
+              0.8717948717948718,
+              1.0,
+              0.6666666666666666,
+              0.8333333333333334
+            ],
+            "support": [
+              17,
+              14,
+              6,
+              7
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 24,
+          "inner_val_f1_macro": 0.9485460191981931,
+          "test": {
+            "loss": 0.4782827252691442,
+            "accuracy": 0.8863636363636364,
+            "f1_macro": 0.8888574660633484,
+            "f1_per_class": [
+              0.8823529411764706,
+              0.9230769230769231,
+              0.75,
+              1.0
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              6
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 51,
+          "inner_val_f1_macro": 0.847979797979798,
+          "test": {
+            "loss": 0.1518281711773439,
+            "accuracy": 0.8863636363636364,
+            "f1_macro": 0.8607142857142858,
+            "f1_per_class": [
+              0.9142857142857143,
+              0.9285714285714286,
+              0.8,
+              0.8
+            ],
+            "support": [
+              18,
+              13,
+              7,
+              6
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_hallmark_rppa64x16": {
+      "params_total": 239556,
+      "params_rppa_encoder": 43264,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 4203,
+          "n_unmapped": 16327,
+          "coverage_pct": 20.47,
+          "n_edges": 7066,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 4228,
+          "n_unmapped": 20548,
+          "coverage_pct": 17.06,
+          "n_edges": 7102,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8565995153609386,
+        "f1_macro_std": 0.052242347092890114,
+        "accuracy_mean": 0.8827272727272728,
+        "accuracy_std": 0.043767106790051344,
+        "f1_per_class_mean": [
+          0.9138998342558715,
+          0.9267206714103267,
+          0.7788245088245087,
+          0.806953046953047
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 65,
+          "inner_val_f1_macro": 0.8711870026525199,
+          "test": {
+            "loss": 0.4795664072036743,
+            "accuracy": 0.8444444444444444,
+            "f1_macro": 0.8207936507936509,
+            "f1_per_class": [
+              0.8888888888888888,
+              0.88,
+              0.7142857142857143,
+              0.8
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 117,
+          "inner_val_f1_macro": 0.8723276723276723,
+          "test": {
+            "loss": 0.1232290678554111,
+            "accuracy": 0.9555555555555556,
+            "f1_macro": 0.9479061168716343,
+            "f1_per_class": [
+              0.9696969696969697,
+              0.9655172413793104,
+              0.9333333333333333,
+              0.9230769230769231
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 59,
+          "inner_val_f1_macro": 0.8813620071684588,
+          "test": {
+            "loss": 0.5122951191257347,
+            "accuracy": 0.8636363636363636,
+            "f1_macro": 0.8194634313055367,
+            "f1_per_class": [
+              0.8947368421052632,
+              0.9285714285714286,
+              0.7272727272727273,
+              0.7272727272727273
+            ],
+            "support": [
+              17,
+              14,
+              6,
+              7
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 89,
+          "inner_val_f1_macro": 0.9686520376175549,
+          "test": {
+            "loss": 0.4033086462454362,
+            "accuracy": 0.9090909090909091,
+            "f1_macro": 0.8826282649812062,
+            "f1_per_class": [
+              0.9411764705882353,
+              0.9629629629629629,
+              0.7692307692307693,
+              0.8571428571428571
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              6
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 78,
+          "inner_val_f1_macro": 0.901984126984127,
+          "test": {
+            "loss": 0.3723473772406578,
+            "accuracy": 0.8409090909090909,
+            "f1_macro": 0.8122061128526645,
+            "f1_per_class": [
+              0.875,
+              0.896551724137931,
+              0.75,
+              0.7272727272727273
+            ],
+            "support": [
+              18,
+              13,
+              7,
+              6
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_kegg_rppa64x16": {
+      "params_total": 292988,
+      "params_rppa_encoder": 43264,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 4752,
+          "n_unmapped": 15778,
+          "coverage_pct": 23.15,
+          "n_edges": 9555,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 4782,
+          "n_unmapped": 19994,
+          "coverage_pct": 19.3,
+          "n_edges": 9564,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8440904280696371,
+        "f1_macro_std": 0.02183863328470577,
+        "accuracy_mean": 0.8693939393939394,
+        "accuracy_std": 0.008592392047732005,
+        "f1_per_class_mean": [
+          0.8998762207585737,
+          0.9049503599848429,
+          0.7749783549783549,
+          0.7965567765567766
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 115,
+          "inner_val_f1_macro": 0.8813620071684588,
+          "test": {
+            "loss": 0.6128070182270474,
+            "accuracy": 0.8666666666666667,
+            "f1_macro": 0.8716025641025642,
+            "f1_per_class": [
+              0.85,
+              0.88,
+              0.8333333333333334,
+              0.9230769230769231
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 112,
+          "inner_val_f1_macro": 0.8758825715347455,
+          "test": {
+            "loss": 0.5500550150871277,
+            "accuracy": 0.8666666666666667,
+            "f1_macro": 0.8571736453201971,
+            "f1_per_class": [
+              0.875,
+              0.896551724137931,
+              0.8,
+              0.8571428571428571
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 108,
+          "inner_val_f1_macro": 0.8666666666666667,
+          "test": {
+            "loss": 0.4066446098414334,
+            "accuracy": 0.8863636363636364,
+            "f1_macro": 0.8520241020241021,
+            "f1_per_class": [
+              0.918918918918919,
+              0.9285714285714286,
+              0.7272727272727273,
+              0.8333333333333334
+            ],
+            "support": [
+              17,
+              14,
+              6,
+              7
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 94,
+          "inner_val_f1_macro": 0.8795155993431856,
+          "test": {
+            "loss": 0.4861689345403151,
+            "accuracy": 0.8636363636363636,
+            "f1_macro": 0.8302197802197803,
+            "f1_per_class": [
+              0.9142857142857143,
+              0.9230769230769231,
+              0.7142857142857143,
+              0.7692307692307693
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              6
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 112,
+          "inner_val_f1_macro": 0.8191919191919191,
+          "test": {
+            "loss": 0.39462714608420024,
+            "accuracy": 0.8636363636363636,
+            "f1_macro": 0.8094320486815416,
+            "f1_per_class": [
+              0.9411764705882353,
+              0.896551724137931,
+              0.8,
+              0.6
+            ],
+            "support": [
+              18,
+              13,
+              7,
+              6
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_hallmark_all3": {
+      "params_total": 202204,
+      "params_rppa_encoder": 4824,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 4203,
+          "n_unmapped": 16327,
+          "coverage_pct": 20.47,
+          "n_edges": 7066,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 4228,
+          "n_unmapped": 20548,
+          "coverage_pct": 17.06,
+          "n_edges": 7102,
+          "num_pathways": 50,
+          "n_active_pathways": 50
+        },
+        "Proteomics": {
+          "n_features": 153,
+          "n_mapped": 121,
+          "n_unmapped": 32,
+          "coverage_pct": 79.08,
+          "n_edges": 315,
+          "num_pathways": 50,
+          "n_active_pathways": 48
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8582648243832454,
+        "f1_macro_std": 0.03128040797386032,
+        "accuracy_mean": 0.8831313131313131,
+        "accuracy_std": 0.035026772741618514,
+        "f1_per_class_mean": [
+          0.9082172876909718,
+          0.9162555962555963,
+          0.7640626040626042,
+          0.8445238095238097
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 108,
+          "inner_val_f1_macro": 0.79375,
+          "test": {
+            "loss": 0.7357377661599054,
+            "accuracy": 0.8222222222222222,
+            "f1_macro": 0.8017857142857143,
+            "f1_per_class": [
+              0.85,
+              0.8333333333333334,
+              0.6666666666666666,
+              0.8571428571428571
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 100,
+          "inner_val_f1_macro": 0.8767232767232768,
+          "test": {
+            "loss": 0.3990269594722324,
+            "accuracy": 0.8888888888888888,
+            "f1_macro": 0.8611742424242423,
+            "f1_per_class": [
+              0.9090909090909091,
+              0.9333333333333333,
+              0.7272727272727273,
+              0.875
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 102,
+          "inner_val_f1_macro": 0.8908782219478315,
+          "test": {
+            "loss": 0.4725408513437618,
+            "accuracy": 0.8863636363636364,
+            "f1_macro": 0.8641604010025062,
+            "f1_per_class": [
+              0.8947368421052632,
+              0.9285714285714286,
+              0.8,
+              0.8333333333333334
+            ],
+            "support": [
+              17,
+              14,
+              6,
+              7
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 74,
+          "inner_val_f1_macro": 0.9101010101010101,
+          "test": {
+            "loss": 0.474334256215529,
+            "accuracy": 0.8863636363636364,
+            "f1_macro": 0.865934065934066,
+            "f1_per_class": [
+              0.9142857142857143,
+              0.9230769230769231,
+              0.7692307692307693,
+              0.8571428571428571
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              6
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 86,
+          "inner_val_f1_macro": 0.9139016897081413,
+          "test": {
+            "loss": 0.20600775426084345,
+            "accuracy": 0.9318181818181818,
+            "f1_macro": 0.8982696982696983,
+            "f1_per_class": [
+              0.972972972972973,
+              0.9629629629629629,
+              0.8571428571428571,
+              0.8
+            ],
+            "support": [
+              18,
+              13,
+              7,
+              6
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_tok_kegg_all3": {
+      "params_total": 264100,
+      "params_rppa_encoder": 10216,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 4752,
+          "n_unmapped": 15778,
+          "coverage_pct": 23.15,
+          "n_edges": 9555,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 4782,
+          "n_unmapped": 19994,
+          "coverage_pct": 19.3,
+          "n_edges": 9564,
+          "num_pathways": 146,
+          "n_active_pathways": 146
+        },
+        "Proteomics": {
+          "n_features": 153,
+          "n_mapped": 118,
+          "n_unmapped": 35,
+          "coverage_pct": 77.12,
+          "n_edges": 509,
+          "num_pathways": 146,
+          "n_active_pathways": 70
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8438807692925341,
+        "f1_macro_std": 0.023461215828420284,
+        "accuracy_mean": 0.8783838383838385,
+        "accuracy_std": 0.023059081788600624,
+        "f1_per_class_mean": [
+          0.9148083148083147,
+          0.9261587301587302,
+          0.7016849816849817,
+          0.8328710505181094
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 91,
+          "inner_val_f1_macro": 0.8679420937485453,
+          "test": {
+            "loss": 0.3619902518060472,
+            "accuracy": 0.8888888888888888,
+            "f1_macro": 0.8783011583011583,
+            "f1_per_class": [
+              0.918918918918919,
+              0.88,
+              0.8571428571428571,
+              0.8571428571428571
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 116,
+          "inner_val_f1_macro": 0.9599358974358975,
+          "test": {
+            "loss": 0.4731766965654161,
+            "accuracy": 0.8666666666666667,
+            "f1_macro": 0.816488413547237,
+            "f1_per_class": [
+              0.9090909090909091,
+              0.9333333333333333,
+              0.6,
+              0.8235294117647058
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 61,
+          "inner_val_f1_macro": 0.9583333333333334,
+          "test": {
+            "loss": 0.3171620490876111,
+            "accuracy": 0.9090909090909091,
+            "f1_macro": 0.8611111111111112,
+            "f1_per_class": [
+              0.9444444444444444,
+              1.0,
+              0.6666666666666666,
+              0.8333333333333334
+            ],
+            "support": [
+              17,
+              14,
+              6,
+              7
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 81,
+          "inner_val_f1_macro": 0.9186520376175549,
+          "test": {
+            "loss": 0.683964653448625,
+            "accuracy": 0.8409090909090909,
+            "f1_macro": 0.8211233211233211,
+            "f1_per_class": [
+              0.8571428571428571,
+              0.8888888888888888,
+              0.6153846153846154,
+              0.9230769230769231
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              6
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 70,
+          "inner_val_f1_macro": 0.9132683658170915,
+          "test": {
+            "loss": 0.24482232603159818,
+            "accuracy": 0.8863636363636364,
+            "f1_macro": 0.8423798423798423,
+            "f1_per_class": [
+              0.9444444444444444,
+              0.9285714285714286,
+              0.7692307692307693,
+              0.7272727272727273
+            ],
+            "support": [
+              18,
+              13,
+              7,
+              6
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "pw_bn_pathformer_res_all3": {
+      "params_total": 28158908,
+      "params_rppa_encoder": 784722,
+      "coverage": {
+        "mRNA": {
+          "n_features": 20530,
+          "n_mapped": 10615,
+          "n_unmapped": 9915,
+          "coverage_pct": 51.7,
+          "n_edges": 78152,
+          "num_pathways": 1497,
+          "n_active_pathways": 1496
+        },
+        "CNV": {
+          "n_features": 24776,
+          "n_mapped": 10877,
+          "n_unmapped": 13899,
+          "coverage_pct": 43.9,
+          "n_edges": 79240,
+          "num_pathways": 1497,
+          "n_active_pathways": 1496
+        },
+        "Proteomics": {
+          "n_features": 153,
+          "n_mapped": 150,
+          "n_unmapped": 3,
+          "coverage_pct": 98.04,
+          "n_edges": 4967,
+          "num_pathways": 1497,
+          "n_active_pathways": 1021
+        }
+      },
+      "summary": {
+        "f1_macro_mean": 0.8974558292198205,
+        "f1_macro_std": 0.03624313948427996,
+        "accuracy_mean": 0.9145454545454544,
+        "accuracy_std": 0.029342347725842922,
+        "f1_per_class_mean": [
+          0.9081957344341245,
+          0.9663412021587773,
+          0.7556709956709956,
+          0.9596153846153846
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 47,
+          "inner_val_f1_macro": 0.9205665024630542,
+          "test": {
+            "loss": 0.15879226591851975,
+            "accuracy": 0.9333333333333333,
+            "f1_macro": 0.9093086032741204,
+            "f1_per_class": [
+              0.9444444444444444,
+              0.9655172413793104,
+              0.7272727272727273,
+              1.0
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 21,
+          "inner_val_f1_macro": 0.9594155844155844,
+          "test": {
+            "loss": 0.48535772032207913,
+            "accuracy": 0.8666666666666667,
+            "f1_macro": 0.8451246334310851,
+            "f1_per_class": [
+              0.875,
+              0.9032258064516129,
+              0.7272727272727273,
+              0.875
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 30,
+          "inner_val_f1_macro": 0.9794745484400657,
+          "test": {
+            "loss": 0.4130284623666243,
+            "accuracy": 0.9090909090909091,
+            "f1_macro": 0.8711201079622133,
+            "f1_per_class": [
+              0.8947368421052632,
+              1.0,
+              0.6666666666666666,
+              0.9230769230769231
+            ],
+            "support": [
+              17,
+              14,
+              6,
+              7
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 33,
+          "inner_val_f1_macro": 0.9485460191981931,
+          "test": {
+            "loss": 0.4029385637153279,
+            "accuracy": 0.9090909090909091,
+            "f1_macro": 0.9113289760348584,
+            "f1_per_class": [
+              0.8823529411764706,
+              0.9629629629629629,
+              0.8,
+              1.0
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              6
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 57,
+          "inner_val_f1_macro": 0.9124070374070373,
+          "test": {
+            "loss": 0.15544337034225464,
+            "accuracy": 0.9545454545454546,
+            "f1_macro": 0.9503968253968254,
+            "f1_per_class": [
+              0.9444444444444444,
+              1.0,
+              0.8571428571428571,
+              1.0
+            ],
+            "support": [
+              18,
+              13,
+              7,
+              6
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    }
+  }
+}

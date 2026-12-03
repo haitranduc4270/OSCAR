@@ -1,0 +1,250 @@
+{
+  "per_fold": {
+    "fold_1": {
+      "cross_mRNA": {
+        "mean": 0.5011478066444397,
+        "sd_total": 0.04089701175689697,
+        "R2_position": 0.5960073744203529,
+        "R2_patient": 0.001550030244396979,
+        "R2_residual_interaction": 0.4024425953352501,
+        "patient_mean_sd": 0.0016101326327770948,
+        "R2_token_index_only": 0.0011577144959891703,
+        "n_patients": 103,
+        "shape_per_patient": [
+          256,
+          32
+        ]
+      },
+      "cross_Proteomics": {
+        "mean": 0.5218229293823242,
+        "sd_total": 0.07673808932304382,
+        "R2_position": 0.5157977298629792,
+        "R2_patient": 0.0037343723221426083,
+        "R2_residual_interaction": 0.4804678978148782,
+        "patient_mean_sd": 0.004689427092671394,
+        "R2_token_index_only": 0.00040524042978152825,
+        "n_patients": 103,
+        "shape_per_patient": [
+          256,
+          32
+        ]
+      },
+      "self": {
+        "mean": 0.7982296943664551,
+        "sd_total": 0.12310352176427841,
+        "R2_position": 0.4071204714185609,
+        "R2_patient": 0.04599128023728155,
+        "R2_residual_interaction": 0.5468882483441576,
+        "patient_mean_sd": 0.026400262489914894,
+        "R2_token_index_only": 0.015078256995256709,
+        "n_patients": 103,
+        "shape_per_patient": [
+          769,
+          32
+        ]
+      }
+    },
+    "fold_2": {
+      "cross_mRNA": {
+        "mean": 0.5032712817192078,
+        "sd_total": 0.04287631809711456,
+        "R2_position": 0.5287672801254747,
+        "R2_patient": 0.0020474947679644923,
+        "R2_residual_interaction": 0.4691852251065608,
+        "patient_mean_sd": 0.0019401212921366096,
+        "R2_token_index_only": 0.001395354830188635,
+        "n_patients": 102,
+        "shape_per_patient": [
+          256,
+          32
+        ]
+      },
+      "cross_Proteomics": {
+        "mean": 0.5252411961555481,
+        "sd_total": 0.09281392395496368,
+        "R2_position": 0.42787879869897955,
+        "R2_patient": 0.009381244632981947,
+        "R2_residual_interaction": 0.5627399566680386,
+        "patient_mean_sd": 0.008989662863314152,
+        "R2_token_index_only": 0.00027057911524330314,
+        "n_patients": 102,
+        "shape_per_patient": [
+          256,
+          32
+        ]
+      },
+      "self": {
+        "mean": 0.829269289970398,
+        "sd_total": 0.1229623481631279,
+        "R2_position": 0.4195137050492095,
+        "R2_patient": 0.04660347220228413,
+        "R2_residual_interaction": 0.5338828227485064,
+        "patient_mean_sd": 0.026544911786913872,
+        "R2_token_index_only": 0.015122835450478529,
+        "n_patients": 102,
+        "shape_per_patient": [
+          769,
+          32
+        ]
+      }
+    },
+    "fold_3": {
+      "cross_mRNA": {
+        "mean": 0.5000223517417908,
+        "sd_total": 0.044879913330078125,
+        "R2_position": 0.6079963994256227,
+        "R2_patient": 0.001580945297465384,
+        "R2_residual_interaction": 0.3904226552769119,
+        "patient_mean_sd": 0.0017844747053459287,
+        "R2_token_index_only": 0.0012293538824401954,
+        "n_patients": 102,
+        "shape_per_patient": [
+          256,
+          32
+        ]
+      },
+      "cross_Proteomics": {
+        "mean": 0.521440863609314,
+        "sd_total": 0.07435963302850723,
+        "R2_position": 0.5101697141903957,
+        "R2_patient": 0.02022403731162518,
+        "R2_residual_interaction": 0.4696062484979791,
+        "patient_mean_sd": 0.010574775747954845,
+        "R2_token_index_only": 0.0004808712684961585,
+        "n_patients": 102,
+        "shape_per_patient": [
+          256,
+          32
+        ]
+      },
+      "self": {
+        "mean": 0.7598538994789124,
+        "sd_total": 0.13340307772159576,
+        "R2_position": 0.5162671185708483,
+        "R2_patient": 0.11064421994992185,
+        "R2_residual_interaction": 0.37308866147922987,
+        "patient_mean_sd": 0.044374167919158936,
+        "R2_token_index_only": 0.010722491605329357,
+        "n_patients": 102,
+        "shape_per_patient": [
+          769,
+          32
+        ]
+      }
+    },
+    "fold_4": {
+      "cross_mRNA": {
+        "mean": 0.5036137700080872,
+        "sd_total": 0.04076123982667923,
+        "R2_position": 0.5932534839107905,
+        "R2_patient": 0.001733204196102258,
+        "R2_residual_interaction": 0.4050133118931073,
+        "patient_mean_sd": 0.001696962513960898,
+        "R2_token_index_only": 0.001467767650830123,
+        "n_patients": 102,
+        "shape_per_patient": [
+          256,
+          32
+        ]
+      },
+      "cross_Proteomics": {
+        "mean": 0.5186803340911865,
+        "sd_total": 0.06707528233528137,
+        "R2_position": 0.487228690650745,
+        "R2_patient": 0.006262792740172312,
+        "R2_residual_interaction": 0.5065085166090827,
+        "patient_mean_sd": 0.005308190826326609,
+        "R2_token_index_only": 0.00046155744506168935,
+        "n_patients": 102,
+        "shape_per_patient": [
+          256,
+          32
+        ]
+      },
+      "self": {
+        "mean": 0.7219752073287964,
+        "sd_total": 0.1236935704946518,
+        "R2_position": 0.500258104349427,
+        "R2_patient": 0.05349507166934177,
+        "R2_residual_interaction": 0.4462468239812312,
+        "patient_mean_sd": 0.02860909141600132,
+        "R2_token_index_only": 0.013831856611376286,
+        "n_patients": 102,
+        "shape_per_patient": [
+          769,
+          32
+        ]
+      }
+    },
+    "fold_5": {
+      "cross_mRNA": {
+        "mean": 0.5031469464302063,
+        "sd_total": 0.04088211432099342,
+        "R2_position": 0.6179958270785328,
+        "R2_patient": 0.00092645204061939,
+        "R2_residual_interaction": 0.3810777208808478,
+        "patient_mean_sd": 0.0012443563900887966,
+        "R2_token_index_only": 0.001334378687166952,
+        "n_patients": 102,
+        "shape_per_patient": [
+          256,
+          32
+        ]
+      },
+      "cross_Proteomics": {
+        "mean": 0.5171204209327698,
+        "sd_total": 0.0668942779302597,
+        "R2_position": 0.4936889080567918,
+        "R2_patient": 0.0035221857264774665,
+        "R2_residual_interaction": 0.5027889062167308,
+        "patient_mean_sd": 0.003970041871070862,
+        "R2_token_index_only": 0.0004589345546801815,
+        "n_patients": 102,
+        "shape_per_patient": [
+          256,
+          32
+        ]
+      },
+      "self": {
+        "mean": 0.7458357214927673,
+        "sd_total": 0.12303095310926437,
+        "R2_position": 0.45773194749932294,
+        "R2_patient": 0.045966839713241336,
+        "R2_residual_interaction": 0.4963012127874357,
+        "patient_mean_sd": 0.026377689093351364,
+        "R2_token_index_only": 0.010159772539321377,
+        "n_patients": 102,
+        "shape_per_patient": [
+          769,
+          32
+        ]
+      }
+    }
+  },
+  "summary": {
+    "cross_mRNA": {
+      "R2_position": 0.5888040729921548,
+      "R2_patient": 0.0015676253093097007,
+      "R2_residual_interaction": 0.4096283016985356,
+      "mean": 0.5022404313087463,
+      "R2_position_sd_over_folds": 0.03129410553849835,
+      "R2_token_index_only": 0.0013169139093230152
+    },
+    "cross_Proteomics": {
+      "R2_position": 0.48695276829197826,
+      "R2_patient": 0.008624926546679903,
+      "R2_residual_interaction": 0.5044223051613418,
+      "mean": 0.5208611488342285,
+      "R2_position_sd_over_folds": 0.03132489099880883,
+      "R2_token_index_only": 0.00041543656265257214
+    },
+    "self": {
+      "R2_position": 0.46017826937747375,
+      "R2_patient": 0.06054017675441412,
+      "R2_residual_interaction": 0.4792815538681122,
+      "mean": 0.7710327625274658,
+      "R2_position_sd_over_folds": 0.04295828996178501,
+      "R2_token_index_only": 0.012983042640352452
+    }
+  }
+}

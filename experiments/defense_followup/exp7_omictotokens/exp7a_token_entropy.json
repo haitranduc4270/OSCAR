@@ -1,0 +1,35 @@
+{
+  "token_diversity_by_omic": {
+    "mRNA": {
+      "off_diag_cos_mean": 0.364102429151535,
+      "off_diag_abs_cos_mean": 0.3705095052719116,
+      "effective_rank_mean_of_32": 28.629447206714683
+    },
+    "CNV": {
+      "off_diag_cos_mean": 0.054408787935972217,
+      "off_diag_abs_cos_mean": 0.1504789561033249,
+      "effective_rank_mean_of_32": 31.20821634481776
+    },
+    "Proteomics": {
+      "off_diag_cos_mean": 0.03216616176068783,
+      "off_diag_abs_cos_mean": 0.14512207210063935,
+      "effective_rank_mean_of_32": 31.363963457590824
+    }
+  },
+  "cross_attention_entropy": {
+    "CNV_to_mRNA": {
+      "normalized_entropy_mean": 0.980240797996521,
+      "normalized_entropy_std": 0.0006063440280803164,
+      "max_attn_weight_mean": 0.01260670628398657,
+      "uniform_baseline_weight": 0.00390625,
+      "inter_patient_weight_std": 0.001777104684151709
+    },
+    "mRNA_to_Prot": {
+      "normalized_entropy_mean": 0.9853738903999328,
+      "normalized_entropy_std": 0.00040345333728568236,
+      "max_attn_weight_mean": 0.011101888120174408,
+      "uniform_baseline_weight": 0.00390625,
+      "inter_patient_weight_std": 0.0015501690097153187
+    }
+  }
+}

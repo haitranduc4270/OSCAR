@@ -1,0 +1,115 @@
+{
+  "attribution_comparison_by_omic": {
+    "CNV": {
+      "spearman_van_vs_ixg": 0.4248867359941279,
+      "spearman_van_vs_ig": 0.42514495606419633,
+      "spearman_ixg_vs_ig": 0.9978084498572122,
+      "top20_overlap_van_vs_ixg": 0.215,
+      "top20_overlap_van_vs_ig": 0.2125,
+      "top20_overlap_ixg_vs_ig": 0.95
+    },
+    "Proteomics": {
+      "spearman_van_vs_ixg": 0.7711850403414304,
+      "spearman_van_vs_ig": 0.741707282234188,
+      "spearman_ixg_vs_ig": 0.9445652691448656,
+      "top20_overlap_van_vs_ixg": 0.5525,
+      "top20_overlap_van_vs_ig": 0.5175,
+      "top20_overlap_ixg_vs_ig": 0.8574999999999999
+    },
+    "mRNA": {
+      "spearman_van_vs_ixg": 0.7645888212372847,
+      "spearman_van_vs_ig": 0.7642933110996312,
+      "spearman_ixg_vs_ig": 0.9993182162065377,
+      "top20_overlap_van_vs_ixg": 0.11000000000000001,
+      "top20_overlap_van_vs_ig": 0.11000000000000001,
+      "top20_overlap_ixg_vs_ig": 0.9625
+    }
+  },
+  "adebayo_sanity_check_by_omic": {
+    "CNV": {
+      "spearman_van_trained_vs_rand": 0.5305578425858489,
+      "spearman_ig_trained_vs_rand": 0.733869520024694,
+      "top20_overlap_van_rand": 0.35750000000000004,
+      "top20_overlap_ig_rand": 0.28250000000000003
+    },
+    "Proteomics": {
+      "spearman_van_trained_vs_rand": 0.31736623915715845,
+      "spearman_ig_trained_vs_rand": 0.4363734049552435,
+      "top20_overlap_van_rand": 0.31,
+      "top20_overlap_ig_rand": 0.3075
+    },
+    "mRNA": {
+      "spearman_van_trained_vs_rand": 0.7951443629883908,
+      "spearman_ig_trained_vs_rand": 0.8023649247740894,
+      "top20_overlap_van_rand": 0.40499999999999997,
+      "top20_overlap_ig_rand": 0.3725
+    }
+  },
+  "luma_signed_hallmark_ig_pos100_sig": [],
+  "luma_signed_hallmark_ig_neg100_sig": [
+    {
+      "term": "HALLMARK_E2F_TARGETS",
+      "overlap": 15,
+      "term_size": 200,
+      "query_size": 80,
+      "pval": 3.0012834928894885e-15,
+      "genes": [
+        "ATAD2",
+        "BARD1",
+        "BRCA2",
+        "BRMS1L",
+        "CDK1",
+        "CDKN3",
+        "CHEK1",
+        "CKS1B",
+        "DEK",
+        "HELLS",
+        "LMNB1",
+        "RFC3",
+        "SMC4",
+        "XRCC6",
+        "ZW10"
+      ],
+      "fdr_q": 1.5006417464447443e-13
+    },
+    {
+      "term": "HALLMARK_G2M_CHECKPOINT",
+      "overlap": 11,
+      "term_size": 199,
+      "query_size": 80,
+      "pval": 5.150119512973512e-10,
+      "genes": [
+        "BARD1",
+        "BRCA2",
+        "CDK1",
+        "CDKN3",
+        "CHEK1",
+        "CKS1B",
+        "INCENP",
+        "KIF11",
+        "LMNB1",
+        "SMC4",
+        "TTK"
+      ],
+      "fdr_q": 1.287529878243378e-08
+    },
+    {
+      "term": "HALLMARK_MITOTIC_SPINDLE",
+      "overlap": 8,
+      "term_size": 199,
+      "query_size": 80,
+      "pval": 1.5328332102077297e-06,
+      "genes": [
+        "BRCA2",
+        "CDK1",
+        "INCENP",
+        "KIF11",
+        "KPTN",
+        "LMNB1",
+        "SMC4",
+        "TTK"
+      ],
+      "fdr_q": 2.5547220170128827e-05
+    }
+  ]
+}

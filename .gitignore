@@ -63,7 +63,10 @@ attention_plots/
 # Other
 csv/*
 
-experiments/*
+# experiments: code/docs/results are tracked; only runtime noise is ignored
+# (global *.log, __pycache__/ and *.pyc rules already cover logs/cache)
+!experiments/round2/results/
+!experiments/round2/results/*.json
 scripts/*
 # Local experiment archive (md + code snapshots)
 changelog/
