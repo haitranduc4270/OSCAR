@@ -191,13 +191,13 @@ Thí nghiệm khảo sát độ nhạy của **TokenOSCAR (full: cross gate + se
 |---|---|---|---|---|---|
 | MOT *(orig)* | 89.28 ± 3.19 | 95.87 ± 1.52 | 87.27 ± 2.13 | 90.81 | 0.00 |
 | **MOT + `256 × 32`** | **89.86 ± 2.89** | 95.58 ± 1.48 | **89.53 ± 2.75** | **91.65** | **+0.85** |
-| MoXGATE *(orig)* | 86.82 ± 2.69 | 96.02 ± 0.76 | 86.09 ± 2.86 | 89.64 | 0.00 |
+| MoXGATE *(orig)* | 87.32 ± 3.21 | 95.29 ± 1.44 | 85.27 ± 6.07 | 89.29 | 0.00 |
 | **MoXGATE + `256 × 32`** | 84.27 ± 2.63 | 96.02 ± 1.29 | **89.40 ± 4.60** | **89.90** | **+0.25** |
 | **TokenOSCAR (`256 × 32`)** | **89.93 ± 2.15** | **97.34 ± 1.30** | 89.26 ± 2.55 | **92.18** | — |
 
 **Nhận xét:**
 
-- **Cách chiếu `OmicToTokens (256 × 32)` thực sự mang lại lợi ích, nhưng không tự tạo ra hiệu năng vượt trội một cách độc lập:** Khi gắn cùng bộ projection `256 × 32`, `MOT` tăng rõ về Macro-F1 (`+0.85%`, đặc biệt COADREAD `+2.26%`), còn `MoXGATE` chỉ tăng nhẹ F1 (`+0.25%`) và giảm nhẹ Acc (`-0.27%`, tụt mạnh trên BRCA `-2.55%` F1).
+- **Cách chiếu `OmicToTokens (256 × 32)` thực sự mang lại lợi ích, nhưng không tự tạo ra hiệu năng vượt trội một cách độc lập:** Khi gắn cùng bộ projection `256 × 32`, `MOT` tăng rõ về Macro-F1 (`+0.85%`, đặc biệt COADREAD `+2.26%`), còn `MoXGATE` chỉ tăng nhẹ F1 (`+0.61%`) và giảm nhẹ Acc (`-0.28%`, tụt mạnh trên BRCA `-3.05%` F1).
 - **Cần kiến trúc phía sau đủ khả năng khai thác chuỗi token dài:** `MOT` tận dụng tốt hơn `MoXGATE` vì Transformer Encoder 2 lớp có đầy đủ Pre-LN, Residual và FFN; ngược lại, `JointCrossAttention` của `MoXGATE` không có Residual/LayerNorm/FFN và bị phạt Frobenius `λ₂‖W_c‖_F²`, nên dễ bị over-smoothing trên chuỗi 768 token.
 - **Lợi thế của TokenOSCAR đến từ sự kết hợp đồng bộ giữa projection và kiến trúc fusion:** Ngay cả khi đặt trên cùng mặt bằng `256 × 32`, **TokenOSCAR** vẫn vượt cả `MOT + 256 × 32` (`+0.82%` Avg Acc / `+0.53%` Avg F1) lẫn `MoXGATE + 256 × 32` (`+2.32%` Avg Acc / `+2.28%` Avg F1), khẳng định hiệu năng không chỉ đến từ tokenization mà còn cần **ordered cross-attention**, **gated fusion** và **self-attention có gate** để khai thác hiệu quả biểu diễn đa token.
 

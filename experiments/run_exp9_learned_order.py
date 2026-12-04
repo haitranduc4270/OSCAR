@@ -553,6 +553,15 @@ def run_tcga_learned_edges(
             "lam2": 0.0,
             "lam_bin": 0.0,
         },
+        "fixed_hub_2edge": {
+            "desc": "Fixed mRNA hub 2-edge (mRNA->CNV, mRNA->Proteomics) G=1 (weighted residual control)",
+            "learnable_edges": False,
+            "fixed_edge_weights": [0.0, 0.0, 1.0, 1.0, 0.0, 0.0],
+            "reg_mode": "none",
+            "lam1": 0.0,
+            "lam2": 0.0,
+            "lam_bin": 0.0,
+        },
         "learned_edge_free": {
             "desc": "6 learnable directed edge gates, pure CE (no edge regularization)",
             "learnable_edges": True,
