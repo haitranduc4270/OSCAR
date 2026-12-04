@@ -24,7 +24,7 @@ Reference: **TokenOSCAR (256x32)** — BRCA `89.93 ± 2.15%`, LUNG `97.34 ± 1.3
 | `fixed_gate_0.5` | 88.70 ± 2.20% | 96.61 ± 1.00% | 87.31 ± 5.89% | 90.87% |
 | `fixed_gate_1.0` | 89.72 ± 2.63% | 95.44 ± 1.41% | 89.31 ± 5.85% | 91.49% |
 | `chained_FT` | 89.67 ± 3.20% | 96.62 ± 1.00% | 87.81 ± 3.91% | 91.36% |
-| `unrestricted_all2all` | 90.42 ± 2.58% | 96.91 ± 1.27% | 86.78 ± 4.65% | 91.37% |
+| `unrestricted_all2all` | 88.26 ± 2.44% | 95.73 ± 1.09% | 87.68 ± 1.76% | 90.56% |
 
 ## Exp 2b: BRCA Gate Distribution & Variance Audit (Q3)
 - **Proteomics**: mean=0.5209, within-patient coord std=0.0705, IQR=0.0924, range=[0.329, 0.760], frac>0.5=60.24%, Kruskal-Wallis p=1.11e-68

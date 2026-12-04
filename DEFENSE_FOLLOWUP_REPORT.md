@@ -102,13 +102,13 @@
 | --------------------------------------------- | ----------------- | ----------------- | ----------------- | ---------- | ------------ |
 | `TokenOSCAR (Z_T, 2 directed edges)`          | **89.93 ± 2.15%** | **97.34 ± 1.30%** | **89.26 ± 2.55%** | **92.18%** | —            |
 | `chained_FT` (dùng $F_T$ thay $Z_T$ ở Step 2) | 89.67 ± 3.20%     | 96.62 ± 1.00%     | 87.81 ± 3.91%     | 91.36%     | **-0.82%**   |
-| `unrestricted_all2all` (cả 6 cạnh có hướng)   | 90.42 ± 2.58%     | 96.91 ± 1.27%     | 86.78 ± 4.65%     | 91.37%     | **-0.81%**   |
+| `unrestricted_all2all` (cả 6 cạnh có hướng, $G=1$, 1 seed) | 88.26 ± 2.44%    | 95.73 ± 1.09%     | 87.68 ± 1.76%     | 90.56%     | **-1.62%**   |
 
 
 **Kết luận rút ra (Q4, Q15):**
 
 - Dùng `Z_T` gốc ở Step 2 vượt `chained_FT` trên **cả 3 tập** (+0.82% Avg F1), ủng hộ giả thuyết tránh khuếch đại nhiễu CNV sang RPPA.
-- Mở toàn bộ 6 cạnh `unrestricted_all2all` nhỉnh nhẹ trên BRCA (+0.49%) nhưng giảm trên LUNG (-0.43%) và tụt mạnh trên tập nhỏ COADREAD (-2.48%, std tăng lên $\pm 4.65$), cho thấy đồ thị 2 cạnh gọn hơn giúp kiểm soát overfit tốt hơn ở chế độ cỡ mẫu nhỏ.
+- Mở toàn bộ 6 cạnh `unrestricted_all2all` (đã chạy lại đúng: 6 cạnh cùng cộng dồn với trọng số cố định $G=1.0$; bản trước truyền 6 cạnh không trọng số nên mô hình chỉ giữ cạnh cuối cho mỗi đích, thực chất chỉ còn 3 cạnh) kém đồ thị 2 cạnh trên **cả 3 tập**: BRCA -1.67%, LUNG -1.61%, COADREAD -1.58% (Avg -1.62%). Kết quả nhất quán với `all2all_norm_fixed` 3 seed (91.33%, mục Exp 9), cho thấy đồ thị 2 cạnh gọn hơn giúp kiểm soát overfit tốt hơn. Lưu ý: dòng này là 1 seed (seed mặc định), sai khác với bản 3 seed (-0.77%) nằm trong dao động giữa các seed.
 
 ---
 

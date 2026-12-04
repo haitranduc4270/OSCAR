@@ -51,6 +51,10 @@ VARIANTS = {
         "fixed_gate_value": None,
         "use_original_for_proteomics": True,
         "cross_edges": ALL_6_EDGES,
+        # Without edge weights the model takes the unweighted branch, which overwrites tokens[dst]
+        # so only the last edge per destination survives. Fixed G=1.0 uses the weighted/normalized
+        # residual branch that actually sums all 6 edges (same as all2all_norm_fixed in exp9).
+        "fixed_edge_weights": [1.0] * 6,
     },
 }
 
@@ -76,6 +80,7 @@ def build_variant(oscar_cfg: dict, dims: dict[str, int], vcfg: dict) -> TokenOSC
         use_self_attention=True,
         cross_order=("CNV", "mRNA", "Proteomics"),
         cross_edges=vcfg["cross_edges"],
+        fixed_edge_weights=vcfg.get("fixed_edge_weights"),
         fixed_gate_value=vcfg["fixed_gate_value"],
     )
 
@@ -83,14 +88,17 @@ def build_variant(oscar_cfg: dict, dims: dict[str, int], vcfg: dict) -> TokenOSC
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--variants", nargs="*", default=None, help="Subset of variants to (re)run; merged into existing JSON")
     args = parser.parse_args()
     out_dir = args.out_dir
+    out_path = out_dir / "gate_and_wiring_results.json"
+    selected = list(args.variants) if args.variants else list(VARIANTS)
 
     configure_runtime()
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    results: dict[str, dict] = {}
+    results: dict[str, dict] = json.loads(out_path.read_text()) if out_path.exists() else {}
     for cohort in ("BRCA", "LUNG", "COADREAD"):
         spec = COHORTS[cohort]
         oscar_cfg = yaml.safe_load(open(ROOT / spec["oscar"]))
@@ -102,9 +110,10 @@ def main() -> None:
         }
         folds = [load_fold(folds_dir / f"fold_{i}", ref_cols, spec["prefix"]) for i in range(1, 6)]
         dims = {name: folds[0]["dev"][name].shape[1] for name in ("mRNA", "CNV", "Proteomics")}
-        results[cohort] = {}
+        results.setdefault(cohort, {})
 
-        for vname, vcfg in VARIANTS.items():
+        for vname in selected:
+            vcfg = VARIANTS[vname]
             rows = []
             for fid, fold in enumerate(folds, start=1):
                 row = run_oscar_fold(
@@ -125,8 +134,8 @@ def main() -> None:
                 flush=True,
             )
 
-    (out_dir / "gate_and_wiring_results.json").write_text(json.dumps(results, indent=2))
-    print(f"[Exp2/3] Saved results to {out_dir / 'gate_and_wiring_results.json'}", flush=True)
+    out_path.write_text(json.dumps(results, indent=2))
+    print(f"[Exp2/3] Saved results to {out_path}", flush=True)
 
 
 if __name__ == "__main__":
