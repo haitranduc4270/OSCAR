@@ -1,0 +1,30 @@
+[PathwayAblation] device=cuda sections=['exp238'] cohorts=['BRCA', 'LUNG', 'COADREAD']
+[SKIP exp238:fixed_gate_0.5 BRCA] F1=89.02±3.63% Acc=90.80±2.29%
+[SKIP exp238:fixed_gate_0.5 LUNG] F1=96.16±1.44% Acc=96.19±1.42%
+[SKIP exp238:fixed_gate_0.5 COADREAD] F1=90.16±2.42% Acc=91.45±2.16%
+[SKIP exp238:fixed_gate_1.0 BRCA] F1=88.10±1.95% Acc=89.82±1.20%
+[SKIP exp238:fixed_gate_1.0 LUNG] F1=94.71±3.08% Acc=94.73±3.07%
+[SKIP exp238:fixed_gate_1.0 COADREAD] F1=88.31±6.66% Acc=90.57±4.27%
+[SKIP exp238:chained_FT BRCA] F1=88.93±2.55% Acc=91.00±1.91%
+[SKIP exp238:chained_FT LUNG] F1=96.46±1.51% Acc=96.48±1.49%
+[SKIP exp238:chained_FT COADREAD] F1=90.14±4.49% Acc=91.45±3.85%
+[DONE exp238:unrestricted_all2all BRCA] params=27,756,898 F1=87.74±3.06% Acc=89.43±1.89%
+[DONE exp238:unrestricted_all2all LUNG] params=28,236,905 F1=96.17±1.42% Acc=96.19±1.41%
+[DONE exp238:unrestricted_all2all COADREAD] params=28,234,940 F1=86.17±3.92% Acc=88.75±1.97%
+[SKIP exp238:attn_sigmoid BRCA] F1=89.24±3.13% Acc=90.41±1.91%
+[SKIP exp238:attn_sigmoid LUNG] F1=95.88±1.78% Acc=95.90±1.77%
+[SKIP exp238:attn_sigmoid COADREAD] F1=86.58±5.64% Acc=89.20±3.26%
+[SKIP exp238:attn_sparsemax BRCA] F1=86.82±2.45% Acc=89.43±1.71%
+[SKIP exp238:attn_sparsemax LUNG] F1=96.16±1.57% Acc=96.19±1.56%
+[SKIP exp238:attn_sparsemax COADREAD] F1=83.09±5.77% Acc=87.84±1.80%
+[SKIP exp238:attn_sinkhorn BRCA] F1=87.36±2.80% Acc=89.43±2.26%
+[SKIP exp238:attn_sinkhorn LUNG] F1=95.43±1.65% Acc=95.46±1.64%
+[SKIP exp238:attn_sinkhorn COADREAD] F1=86.10±3.05% Acc=88.30±2.13%
+[SKIP exp238:attn_linear_elu BRCA] F1=90.39±2.70% Acc=91.58±2.37%
+[SKIP exp238:attn_linear_elu LUNG] F1=95.73±1.50% Acc=95.75±1.49%
+[SKIP exp238:attn_linear_elu COADREAD] F1=87.34±5.90% Acc=89.64±3.70%
+[SKIP exp238:tok_layernorm BRCA] F1=86.89±3.05% Acc=89.63±2.37%
+[SKIP exp238:tok_layernorm LUNG] F1=96.47±1.43% Acc=96.48±1.42%
+[SKIP exp238:tok_layernorm COADREAD] F1=91.58±3.29% Acc=91.90±2.69%
+
+[PathwayAblation] ALL DONE! Saved to /home/user1/Documents/OSCAR/experiments/pathway_ablation_suite/results.json
