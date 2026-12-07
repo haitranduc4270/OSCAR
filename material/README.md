@@ -1,25 +1,10 @@
-# Tài liệu cập nhật `main.pdf` theo Proposed Framework (`256×32`)
+# Figures still used with [`main.pdf`](../main.pdf)
 
-Thư mục này chứa toàn bộ hình ảnh mới (chú thích tiếng Anh) và danh sách các điểm cần cập nhật cho `main.pdf` theo **Proposed method / Proposed framework** (cấu hình mặc định `T = 256, M = 32`) và protocol **matched 5-fold**.
+The current thesis does not include the consensus, Cohen's *d*, or CNV–mRNA concordance panels. The file kept here is the gate figure corresponding to Figure B.1:
 
-- **Tên gọi:** không dùng tên "OSCAR" hay "TokenOSCAR" trong báo cáo; gọi thống nhất là **Proposed method** hoặc **Proposed framework**.
-- **Baselines:** bỏ **MOT** (không phù hợp để so sánh cùng); chỉ so sánh với 5 baseline: `MoXGATE`, `MoGCN`, `MOGONET`, `moBRCA-net`, `DeepMoIC`.
-- **Không đưa phần khảo sát `T×M` sweep** vào báo cáo.
+- `material/token_oscar_biomarker/fig5_4_tokenoscar_gate.png`
 
----
-
-## 1. Danh mục hình ảnh trong `material/`
-
-### `material/token_oscar_biomarker/` — Hình Chương 5 (BRCA, Proposed method `256×32`)
-- `fig5_1_tokenoscar_consensus_annotated.png` — Thay **Fig 5.1** (5-fold consensus gradient, top-12 mỗi subtype).
-- `fig5_2_tokenoscar_cohens_d.png` — Thay **Fig 5.2** (one-versus-rest Cohen's *d* cho 94 consensus features).
-- `fig5_3_tokenoscar_cnv_mrna_her2.png` — Thay **Fig 5.3** (đồng thuận CNV vs mRNA trên HER2-enriched).
-- `fig5_4_tokenoscar_gate.png` — Thay **Fig 5.4** (trung bình gate và tỉ lệ phần tử `> 0.5` theo subtype trên tập val).
-
-### `material/oscar_1x128/` — Hình cũ từ nhánh `draft` (giữ để đối chiếu)
-- `cohens_d_by_subtype.png`, `cnv_mrna_concordance_her2.png`, `gate_by_subtype.png`.
-
----
+Regenerate from the repo root with `python -m analysis.token_oscar_gate_fig` (writes under `bio_material/results_v2/token_oscar_report_assets/`).
 
 ## 2. Các nội dung và claim trong `main.pdf` cần thay đổi
 
@@ -62,18 +47,12 @@ Thư mục này chứa toàn bộ hình ảnh mới (chú thích tiếng Anh) v�
 
 ---
 
-## 3. Tái lập hình từ code trong `metrix/`
+## 3. Tái lập hình từ code trong `analysis/`
 
 ```bash
-# 1. Vẽ 2 hình so sánh baseline & theo fold (tiếng Anh)
-.venv/bin/python metrix/plot_token_oscar_report.py
+# Retrain 5 BRCA folds and save weights used for Figure B.1
+.venv/bin/python -m analysis.token_oscar_retrain_save
 
-# 2. Retrain 5 fold BRCA (256x32) và lưu weights
-PYTHONPATH=. .venv/bin/python metrix/token_oscar_retrain_save.py
-
-# 3. Chạy consensus + DE và vẽ Fig 5.1–5.3
-PYTHONPATH=. .venv/bin/python metrix/token_oscar_biomarker_figs.py
-
-# 4. Tính gate và vẽ Fig 5.4
-PYTHONPATH=. .venv/bin/python metrix/token_oscar_gate_fig.py
+# Token-wise gate summary (Figure B.1)
+.venv/bin/python -m analysis.token_oscar_gate_fig
 ```

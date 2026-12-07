@@ -9,7 +9,7 @@ mapping; default T_mRNA=T_CNV=256, T_RPPA=16, M=32):
   Group 2 (t53):       Table 5.3 Cross-Attention Order (5 new permutations + full)
   Group 3 (t54):       Sensitivity T x M (5 new + full) & 1x128 Attention Contrast (3 new)
   Group 4 (exp238):    Exp 2a Fixed Gates, Exp 3 Wiring, Exp 8 Softmax Alternatives (9 variants)
-  Group 5 (baselines): Generalization to MOT & MoXGATE with PathwayBottleneckToTokens (2 variants)
+  Group 5 (baselines): MoXGATE with PathwayBottleneckToTokens (Table C.5)
 
 Supports automatic resume via incremental JSON checkpointing.
 """
@@ -39,72 +39,12 @@ from models.pathway_tokenizer import (
 )
 from models.token_oscar import ALL_DIRECTED_EDGES, TokenOSCARModel
 from oscar_utils import _read_split_matrix, configure_runtime, run_oscar_fold, summarize
-from train_baselines_matched import MOXGATE_CONFIGS, _run_batch_model_fold
+from train_baselines_matched import MOXGATE_CONFIGS
 from train_baselines_token import TokenModalitySelfAttention
 from train_token_oscar_matched import COHORTS, MATCHED_MAX_EPOCHS, _stems, load_fold
 
 OUT_DIR = ROOT / "experiments/pathway_ablation_suite"
 UNMAPPED_DIMS = {"mRNA": 64, "CNV": 64, "Proteomics": 16}
-
-
-class PathwayMOTModel(nn.Module):
-    """MOT replacing OmicToTokens with PathwayBottleneckToTokens (all 3 omics)."""
-
-    def __init__(
-        self,
-        pathway_specs: dict[str, dict],
-        num_classes: int,
-        num_tokens_map: dict[str, int],
-        token_dim: int = 32,
-        n_heads: int = 4,
-        n_layers: int = 2,
-        dropout: float = 0.3,
-        omic_order: tuple[str, ...] = ("CNV", "mRNA", "Proteomics"),
-    ):
-        super().__init__()
-        self.omic_order = tuple(k for k in omic_order if k in pathway_specs)
-        self.num_tokens_map = {k: int(num_tokens_map[k]) for k in self.omic_order}
-        self.token_dim = token_dim
-        self.proj = nn.ModuleDict(
-            {
-                name: PathwayBottleneckToTokens(
-                    spec=pathway_specs[name],
-                    num_tokens=self.num_tokens_map[name],
-                    token_dim=token_dim,
-                    dropout=dropout,
-                    unmapped_dim=UNMAPPED_DIMS[name],
-                )
-                for name in self.omic_order
-            }
-        )
-        layer = nn.TransformerEncoderLayer(
-            d_model=token_dim,
-            nhead=n_heads,
-            dim_feedforward=token_dim * 4,
-            dropout=dropout,
-            activation="gelu",
-            batch_first=True,
-            norm_first=True,
-        )
-        self.encoder = nn.TransformerEncoder(
-            layer,
-            num_layers=n_layers,
-            norm=nn.LayerNorm(token_dim),
-            enable_nested_tensor=False,
-        )
-        self.classifier = nn.Sequential(
-            nn.Linear(token_dim * len(self.omic_order), 128),
-            nn.ReLU(),
-            nn.Dropout(dropout),
-            nn.Linear(128, num_classes),
-        )
-
-    def forward(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
-        tokens = torch.cat([self.proj[k](batch[k]) for k in self.omic_order], dim=1)
-        h = self.encoder(tokens)
-        splits = torch.split(h, [self.num_tokens_map[k] for k in self.omic_order], dim=1)
-        pooled = torch.cat([s.mean(dim=1) for s in splits], dim=-1)
-        return self.classifier(pooled)
 
 
 class PathwayMoXGATEModel(BaseLightningModel):
@@ -292,9 +232,8 @@ SECTIONS: dict[str, dict[str, dict]] = {
         "attn_linear_elu": _default_oscar_cfg(attn_type="linear_elu"),
         "tok_layernorm": _default_oscar_cfg(token_layernorm=True),
     },
-    # Group 5: Baseline Generalization (MOT & MoXGATE with PathwayBottleneckToTokens)
+    # Group 5: MoXGATE with PathwayBottleneckToTokens (Table C.5)
     "baselines": {
-        "mot_pathway": {"kind": "mot", "num_tokens": 256, "rppa_tokens": 16, "token_dim": 32},
         "moxgate_pathway": {"kind": "moxgate", "num_tokens": 256, "rppa_tokens": 16, "token_dim": 32},
     },
 }
@@ -343,14 +282,6 @@ def build_variant(
             pathway_specs=pw_specs,
             pathway_unmapped_dim_per_omic=UNMAPPED_DIMS,
         )
-    if kind == "mot":
-        num_classes = int(oscar_cfg["model"]["num_classes"])
-        return PathwayMOTModel(
-            pathway_specs=pw_specs,
-            num_classes=num_classes,
-            num_tokens_map=num_tokens_map,
-            token_dim=int(vcfg["token_dim"]),
-        )
     if kind == "moxgate":
         mox_cfg = yaml.safe_load(open(ROOT / MOXGATE_CONFIGS[cohort_name]))
         mcfg, tcfg = mox_cfg["model"], mox_cfg["train"]
@@ -394,14 +325,6 @@ def run_variant_folds(
                 device,
                 MATCHED_MAX_EPOCHS,
                 build=lambda: build_variant(cohort_name, oscar_cfg, dims, vcfg, pw_specs),
-            )
-        elif kind == "mot":
-            row = _run_batch_model_fold(
-                fold,
-                device,
-                lambda _d: build_variant(cohort_name, oscar_cfg, dims, vcfg, pw_specs),
-                lr=2e-4,
-                weight_decay=1e-4,
             )
         elif kind == "moxgate":
             mox_cfg = yaml.safe_load(open(ROOT / MOXGATE_CONFIGS[cohort_name]))

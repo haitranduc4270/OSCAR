@@ -1,5 +1,4 @@
-"""Clean PyTorch implementations of the 5 multi-omics baselines for matched 5-fold:
-  - MOT        (Multi-omics Transformer)
+"""Clean PyTorch implementations of the thesis baselines for matched 5-fold:
   - DeepMoIC   (AE + SNF + Deep Residual GCN)
   - MoGCN      (AE + SNF + Shallow GCN)
   - MOGONET    (Per-omic GCN + VCDN)
@@ -93,63 +92,7 @@ def build_snf_adj(views: list[np.ndarray], k: int = 20, t: int = 10) -> torch.Te
 
 
 # ---------------------------------------------------------------------------
-# 1. MOT — Multi-omics Transformer
-# ---------------------------------------------------------------------------
-
-
-class MOTModel(nn.Module):
-    """Each omic is projected to one token; symmetric Transformer over omic tokens."""
-
-    def __init__(
-        self,
-        input_dims: dict[str, int],
-        num_classes: int,
-        d_model: int = 128,
-        n_heads: int = 4,
-        n_layers: int = 2,
-        dropout: float = 0.3,
-        omic_order: tuple[str, ...] = ("CNV", "mRNA", "Proteomics"),
-    ):
-        super().__init__()
-        self.omic_order = tuple(k for k in omic_order if k in input_dims)
-        self.proj = nn.ModuleDict(
-            {
-                name: nn.Sequential(
-                    nn.Linear(input_dims[name], d_model),
-                    nn.LayerNorm(d_model),
-                    nn.GELU(),
-                    nn.Dropout(dropout),
-                )
-                for name in self.omic_order
-            }
-        )
-        layer = nn.TransformerEncoderLayer(
-            d_model=d_model,
-            nhead=n_heads,
-            dim_feedforward=d_model * 4,
-            dropout=dropout,
-            activation="gelu",
-            batch_first=True,
-            norm_first=True,
-        )
-        self.encoder = nn.TransformerEncoder(
-            layer, num_layers=n_layers, norm=nn.LayerNorm(d_model), enable_nested_tensor=False
-        )
-        self.classifier = nn.Sequential(
-            nn.Linear(d_model * len(self.omic_order), d_model),
-            nn.ReLU(),
-            nn.Dropout(dropout),
-            nn.Linear(d_model, num_classes),
-        )
-
-    def forward(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
-        tokens = torch.stack([self.proj[k](batch[k]) for k in self.omic_order], dim=1)
-        h = self.encoder(tokens)
-        return self.classifier(h.reshape(h.size(0), -1))
-
-
-# ---------------------------------------------------------------------------
-# 2. MoGCN (AE + SNF + shallow GCN) & 3. DeepMoIC (AE + SNF + deep residual GCN)
+# MoGCN (AE + SNF + shallow GCN) & DeepMoIC (AE + SNF + deep residual GCN)
 # ---------------------------------------------------------------------------
 
 
