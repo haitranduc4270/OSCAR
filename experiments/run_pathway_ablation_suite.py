@@ -255,6 +255,11 @@ def build_variant(
     if kind == "oscar":
         model_cfg = oscar_cfg["model"]
         train_cfg = oscar_cfg["train"]
+        use_sa = bool(vcfg["use_self_attention"])
+        # Self-gate / pos_embed require self-attention; default them to follow use_sa
+        # so NoSA variants (use_self_attention=False) build cleanly.
+        use_self_gate = bool(vcfg.get("use_self_gate", use_sa))
+        use_pos_embed = bool(vcfg.get("use_pos_embed", use_sa))
         return TokenOSCARModel(
             input_dims=dims,
             num_classes=int(model_cfg["num_classes"]),
@@ -270,7 +275,9 @@ def build_variant(
             use_cross_attention=bool(vcfg["use_cross_attention"]),
             use_gated_fusion=bool(vcfg["use_gated_fusion"]),
             use_original_for_proteomics=bool(vcfg["use_original_for_proteomics"]),
-            use_self_attention=bool(vcfg["use_self_attention"]),
+            use_self_attention=use_sa,
+            use_self_gate=use_self_gate,
+            use_pos_embed=use_pos_embed,
             cross_order=tuple(vcfg["cross_order"]),
             cross_edges=vcfg["cross_edges"],
             fixed_edge_weights=vcfg.get("fixed_edge_weights"),
