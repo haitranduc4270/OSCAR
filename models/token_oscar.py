@@ -258,6 +258,7 @@ class TokenOSCARModel(BaseLightningModel):
         pathway_specs: dict[str, dict] | None = None,
         pathway_unmapped_dim: int = 0,
         pathway_unmapped_dim_per_omic: dict[str, int] | None = None,
+        pathway_use_pathway: bool = True,
         pathway_mid_dim: int | None = None,
         pathway_proj_per_pathway: int = 8,
         learnable_edges: bool = False,
@@ -358,6 +359,7 @@ class TokenOSCARModel(BaseLightningModel):
                             token_dim=token_dim,
                             dropout=dropout,
                             unmapped_dim=unmapped_dim_map[name],
+                            use_pathway=pathway_use_pathway,
                             token_layernorm=token_layernorm,
                             bottleneck_mid_dim=pathway_mid_dim,
                         )

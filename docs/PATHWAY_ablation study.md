@@ -46,6 +46,20 @@ Báo cáo này chạy lại **toàn bộ bộ thí nghiệm Ablation Study** c�
 - **Phát hiện nổi bật nhất của toàn bộ thí nghiệm:** Biến thể **`Pathway-TokenOSCAR (Cross-Attention + Cross Gate, bỏ Self-Attention)`** đạt **`92.30%` Avg F1 / `93.28%` Avg Acc** (BRCA `89.58%` F1 / `91.78%` Acc, LUNG `96.16%`, COADREAD `91.16%`) — **vượt cả `OmicToTokens Full` (`92.18%` F1 / `93.25%` Acc)**. Tương tự, `Without cross-attention` (`92.19%` F1) và `Without self gate` (`92.00%` F1) cũng đều vượt `Full (4/4)` (`91.52%`), cho thấy trên nền pathway bottleneck `1,497`-dim, chỉ cần **1 tầng tương tác có gate** (đặc biệt là Ordered Cross-Attention + Cross Gate) đã đủ giàu thông tin và tránh over-smoothing khi xếp chồng thêm 2 tầng Self-Attention có gate.
 - **Vai trò bắt buộc của Gate:** Bỏ cả 2 gate (`no_gate_pos`) làm tụt mạnh về `90.60%` F1 (`-0.92%`, COADREAD dao động tới `±7.01%`).
 
+### 2.3. Branch ablation — pathway vs unmapped residual (trên stack Cross+Gate NoSA)
+
+Giữ nguyên stack thắng cuộc ở Mục 2 (`Cross+Gate`, `use_self_attention=False`, Bio order `CNV → mRNA → Proteomics`) và chỉ cắt từng nhánh của bottleneck `concat[pathway, unmapped-residual]`:
+
+| Variant | Pathway | Residual | BRCA F1 | LUNG F1 | COADREAD F1 | Avg Acc | Avg F1 | Δ F1 vs full |
+|---|---|---|---|---|---|---:|---:|---:|
+| **Full pathway + residual** *(suite NoSA Bio)* | ✓ | ✓ | 89.58 | 96.16 | 91.16 | **93.28** | **92.30** | **0.00** |
+| Pathway-only *(cut residual)* | ✓ | ✗ | 86.49 ± 3.01 | 95.43 ± 1.70 | 87.10 ± 2.54 | 91.23 | 89.67 | **-2.63** |
+| Residual-only *(cut pathway)* | ✗ | ✓ | 79.30 ± 2.99 | 95.43 ± 1.70 | 85.84 ± 5.99 | 89.06 | 86.85 | **-5.45** |
+
+- **Script / dữ liệu thô:** `experiments/run_pathway_branch_ablation.py`, `experiments/pathway_ablation_suite/branch_ablation/` (`results.json`, `summary.md`).
+- **Params (BRCA):** pathway-only ≈ `25.55M`; residual-only ≈ `2.16M` (bottleneck chỉ còn `U=64/64/16`).
+- **Kết luận:** cả hai nhánh đều đóng góp; **cắt pathway đau hơn cắt residual** (`−5.45` vs `−2.63` Avg F1). BRCA là cohort nhạy nhất khi mất cấu trúc pathway (`89.58 → 79.30` F1). Residual unmapped vẫn cần để khôi phục ~40% gen ngoài Pathformer (`−2.63` F1 khi bỏ).
+
 ---
 
 ## 3. Table 5.3 — Effect of Cross-Attention Order (6 Hoán vị)
@@ -185,7 +199,7 @@ Báo cáo này chạy lại **toàn bộ bộ thí nghiệm Ablation Study** c�
 | `Pathway asym (1×128 Full)` *(siêu nhẹ)* | **2.92M** | 87.28 ± 2.92% | 96.61 ± 1.37% | 90.43 ± 0.66% | 91.44% | *(đối xứng `T=1`)* |
 
 ### 7.2. Điểm mạnh nổi bật (giải quyết trực tiếp Q1 & Q15)
-1. **Tầng đầu có ý nghĩa sinh học tường minh trên cả 3 omics:** `1,497` pathway Pathformer cho `mRNA`, `CNV`, và **cả `RPPA` (`97.8–98.0%` độ phủ)** với trọng số cạnh độc lập cho từng phospho-protein (`HER2_pY1248`, `4EBP1_pS65`, `ERALPHA_pS118`), kèm nhánh residual không làm mất ~40% gen ngoài cơ sở dữ liệu pathway.
+1. **Tầng đầu có ý nghĩa sinh học tường minh trên cả 3 omics:** `1,497` pathway Pathformer cho `mRNA`, `CNV`, và **cả `RPPA` (`97.8–98.0%` độ phủ)** với trọng số cạnh độc lập cho từng phospho-protein (`HER2_pY1248`, `4EBP1_pS65`, `ERALPHA_pS118`), kèm nhánh residual không làm mất ~40% gen ngoài cơ sở dữ liệu pathway. Branch ablation trên Cross+Gate NoSA (Mục 2.3) xác nhận **cả hai nhánh đều cần**: cắt residual `−2.63` Avg F1, cắt pathway `−5.45` Avg F1.
 2. **Câu chuyện Ablation sắc nét hơn cả `OmicToTokens`:**
    - Lợi ích của Attention + Gate trước `Concatenation` rõ rệt hơn (`+1.35%` đến `+2.13%` F1 vs `+0.74%` trên `OmicToTokens`).
    - Vượt `MoXGATE + Pathway` (`89.40%`) **+2.12** Avg F1, cùng hướng với Table C.5 của luận văn.

@@ -267,7 +267,13 @@ def build_pathway_spec(
 
 
 class PathwayBottleneckToTokens(nn.Module):
-    """Sparse gene->pathway bottleneck (B, D) -> (B, P [+ U]) -> (B, T, M)."""
+    """Sparse gene->pathway bottleneck (B, D) -> (B, P [+ U]) -> (B, T, M).
+
+    Branch ablations (concat [pathway, unmapped-residual]):
+      use_pathway=True,  unmapped_dim>0  → full (P + U)
+      use_pathway=True,  unmapped_dim=0  → pathway-only (cut residual)
+      use_pathway=False, unmapped_dim>0  → residual-only (cut pathway)
+    """
 
     def __init__(
         self,
@@ -276,6 +282,7 @@ class PathwayBottleneckToTokens(nn.Module):
         token_dim: int = 32,
         dropout: float = 0.4,
         unmapped_dim: int = 0,
+        use_pathway: bool = True,
         token_layernorm: bool = False,
         bottleneck_mid_dim: int | None = None,
     ):
@@ -283,30 +290,43 @@ class PathwayBottleneckToTokens(nn.Module):
         self.num_pathways = int(spec["num_pathways"])
         self.num_tokens = int(num_tokens)
         self.token_dim = int(token_dim)
-
-        gene_idx = torch.tensor(spec["gene_idx"], dtype=torch.long)
-        pw_idx = torch.tensor(spec["pw_idx"], dtype=torch.long)
-        pw_deg = torch.tensor(spec["pw_deg"], dtype=torch.float32)
-
-        self.register_buffer("gene_idx", gene_idx)
-        self.register_buffer("pw_idx", pw_idx)
-
-        n_edges = len(spec["gene_idx"])
-        self.edge_weight = nn.Parameter(torch.empty(n_edges))
-        self.pw_bias = nn.Parameter(torch.zeros(self.num_pathways))
-        with torch.no_grad():
-            bounds = 1.0 / torch.sqrt(pw_deg[pw_idx])
-            self.edge_weight.uniform_(-1.0, 1.0).mul_(bounds)
+        self.use_pathway = bool(use_pathway)
 
         unmapped_idx = spec["unmapped_idx"]
         self.use_unmapped = bool(unmapped_dim > 0 and len(unmapped_idx) > 0)
+        if not self.use_pathway and not self.use_unmapped:
+            raise ValueError(
+                "PathwayBottleneckToTokens needs at least one branch: "
+                "use_pathway=True and/or unmapped_dim>0 with unmapped features"
+            )
+
+        if self.use_pathway:
+            gene_idx = torch.tensor(spec["gene_idx"], dtype=torch.long)
+            pw_idx = torch.tensor(spec["pw_idx"], dtype=torch.long)
+            pw_deg = torch.tensor(spec["pw_deg"], dtype=torch.float32)
+
+            self.register_buffer("gene_idx", gene_idx)
+            self.register_buffer("pw_idx", pw_idx)
+
+            n_edges = len(spec["gene_idx"])
+            self.edge_weight = nn.Parameter(torch.empty(n_edges))
+            self.pw_bias = nn.Parameter(torch.zeros(self.num_pathways))
+            with torch.no_grad():
+                bounds = 1.0 / torch.sqrt(pw_deg[pw_idx])
+                self.edge_weight.uniform_(-1.0, 1.0).mul_(bounds)
+        else:
+            self.edge_weight = None
+            self.pw_bias = None
+
         if self.use_unmapped:
             self.register_buffer("unmapped_idx", torch.tensor(unmapped_idx, dtype=torch.long))
             self.unmapped_proj = nn.Linear(len(unmapped_idx), int(unmapped_dim))
-            bottleneck_dim = self.num_pathways + int(unmapped_dim)
         else:
             self.unmapped_proj = None
-            bottleneck_dim = self.num_pathways
+
+        bottleneck_dim = (self.num_pathways if self.use_pathway else 0) + (
+            int(unmapped_dim) if self.use_unmapped else 0
+        )
 
         if bottleneck_mid_dim is not None and int(bottleneck_mid_dim) > 0:
             mid = int(bottleneck_mid_dim)
@@ -331,17 +351,19 @@ class PathwayBottleneckToTokens(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         B = x.size(0)
-        contrib = x.index_select(1, self.gene_idx) * self.edge_weight.unsqueeze(0)
-        pw = x.new_zeros((B, self.num_pathways))
-        pw.index_add_(1, self.pw_idx, contrib)
-        pw = pw + self.pw_bias.unsqueeze(0)
+        parts: list[torch.Tensor] = []
+
+        if self.use_pathway:
+            contrib = x.index_select(1, self.gene_idx) * self.edge_weight.unsqueeze(0)
+            pw = x.new_zeros((B, self.num_pathways))
+            pw.index_add_(1, self.pw_idx, contrib)
+            pw = pw + self.pw_bias.unsqueeze(0)
+            parts.append(pw)
 
         if self.use_unmapped and self.unmapped_proj is not None:
-            u = self.unmapped_proj(x.index_select(1, self.unmapped_idx))
-            h = torch.cat([pw, u], dim=-1)
-        else:
-            h = pw
+            parts.append(self.unmapped_proj(x.index_select(1, self.unmapped_idx)))
 
+        h = parts[0] if len(parts) == 1 else torch.cat(parts, dim=-1)
         out = self.expand(h).view(B, self.num_tokens, self.token_dim)
         return self.post_norm(out) if self.post_norm is not None else out
 
