@@ -15,7 +15,7 @@ Các biến thể dưới đây map vào các họ cross thường gặp trong m
 | **A. Encoder–decoder / directed cross** | Một stream *hỏi*, stream kia *trả lời* | `Q` từ target, `K,V` từ source | Một chiều (có thể lặp theo chuỗi) | Transformer ED; Flamingo gated xattn |
 | **B. Co-attention (hai chiều)** | Hai modality cùng trao đổi | Mỗi bên lần lượt làm `Q` với `K,V` của bên kia | Hai chiều trên từng cặp | ViLBERT |
 | **C. Joint self-attn trên modality tokens** | Ghép token các view rồi `Q=K=V` | Cùng một chuỗi multimodal | Không cố định hướng omic | MoXGATE joint MHA |
-| **D. (Nội bộ) Full digraph / concat** | Mọi omic rewrite mọi omic, hoặc tắt cross | 6 cạnh / không attn | Dense hoặc off | all2all / Concat trong suite |
+| **D. Full directed digraph (6 cạnh) / concat** | Mọi cặp omic có hướng, hoặc tắt cross | 6 cạnh / không attn | Dense hoặc off | **COAT** (6 pairs); Concat |
 
 Proposed thuộc **nhóm A** với thêm **edge budget = 2** và token-wise gate; chiều mặc định lấy prior Central Dogma (`CNV → mRNA → Proteomics`).
 
@@ -66,7 +66,9 @@ Proposed thuộc **nhóm A** với thêm **edge budget = 2** và token-wise gate
 ### 2.4. Suite references (không train lại trong script này)
 
 - **Concat:** tắt cross; mean-pool + concat (fusion off).  
-- **all2all 6-edge:** đủ digraph hướng trong cùng block TokenOSCAR (ablation budget nội bộ; họ gần **C/D** hơn là paper ngoài).
+- **all2all 6-edge (COAT-style):** đủ 6 cạnh hướng trong cùng block TokenOSCAR — analogue wiring kiểu **COAT** (El Atfa et al., IJACSA 2026; directed attention trên all six modality pairs). Không reproduce full COAT encoder/omics.
+
+Trả lời dạng gap / “vì sao đề xuất mới”: [`README_GAP_DIRECTED_CROSS.md`](README_GAP_DIRECTED_CROSS.md).
 
 ---
 

@@ -168,7 +168,7 @@ Giữ nguyên stack thắng cuộc ở Mục 2 (`Cross+Gate`, `use_self_attentio
 - **`unrestricted_all2all` (6 cạnh)** tiếp tục tụt mạnh trên COADREAD (`87.83 ± 6.93%`, Avg `-0.54%`), tái khẳng định lợi thế chống overfit của đồ thị 2 cạnh gọn nhẹ.
 - **`chained_FT`** (`91.84%`, `+0.32%`) lại nhỉnh nhẹ trên nền Pathway (ngược với `OmicToTokens`), gợi ý rằng sau khi nén CNV qua 1,497 pathway sinh học, nhiễu CNV đã được lọc bớt nên truyền nối tiếp $F_T \to \text{Prot}$ hoạt động tốt hơn.
 - **Cơ chế homogenization (follow-up NoSA):** probe + encoder-freeze trên BRCA cho thấy all2all **cào phẳng xuyên omic** mạnh hơn 2 cạnh (CKA mRNA–CNV), kể cả khi khóa encoder (cùng $Z$). Chi tiết: [`docs/ablation_study/HOMOGENIZATION_2EDGE_VS_ALL2ALL.md`](ablation_study/HOMOGENIZATION_2EDGE_VS_ALL2ALL.md).
-- **Foreign-style cross foils (cùng pathway tokenizer):** đối chứng ViLBERT co-attn, Flamingo/ED one-shot, và MoXGATE joint (`Q=K=V`) — Proposed 2-edge vẫn dẫn (92.30 Avg F1); chi tiết cite + taxonomy + bảng F1/Acc từng cohort: [`docs/ablation_study/FOREIGN_CROSS_BASELINES.md`](ablation_study/FOREIGN_CROSS_BASELINES.md).
+- **Foreign-style cross foils (cùng pathway tokenizer):** đối chứng ViLBERT co-attn, Flamingo/ED one-shot, MoXGATE joint, và all2all kiểu **COAT** (6 cạnh) — Proposed 2-edge vẫn dẫn (92.30 Avg F1). Gap / cite / bảng F1–Acc: [`docs/ablation_study/README_GAP_DIRECTED_CROSS.md`](ablation_study/README_GAP_DIRECTED_CROSS.md), [`FOREIGN_CROSS_BASELINES.md`](ablation_study/FOREIGN_CROSS_BASELINES.md).
 
 ---
 
