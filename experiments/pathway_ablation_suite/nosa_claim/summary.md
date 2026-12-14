@@ -28,6 +28,14 @@ NoSA = Cross+Gate, `use_self_attention=False`, `use_self_gate=False`, `use_pos_e
 
 **Kết luận:** đồ thị **2 cạnh Bio (hoặc Reverse)** tốt hơn **6 cạnh all-to-all** và tốt hơn learned-edge trên stack pathway NoSA.
 
+### Cơ chế (homogenization follow-up)
+
+Pathway NoSA BRCA probe + encoder-freeze ([`docs/ablation_study/HOMOGENIZATION_2EDGE_VS_ALL2ALL.md`](../../../docs/ablation_study/HOMOGENIZATION_2EDGE_VS_ALL2ALL.md)):
+
+- All2all **cào phẳng xuyên omic** mạnh hơn 2 cạnh (CKA mRNA–CNV trên $F$: ~0.87 vs ~0.47 end-to-end; Δ(F−Z) CKA +0.33 vs +0.01 khi khóa encoder / cùng $Z$).
+- **Không** ủng hộ pha loãng probe mRNA; Softmax entropy phẳng **không** giải thích lợi thế 2 cạnh.
+- Cách nói: *đồ thị thưa 2 cạnh hạn chế homogenization so với 6 cạnh*, đi cùng F1 cao hơn — không khẳng định mọi thứ tự Bio đều tối ưu tuyệt đối.
+
 ## Table 3 — Full vs NoSA (drop-self)
 
 | Pair | NoSA Avg F1 | Full Avg F1 | Δ (NoSA−Full) |

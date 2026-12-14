@@ -1,0 +1,341 @@
+{
+  "protocol": {
+    "cohort": "BRCA",
+    "variant": "no_self_attn",
+    "stack": "OmicToTokens 256x32, cross+gate, use_self_attention=False",
+    "chosen_epochs_source": "docs/ablation_study/results.json",
+    "chosen_epochs": [
+      14,
+      14,
+      26,
+      10,
+      14
+    ],
+    "device": "cpu"
+  },
+  "retrain_summary": {
+    "f1_macro_mean": 0.8823278610303792,
+    "f1_macro_std": 0.02202093993660595,
+    "accuracy_mean": 0.898248619836284,
+    "accuracy_std": 0.01702665943904166
+  },
+  "token_diversity_by_omic": {
+    "mRNA": {
+      "off_diag_cos_mean": 0.8823488354682922,
+      "off_diag_abs_cos_mean": 0.8823488354682922,
+      "effective_rank_mean_of_32": 17.63853603755545
+    },
+    "CNV": {
+      "off_diag_cos_mean": 0.6827047228813171,
+      "off_diag_abs_cos_mean": 0.682743489742279,
+      "effective_rank_mean_of_32": 24.073928892228935
+    },
+    "Proteomics": {
+      "off_diag_cos_mean": 0.6837557435035706,
+      "off_diag_abs_cos_mean": 0.683755898475647,
+      "effective_rank_mean_of_32": 24.50043919666958
+    }
+  },
+  "cross_attention_entropy": {
+    "CNV_to_mRNA": {
+      "normalized_entropy_mean": 0.9871094226837158,
+      "normalized_entropy_std": 0.0022174380268319034,
+      "max_attn_weight_mean": 0.010588492639362812,
+      "uniform_baseline_weight": 0.00390625,
+      "inter_patient_weight_std": 0.001386732840910554
+    },
+    "mRNA_to_Prot": {
+      "normalized_entropy_mean": 0.9934900879859925,
+      "normalized_entropy_std": 0.0007697782465949597,
+      "max_attn_weight_mean": 0.008511275798082352,
+      "uniform_baseline_weight": 0.00390625,
+      "inter_patient_weight_std": 0.0008239787071943283
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "chosen_epoch": 14,
+      "test": {
+        "loss": 0.3469201923501723,
+        "accuracy": 0.8932038834951457,
+        "f1_macro": 0.8709423960971949,
+        "f1_per_class": [
+          0.9215686274509803,
+          0.7894736842105263,
+          0.9545454545454546,
+          0.8181818181818182
+        ],
+        "support": [
+          50,
+          20,
+          22,
+          11
+        ]
+      },
+      "audit": {
+        "token_diversity": {
+          "mRNA": {
+            "off_diag_cos_mean": 0.8748465180397034,
+            "off_diag_abs_cos_mean": 0.8748465180397034,
+            "effective_rank_mean_of_32": 18.023997593851924
+          },
+          "CNV": {
+            "off_diag_cos_mean": 0.7167447209358215,
+            "off_diag_abs_cos_mean": 0.7168198823928833,
+            "effective_rank_mean_of_32": 23.245275812241637
+          },
+          "Proteomics": {
+            "off_diag_cos_mean": 0.673821210861206,
+            "off_diag_abs_cos_mean": 0.673821210861206,
+            "effective_rank_mean_of_32": 24.727316995268886
+          }
+        },
+        "cross_attention": {
+          "CNV_to_mRNA": {
+            "normalized_entropy": 0.9908018112182617,
+            "max_attn_weight": 0.009038151241838932,
+            "inter_patient_weight_std": 0.0011879068333655596
+          },
+          "mRNA_to_Prot": {
+            "normalized_entropy": 0.9943010807037354,
+            "max_attn_weight": 0.007642746903002262,
+            "inter_patient_weight_std": 0.0008007276919670403
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "chosen_epoch": 14,
+      "test": {
+        "loss": 0.34123875113094554,
+        "accuracy": 0.8921568627450981,
+        "f1_macro": 0.8878506353392471,
+        "f1_per_class": [
+          0.9072164948453608,
+          0.7441860465116279,
+          1.0,
+          0.9
+        ],
+        "support": [
+          50,
+          19,
+          22,
+          11
+        ]
+      },
+      "audit": {
+        "token_diversity": {
+          "mRNA": {
+            "off_diag_cos_mean": 0.8861297965049744,
+            "off_diag_abs_cos_mean": 0.8861297965049744,
+            "effective_rank_mean_of_32": 17.49232048146865
+          },
+          "CNV": {
+            "off_diag_cos_mean": 0.672015368938446,
+            "off_diag_abs_cos_mean": 0.672036349773407,
+            "effective_rank_mean_of_32": 24.303636176913393
+          },
+          "Proteomics": {
+            "off_diag_cos_mean": 0.6787206530570984,
+            "off_diag_abs_cos_mean": 0.6787208318710327,
+            "effective_rank_mean_of_32": 24.57136412227855
+          }
+        },
+        "cross_attention": {
+          "CNV_to_mRNA": {
+            "normalized_entropy": 0.9848765730857849,
+            "max_attn_weight": 0.011654665693640709,
+            "inter_patient_weight_std": 0.0014761218335479498
+          },
+          "mRNA_to_Prot": {
+            "normalized_entropy": 0.9933081269264221,
+            "max_attn_weight": 0.00882531888782978,
+            "inter_patient_weight_std": 0.0008130140486173332
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "chosen_epoch": 26,
+      "test": {
+        "loss": 0.23387752151956745,
+        "accuracy": 0.9313725490196079,
+        "f1_macro": 0.9196908105444691,
+        "f1_per_class": [
+          0.9494949494949495,
+          0.8292682926829268,
+          1.0,
+          0.9
+        ],
+        "support": [
+          50,
+          19,
+          22,
+          11
+        ]
+      },
+      "audit": {
+        "token_diversity": {
+          "mRNA": {
+            "off_diag_cos_mean": 0.9019324779510498,
+            "off_diag_abs_cos_mean": 0.9019324779510498,
+            "effective_rank_mean_of_32": 16.550202332290947
+          },
+          "CNV": {
+            "off_diag_cos_mean": 0.6840432286262512,
+            "off_diag_abs_cos_mean": 0.684050440788269,
+            "effective_rank_mean_of_32": 24.20687135060628
+          },
+          "Proteomics": {
+            "off_diag_cos_mean": 0.7159270644187927,
+            "off_diag_abs_cos_mean": 0.7159270644187927,
+            "effective_rank_mean_of_32": 23.85556142470416
+          }
+        },
+        "cross_attention": {
+          "CNV_to_mRNA": {
+            "normalized_entropy": 0.9848084449768066,
+            "max_attn_weight": 0.011420177295804024,
+            "inter_patient_weight_std": 0.001506891567260027
+          },
+          "mRNA_to_Prot": {
+            "normalized_entropy": 0.9935769438743591,
+            "max_attn_weight": 0.008105443790555,
+            "inter_patient_weight_std": 0.0007965242839418352
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "chosen_epoch": 10,
+      "test": {
+        "loss": 0.4654536060258454,
+        "accuracy": 0.8823529411764706,
+        "f1_macro": 0.8802224371373307,
+        "f1_per_class": [
+          0.8936170212765957,
+          0.7272727272727273,
+          1.0,
+          0.9
+        ],
+        "support": [
+          49,
+          20,
+          23,
+          10
+        ]
+      },
+      "audit": {
+        "token_diversity": {
+          "mRNA": {
+            "off_diag_cos_mean": 0.8679036498069763,
+            "off_diag_abs_cos_mean": 0.8679036498069763,
+            "effective_rank_mean_of_32": 18.37978691213271
+          },
+          "CNV": {
+            "off_diag_cos_mean": 0.6642715334892273,
+            "off_diag_abs_cos_mean": 0.6643321514129639,
+            "effective_rank_mean_of_32": 24.443212116465848
+          },
+          "Proteomics": {
+            "off_diag_cos_mean": 0.6675753593444824,
+            "off_diag_abs_cos_mean": 0.6675759553909302,
+            "effective_rank_mean_of_32": 24.77710241429946
+          }
+        },
+        "cross_attention": {
+          "CNV_to_mRNA": {
+            "normalized_entropy": 0.9879284501075745,
+            "max_attn_weight": 0.010127052664756775,
+            "inter_patient_weight_std": 0.0013787242351099849
+          },
+          "mRNA_to_Prot": {
+            "normalized_entropy": 0.9921301007270813,
+            "max_attn_weight": 0.010114979930222034,
+            "inter_patient_weight_std": 0.0008865218842402101
+          }
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "chosen_epoch": 14,
+      "test": {
+        "loss": 0.40577300718309833,
+        "accuracy": 0.8921568627450981,
+        "f1_macro": 0.8529330260336536,
+        "f1_per_class": [
+          0.9484536082474226,
+          0.7567567567567568,
+          0.9565217391304348,
+          0.75
+        ],
+        "support": [
+          49,
+          20,
+          23,
+          10
+        ]
+      },
+      "audit": {
+        "token_diversity": {
+          "mRNA": {
+            "off_diag_cos_mean": 0.8809317350387573,
+            "off_diag_abs_cos_mean": 0.8809317350387573,
+            "effective_rank_mean_of_32": 17.746372868033017
+          },
+          "CNV": {
+            "off_diag_cos_mean": 0.6764487624168396,
+            "off_diag_abs_cos_mean": 0.6764786243438721,
+            "effective_rank_mean_of_32": 24.170649004917518
+          },
+          "Proteomics": {
+            "off_diag_cos_mean": 0.6827344298362732,
+            "off_diag_abs_cos_mean": 0.6827344298362732,
+            "effective_rank_mean_of_32": 24.570851026796827
+          }
+        },
+        "cross_attention": {
+          "CNV_to_mRNA": {
+            "normalized_entropy": 0.9871318340301514,
+            "max_attn_weight": 0.01070241630077362,
+            "inter_patient_weight_std": 0.0013840197352692485
+          },
+          "mRNA_to_Prot": {
+            "normalized_entropy": 0.9941341876983643,
+            "max_attn_weight": 0.007867889478802681,
+            "inter_patient_weight_std": 0.0008231056272052228
+          }
+        }
+      }
+    }
+  ],
+  "vs_sa_exp7a": {
+    "sa_source": "experiments/defense_followup/exp7_omictotokens/exp7a_token_entropy.json",
+    "note": "SA Exp7a used token_oscar_biomarker ckpts (full self-attn).",
+    "delta_normalized_entropy": {
+      "CNV_to_mRNA": 0.006868624687194846,
+      "mRNA_to_Prot": 0.008116197586059637
+    },
+    "sa_cross_attention_entropy": {
+      "CNV_to_mRNA": {
+        "normalized_entropy_mean": 0.980240797996521,
+        "normalized_entropy_std": 0.0006063440280803164,
+        "max_attn_weight_mean": 0.01260670628398657,
+        "uniform_baseline_weight": 0.00390625,
+        "inter_patient_weight_std": 0.001777104684151709
+      },
+      "mRNA_to_Prot": {
+        "normalized_entropy_mean": 0.9853738903999328,
+        "normalized_entropy_std": 0.00040345333728568236,
+        "max_attn_weight_mean": 0.011101888120174408,
+        "uniform_baseline_weight": 0.00390625,
+        "inter_patient_weight_std": 0.0015501690097153187
+      }
+    }
+  }
+}

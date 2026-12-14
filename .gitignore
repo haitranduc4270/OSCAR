@@ -73,3 +73,6 @@ scripts/*
 !changelog/archive/results/
 !changelog/archive/results/*.json
 !changelog/archive/results/*.md
+
+# Large fold checkpoints under experiment outputs (JSON/summaries stay tracked)
+experiments/**/ckpts/

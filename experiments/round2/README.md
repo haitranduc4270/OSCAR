@@ -251,7 +251,20 @@ Sinh học − ngẫu nhiên: +2.1, p = 0.27 đến 0.58.
 
 ---
 
-## 9. Tái lập
+## 9. Homogenization: 2-edge vs all2all (Pathway NoSA)
+
+Báo cáo: [`docs/ablation_study/HOMOGENIZATION_2EDGE_VS_ALL2ALL.md`](../../docs/ablation_study/HOMOGENIZATION_2EDGE_VS_ALL2ALL.md).
+
+```bash
+.venv/bin/python -m experiments.round2.homogenization_probe_pathway_nosa
+.venv/bin/python -m experiments.round2.homogenization_freeze_encoder_pathway_nosa
+```
+
+Kết quả: `experiments/round2/homogenization_probe_pathway_nosa/`, `experiments/round2/homogenization_freeze_encoder_pathway_nosa/`.
+
+---
+
+## 10. Tái lập
 
 ```bash
 # Huấn luyện (mỗi job là một process; có thể chạy song song)

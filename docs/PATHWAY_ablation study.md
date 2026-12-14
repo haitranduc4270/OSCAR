@@ -153,6 +153,7 @@ Báo cáo này chạy lại **toàn bộ bộ thí nghiệm Ablation Study** c�
 - **`Softmax` vẫn đứng #1 áp đảo** so với mọi cơ chế thay thế (`Linear ELU+1` `-0.37%` dù đạt đỉnh BRCA `90.39%`, `Sigmoid` `-0.96%`, `Sinkhorn` `-1.89%`, `Sparsemax` `-2.83%`).
 - **`unrestricted_all2all` (6 cạnh)** tiếp tục tụt mạnh trên COADREAD (`87.83 ± 6.93%`, Avg `-0.54%`), tái khẳng định lợi thế chống overfit của đồ thị 2 cạnh gọn nhẹ.
 - **`chained_FT`** (`91.84%`, `+0.32%`) lại nhỉnh nhẹ trên nền Pathway (ngược với `OmicToTokens`), gợi ý rằng sau khi nén CNV qua 1,497 pathway sinh học, nhiễu CNV đã được lọc bớt nên truyền nối tiếp $F_T \to \text{Prot}$ hoạt động tốt hơn.
+- **Cơ chế homogenization (follow-up NoSA):** probe + encoder-freeze trên BRCA cho thấy all2all **cào phẳng xuyên omic** mạnh hơn 2 cạnh (CKA mRNA–CNV), kể cả khi khóa encoder (cùng $Z$). Chi tiết: [`docs/ablation_study/HOMOGENIZATION_2EDGE_VS_ALL2ALL.md`](ablation_study/HOMOGENIZATION_2EDGE_VS_ALL2ALL.md).
 
 ---
 
