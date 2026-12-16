@@ -46,6 +46,17 @@ Pathway NoSA BRCA probe + encoder-freeze ([`docs/ablation_study/HOMOGENIZATION_2
 | learned_free | 90.64 | 90.49 | +0.16 |
 | learned_budget2 | 91.46 | 91.34 | +0.12 |
 
+## Gate direction (BRCA, seed 42)
+
+`g > 0.5` lấy token đã qua cross-attention. Cả Bio và Reverse đều mở về phía cross.
+
+| Order | Hop 1 | Hop 2 | BRCA F1 |
+|---|---|---|---:|
+| Bio `CNV → mRNA → Prot` | mRNA **0.675** (83.5% > 0.5) | Prot **0.611** (78.2% > 0.5) | 89.58 |
+| Reverse `Prot → mRNA → CNV` | mRNA **0.726** (85.4% > 0.5) | CNV **0.763** (92.4% > 0.5) | 90.00 |
+
+Reverse mở mạnh hơn Bio. Cạnh `Proteomics→mRNA` tách subtype (LumA 0.772, LumB 0.736, Basal 0.658, HER2 0.640); cạnh `mRNA→CNV` nằm sát nhau (0.754–0.782). Chi tiết: [`gate_audit/summary.md`](gate_audit/summary.md), [`gate_audit_reverse/summary.md`](gate_audit_reverse/summary.md).
+
 ## Recommendation
 
 1. **Proposed pathway:** Cross+Gate, **không self-attention**, order **Bio** (`CNV → mRNA → Proteomics`).

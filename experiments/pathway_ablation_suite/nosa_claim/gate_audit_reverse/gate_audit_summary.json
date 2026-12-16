@@ -1,0 +1,157 @@
+{
+  "protocol": {
+    "cohort": "BRCA",
+    "stack": "pw_bn_pathformer_res_all3",
+    "variant": "NoSA Reverse (p0_p2 nosa_reverse)",
+    "use_self_attention": false,
+    "use_self_gate": false,
+    "use_pos_embed": false,
+    "use_original_for_proteomics": true,
+    "cross_order": [
+      "Proteomics",
+      "mRNA",
+      "CNV"
+    ],
+    "gate_meaning": "out = g * enhanced + (1-g) * original; g>0.5 weights the cross-attended destination tokens",
+    "gates": [
+      {
+        "key": "prot_to_mrna",
+        "module": "gate_mrna",
+        "edge": "Proteomics \u2192 mRNA"
+      },
+      {
+        "key": "mrna_to_cnv",
+        "module": "gate_prot",
+        "edge": "mRNA \u2192 CNV",
+        "note": "second hop reads original mRNA, not the gated mRNA"
+      }
+    ],
+    "seed": 42,
+    "chosen_epochs": {
+      "1": 26,
+      "2": 14,
+      "3": 29,
+      "4": 16,
+      "5": 78
+    },
+    "note": "Retrained to p0_p2 chosen_epoch; no original ckpts available."
+  },
+  "fold_metrics": {
+    "f1_macro_mean": 0.8999697662619146,
+    "f1_macro_std": 0.01826141510145373,
+    "accuracy_mean": 0.9197601370645346,
+    "accuracy_std": 0.00964169113005404,
+    "per_fold_f1": [
+      0.9045836516424752,
+      0.9208204334365325,
+      0.8981500781657112,
+      0.9096938775510204,
+      0.866600790513834
+    ],
+    "per_fold_acc": [
+      0.9223300970873787,
+      0.9313725490196079,
+      0.9215686274509803,
+      0.9215686274509803,
+      0.9019607843137255
+    ],
+    "suite_reference_f1_mean": 0.8999697662619146,
+    "suite_per_fold_f1": [
+      0.9045836516424752,
+      0.9208204334365325,
+      0.8981500781657112,
+      0.9096938775510204,
+      0.866600790513834
+    ]
+  },
+  "gate_audit": {
+    "mrna_to_cnv": {
+      "overall_mean": 0.7627813298175014,
+      "overall_patient_mean_std": 0.07328630729220605,
+      "within_patient_coord_std_mean": 0.14798442358898323,
+      "within_patient_iqr_mean": 0.16932727798907024,
+      "within_patient_min_mean": 0.2463100131477162,
+      "within_patient_max_mean": 0.9632462589708093,
+      "frac_gt_0.5_mean": 0.9236191004922946,
+      "frac_outside_0.45_0.55_mean": 0.947795711151541,
+      "kruskal_mean_stat": 11.223288356449075,
+      "kruskal_mean_p": 0.010577760187087283,
+      "anova_mean_p": 0.03400634106288856,
+      "kruskal_frac_gt_0.5_p": 0.0009157851066391821,
+      "by_subtype": {
+        "Basal": {
+          "mean": 0.7558966337570122,
+          "std": 0.13765717943065933,
+          "iqr": 0.17537930461445025,
+          "frac_gt_0.5": 0.92840576171875,
+          "frac_outside_0.45_0.55": 0.9367719377790179
+        },
+        "HER2": {
+          "mean": 0.7542215214585358,
+          "std": 0.13651715950021204,
+          "iqr": 0.1518325018432905,
+          "frac_gt_0.5": 0.9270365013266509,
+          "frac_outside_0.45_0.55": 0.9469662072523585
+        },
+        "LumA": {
+          "mean": 0.7601937404082667,
+          "std": 0.15462744431269745,
+          "iqr": 0.17018028072291805,
+          "frac_gt_0.5": 0.9173101609753024,
+          "frac_outside_0.45_0.55": 0.9486669724987399
+        },
+        "LumB": {
+          "mean": 0.7818270234429107,
+          "std": 0.14917776239465694,
+          "iqr": 0.16971351753692238,
+          "frac_gt_0.5": 0.9322659239477041,
+          "frac_outside_0.45_0.55": 0.9586380939094388
+        }
+      }
+    },
+    "prot_to_mrna": {
+      "overall_mean": 0.7261714789498809,
+      "overall_patient_mean_std": 0.06724855297647334,
+      "within_patient_coord_std_mean": 0.17309899326348258,
+      "within_patient_iqr_mean": 0.24072463036225034,
+      "within_patient_min_mean": 0.23248845295080234,
+      "within_patient_max_mean": 0.957026842055722,
+      "frac_gt_0.5_mean": 0.8540105950342466,
+      "frac_outside_0.45_0.55_mean": 0.9091808819257583,
+      "kruskal_mean_stat": 300.0529663593625,
+      "kruskal_mean_p": 9.689591433142306e-65,
+      "anova_mean_p": 1.8156174763586344e-106,
+      "kruskal_frac_gt_0.5_p": 4.758348926281117e-46,
+      "by_subtype": {
+        "Basal": {
+          "mean": 0.658213656927858,
+          "std": 0.1667636471933552,
+          "iqr": 0.2656774046564741,
+          "frac_gt_0.5": 0.7901186261858258,
+          "frac_outside_0.45_0.55": 0.8642163957868304
+        },
+        "HER2": {
+          "mean": 0.639706773577996,
+          "std": 0.14404757559861778,
+          "iqr": 0.21064331143532158,
+          "frac_gt_0.5": 0.8119449255601415,
+          "frac_outside_0.45_0.55": 0.8320174307193396
+        },
+        "LumA": {
+          "mean": 0.7715340874368145,
+          "std": 0.18723537406373408,
+          "iqr": 0.23936840278967733,
+          "frac_gt_0.5": 0.8809942430065524,
+          "frac_outside_0.45_0.55": 0.9440681703629032
+        },
+        "LumB": {
+          "mean": 0.7358039130969923,
+          "std": 0.16027717140256142,
+          "iqr": 0.23190772852727345,
+          "frac_gt_0.5": 0.8814946388711735,
+          "frac_outside_0.45_0.55": 0.9140139209980868
+        }
+      }
+    }
+  }
+}
