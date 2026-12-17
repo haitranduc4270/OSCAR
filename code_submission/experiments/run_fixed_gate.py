@@ -1,0 +1,211 @@
+"""Table 5.13: every token-wise gate fixed at α = 0.5.
+
+Pathformer 1,497 + residual, tokens 256/256/16, two-edge cross-attention.
+The gating MLP is not used.
+
+Usage:
+  python experiments/run_fixed_gate.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import torch
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from models.pathway_tokenizer import build_pathway_spec, load_pathway_sets, rppa_feature_to_genes
+from models.token_oscar import TokenOSCARModel
+from oscar_utils import _read_split_matrix, configure_runtime, run_oscar_fold, summarize
+from train_token_oscar_matched import COHORTS, MATCHED_MAX_EPOCHS, _stems, load_fold
+
+OUT_DIR = ROOT / "experiments/results/fixed_gate"
+COHORT_KEYS = ("BRCA", "LUNG", "COADREAD")
+UNMAPPED = {"mRNA": 64, "CNV": 64, "Proteomics": 16}
+REF_F1 = {"BRCA": 89.58, "LUNG": 96.16, "COADREAD": 91.16, "avg": 92.30}
+REF_ACC = {"BRCA": 91.78, "LUNG": 96.19, "COADREAD": 91.88, "avg": 93.28}
+
+
+def build_model(oscar_cfg: dict, dims: dict[str, int], pw_specs: dict[str, dict]) -> TokenOSCARModel:
+    m, t = oscar_cfg["model"], oscar_cfg["train"]
+    return TokenOSCARModel(
+        input_dims=dims,
+        num_classes=int(m["num_classes"]),
+        num_tokens=256,
+        token_dim=32,
+        d_mid=256,
+        n_heads=4,
+        n_layers=int(m["n_layers"]),
+        fusion_hidden=int(m["fusion_hidden"]),
+        dropout=float(m["dropout"]),
+        lr=float(t["lr"]),
+        weight_decay=float(t["weight_decay"]),
+        use_cross_attention=True,
+        use_gated_fusion=True,
+        use_original_for_proteomics=True,
+        fixed_gate_value=0.5,
+        cross_order=("CNV", "mRNA", "Proteomics"),
+        num_tokens_per_omic={"Proteomics": 16},
+        encoder_type="pathway_bottleneck",
+        pathway_specs=pw_specs,
+        pathway_unmapped_dim_per_omic=dict(UNMAPPED),
+        pathway_use_pathway=True,
+    )
+
+
+def _fmt(summary: dict, metric: str) -> str:
+    return f"{100.0 * summary[f'{metric}_mean']:.2f}±{100.0 * summary[f'{metric}_std']:.2f}"
+
+
+def format_markdown(results: dict) -> str:
+    lines = [
+        "# Fixed gate α ≡ 0.5",
+        "",
+        "Pathformer 1,497 + residual, tokens 256/256/16, two-edge cross-attention.",
+        "Every gating coefficient is the constant 0.5.",
+        "Matched nested 5-fold, seed 42.",
+        "",
+        "Proposed learned-gate reference: **92.30%** F1 / **93.28%** Acc.",
+        "",
+        "## Macro-F1 (%, mean ± std)",
+        "",
+        "| Variant | BRCA | LUNG | COADREAD | Avg F1 | Δ vs Proposed |",
+        "|---|---|---|---|---:|---:|",
+        f"| Proposed learned gate | {REF_F1['BRCA']:.2f} | {REF_F1['LUNG']:.2f} | "
+        f"{REF_F1['COADREAD']:.2f} | {REF_F1['avg']:.2f} | 0.00 |",
+    ]
+    f1s, accs = [], []
+    cells_f, cells_a = {}, {}
+    complete = all(results.get(c, {}).get("fixed_gate_0.5") for c in COHORT_KEYS)
+    if complete:
+        for c in COHORT_KEYS:
+            s = results[c]["fixed_gate_0.5"]["summary"]
+            cells_f[c] = _fmt(s, "f1_macro")
+            cells_a[c] = _fmt(s, "accuracy")
+            f1s.append(100.0 * s["f1_macro_mean"])
+            accs.append(100.0 * s["accuracy_mean"])
+        avg_f, avg_a = sum(f1s) / 3, sum(accs) / 3
+        lines.append(
+            f"| Fixed α ≡ 0.5 | {cells_f['BRCA']} | {cells_f['LUNG']} | {cells_f['COADREAD']} | "
+            f"{avg_f:.2f} | {avg_f - REF_F1['avg']:+.2f} |"
+        )
+        lines += [
+            "",
+            "## Accuracy (%, mean ± std)",
+            "",
+            "| Variant | BRCA | LUNG | COADREAD | Avg Acc | Δ vs Proposed |",
+            "|---|---|---|---|---:|---:|",
+            f"| Proposed learned gate | {REF_ACC['BRCA']:.2f} | {REF_ACC['LUNG']:.2f} | "
+            f"{REF_ACC['COADREAD']:.2f} | {REF_ACC['avg']:.2f} | 0.00 |",
+            f"| Fixed α ≡ 0.5 | {cells_a['BRCA']} | {cells_a['LUNG']} | {cells_a['COADREAD']} | "
+            f"{avg_a:.2f} | {avg_a - REF_ACC['avg']:+.2f} |",
+            "",
+        ]
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--cohorts", nargs="*", default=None)
+    args = parser.parse_args()
+    cohorts = tuple(args.cohorts) if args.cohorts else COHORT_KEYS
+
+    configure_runtime()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = args.out_dir / "results.json"
+    summary_path = args.out_dir / "summary.md"
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"[FixedGate] device={device} cohorts={list(cohorts)}", flush=True)
+
+    results: dict = json.loads(out_path.read_text()) if out_path.is_file() else {}
+    pf_db = load_pathway_sets("pathformer")
+    t0 = time.time()
+
+    for cohort in cohorts:
+        spec = COHORTS[cohort]
+        oscar_cfg = yaml.safe_load(open(ROOT / spec["oscar"]))
+        folds_dir = ROOT / spec["folds"]
+        stems = _stems(spec["prefix"])
+        ref_cols = {
+            name: _read_split_matrix(folds_dir / "fold_1", stems[name]).index
+            for name in ("mRNA", "CNV", "Proteomics")
+        }
+        folds = [load_fold(folds_dir / f"fold_{i}", ref_cols, spec["prefix"]) for i in range(1, 6)]
+        dims = {name: folds[0]["dev"][name].shape[1] for name in ("mRNA", "CNV", "Proteomics")}
+        pw_specs = {
+            "mRNA": build_pathway_spec(list(ref_cols["mRNA"]), pf_db),
+            "CNV": build_pathway_spec(list(ref_cols["CNV"]), pf_db),
+            "Proteomics": build_pathway_spec(
+                list(ref_cols["Proteomics"]), pf_db, feature_mapper=rppa_feature_to_genes
+            ),
+        }
+        results.setdefault(cohort, {})
+        if "fixed_gate_0.5" in results[cohort]:
+            s = results[cohort]["fixed_gate_0.5"]["summary"]
+            print(
+                f"[SKIP {cohort}] F1={s['f1_macro_mean']*100:.2f}±{s['f1_macro_std']*100:.2f}%",
+                flush=True,
+            )
+            continue
+
+        probe = build_model(oscar_cfg, dims, pw_specs)
+        params = int(sum(p.numel() for p in probe.parameters()))
+        assert probe.gate_mrna.fixed_gate_value == 0.5
+        assert probe.gate_prot.fixed_gate_value == 0.5
+        tokens = dict(probe.num_tokens_map)
+        print(f"[PROBE {cohort}] params={params:,} tokens={tokens}", flush=True)
+        del probe
+
+        rows = []
+        for fid, fold in enumerate(folds, start=1):
+            t_fold = time.time()
+            row = run_oscar_fold(
+                oscar_cfg,
+                dims,
+                fold,
+                device,
+                MATCHED_MAX_EPOCHS,
+                build=lambda oc=oscar_cfg, d=dims, ps=pw_specs: build_model(oc, d, ps),
+            )
+            row["fold"] = fid
+            rows.append(row)
+            print(
+                f"[FixedGate {cohort} fold{fid}] "
+                f"F1={row['test']['f1_macro']*100:.2f}% Acc={row['test']['accuracy']*100:.2f}% "
+                f"epoch={row['chosen_epoch']} ({time.time() - t_fold:.1f}s)",
+                flush=True,
+            )
+
+        s = summarize(rows)
+        results[cohort]["fixed_gate_0.5"] = {
+            "params_total": params,
+            "tokens": tokens,
+            "fixed_gate_value": 0.5,
+            "summary": s,
+            "folds": rows,
+        }
+        out_path.write_text(json.dumps(results, indent=2))
+        summary_path.write_text(format_markdown(results))
+        print(
+            f"[DONE {cohort}] params={params:,} "
+            f"F1={s['f1_macro_mean']*100:.2f}±{s['f1_macro_std']*100:.2f}% "
+            f"Acc={s['accuracy_mean']*100:.2f}±{s['accuracy_std']*100:.2f}%",
+            flush=True,
+        )
+
+    summary_path.write_text(format_markdown(results))
+    print(f"\n[FixedGate] ALL DONE in {time.time() - t0:.1f}s → {out_path}", flush=True)
+    print(format_markdown(results), flush=True)
+
+
+if __name__ == "__main__":
+    main()

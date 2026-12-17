@@ -1,0 +1,208 @@
+"""Clean PyTorch implementations of the thesis baselines for matched 5-fold:
+  - DeepMoIC   (AE + SNF + deep residual GCN)
+  - MoGCN      (AE + SNF + shallow GCN)
+  - moBRCA-net (per-omic feature gating + classifier)
+
+MoXGATE (paper-faithful) lives in models/moxgate.py.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+# ---------------------------------------------------------------------------
+# Graph / SNF helpers (used by DeepMoIC and MoGCN)
+# ---------------------------------------------------------------------------
+
+
+def _normalize_adj(adj: np.ndarray) -> torch.Tensor:
+    adj = adj.astype(np.float32) + np.eye(adj.shape[0], dtype=np.float32)
+    deg = adj.sum(axis=1)
+    d_inv_sqrt = np.power(np.clip(deg, 1e-12, None), -0.5)
+    norm = (adj * d_inv_sqrt[:, None]) * d_inv_sqrt[None, :]
+    return torch.from_numpy(norm.astype(np.float32))
+
+
+def _affinity_matrix(x: np.ndarray, k: int = 20, mu: float = 0.5) -> np.ndarray:
+    sq = np.sum(x * x, axis=1, keepdims=True)
+    dist = np.sqrt(np.clip(sq + sq.T - 2.0 * (x @ x.T), 0.0, None))
+    n = dist.shape[0]
+    k = min(k, max(1, n - 1))
+    sorted_d = np.sort(dist, axis=1)[:, 1 : k + 1]
+    eps = mu * (sorted_d.mean(axis=1, keepdims=True) + sorted_d.mean(axis=1)[None, :] + dist) / 3.0
+    eps = np.clip(eps, 1e-6, None)
+    w = np.exp(-(dist * dist) / (2.0 * eps * eps))
+    w = 0.5 * (w + w.T)
+    return w
+
+
+def build_snf_adj(views: list[np.ndarray], k: int = 20, t: int = 10) -> torch.Tensor:
+    """Similarity Network Fusion (Wang et al.) across omic views -> normalized adj."""
+    affinities = [_affinity_matrix(v, k=k) for v in views]
+    n = affinities[0].shape[0]
+    k = min(k, max(1, n - 1))
+
+    P_list, S_list = [], []
+    for W in affinities:
+        row_sum = np.clip(W.sum(axis=1, keepdims=True) - np.diag(W)[:, None], 1e-12, None)
+        P = W / (2.0 * row_sum)
+        np.fill_diagonal(P, 0.5)
+        P_list.append(P)
+
+        S = np.zeros_like(W)
+        idx = np.argpartition(-W, kth=k - 1, axis=1)[:, :k]
+        rows = np.arange(n)[:, None]
+        S[rows, idx] = W[rows, idx]
+        S = S / np.clip(S.sum(axis=1, keepdims=True), 1e-12, None)
+        S_list.append(S)
+
+    m = len(P_list)
+    for _ in range(t):
+        next_P = []
+        for i in range(m):
+            other = sum(P_list[j] for j in range(m) if j != i) / max(1, m - 1)
+            P_new = S_list[i] @ other @ S_list[i].T
+            P_new = 0.5 * (P_new + P_new.T)
+            next_P.append(P_new)
+        P_list = next_P
+
+    fused = sum(P_list) / m
+    np.fill_diagonal(fused, 0.0)
+    return _normalize_adj(fused)
+
+
+# ---------------------------------------------------------------------------
+# MoGCN (AE + SNF + shallow GCN) & DeepMoIC (AE + SNF + deep residual GCN)
+# ---------------------------------------------------------------------------
+
+
+class MultiOmicAE(nn.Module):
+    """Joint multi-omic autoencoder producing a shared latent representation."""
+
+    def __init__(self, input_dims: dict[str, int], latent_dim: int = 128, dropout: float = 0.2):
+        super().__init__()
+        self.omics = list(input_dims.keys())
+        total_in = sum(input_dims.values())
+        self.encoder = nn.Sequential(
+            nn.Linear(total_in, 512),
+            nn.BatchNorm1d(512),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(512, latent_dim),
+            nn.ReLU(),
+        )
+        self.decoders = nn.ModuleDict(
+            {name: nn.Linear(latent_dim, input_dims[name]) for name in self.omics}
+        )
+
+    def encode(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
+        x = torch.cat([batch[k] for k in self.omics], dim=-1)
+        return self.encoder(x)
+
+    def forward(self, batch: dict[str, torch.Tensor]):
+        z = self.encode(batch)
+        recons = {k: self.decoders[k](z) for k in self.omics}
+        return z, recons
+
+
+class GraphConv(nn.Module):
+    def __init__(self, in_dim: int, out_dim: int):
+        super().__init__()
+        self.linear = nn.Linear(in_dim, out_dim)
+
+    def forward(self, x: torch.Tensor, adj: torch.Tensor) -> torch.Tensor:
+        return adj @ self.linear(x)
+
+
+class MoGCNModel(nn.Module):
+    """Shallow 2-layer GCN on AE latent + SNF patient graph."""
+
+    def __init__(self, in_dim: int, num_classes: int, hidden_dim: int = 64, dropout: float = 0.5):
+        super().__init__()
+        self.gc1 = GraphConv(in_dim, hidden_dim)
+        self.gc2 = GraphConv(hidden_dim, num_classes)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor, adj: torch.Tensor) -> torch.Tensor:
+        h = self.dropout(F.relu(self.gc1(x, adj)))
+        return self.gc2(h, adj)
+
+
+class DeepMoICModel(nn.Module):
+    """Deep residual GCN (4 layers) on AE latent + SNF patient graph."""
+
+    def __init__(
+        self,
+        in_dim: int,
+        num_classes: int,
+        hidden_dim: int = 128,
+        n_layers: int = 4,
+        dropout: float = 0.5,
+    ):
+        super().__init__()
+        self.in_proj = nn.Linear(in_dim, hidden_dim)
+        self.layers = nn.ModuleList([GraphConv(hidden_dim, hidden_dim) for _ in range(n_layers)])
+        self.norms = nn.ModuleList([nn.LayerNorm(hidden_dim) for _ in range(n_layers)])
+        self.dropout = nn.Dropout(dropout)
+        self.classifier = nn.Linear(hidden_dim, num_classes)
+
+    def forward(self, x: torch.Tensor, adj: torch.Tensor) -> torch.Tensor:
+        h = F.relu(self.in_proj(x))
+        for gc, ln in zip(self.layers, self.norms):
+            h = h + self.dropout(F.relu(ln(gc(h, adj))))
+        return self.classifier(h)
+
+
+# ---------------------------------------------------------------------------
+# moBRCA-net — per-omic feature gating
+# ---------------------------------------------------------------------------
+
+
+class MoBRCANetModel(nn.Module):
+    """Per-omic feature gating, then a concatenation classifier."""
+
+    def __init__(
+        self,
+        input_dims: dict[str, int],
+        num_classes: int,
+        embed_dim: int = 64,
+        dropout: float = 0.3,
+    ):
+        super().__init__()
+        self.omics = list(input_dims.keys())
+        self.attn_gates = nn.ModuleDict(
+            {
+                k: nn.Sequential(
+                    nn.Linear(input_dims[k], embed_dim),
+                    nn.Tanh(),
+                    nn.Linear(embed_dim, input_dims[k]),
+                    nn.Sigmoid(),
+                )
+                for k in self.omics
+            }
+        )
+        self.encoders = nn.ModuleDict(
+            {
+                k: nn.Sequential(
+                    nn.Linear(input_dims[k], embed_dim),
+                    nn.BatchNorm1d(embed_dim),
+                    nn.ReLU(),
+                    nn.Dropout(dropout),
+                )
+                for k in self.omics
+            }
+        )
+        self.classifier = nn.Sequential(
+            nn.Linear(embed_dim * len(self.omics), embed_dim),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(embed_dim, num_classes),
+        )
+
+    def forward(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
+        zs = [self.encoders[k](batch[k] * self.attn_gates[k](batch[k])) for k in self.omics]
+        return self.classifier(torch.cat(zs, dim=-1))
