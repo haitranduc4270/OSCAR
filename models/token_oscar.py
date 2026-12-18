@@ -15,6 +15,19 @@ from .base import BaseLightningModel
 from .pathway_tokenizer import PathwayBottleneckToTokens, PathwayTokenEncoder
 
 
+class LinearToTokens(nn.Module):
+    """Project (B, D) -> (B, T, M) with a single nn.Linear (MoXGATE-style, no d_mid)."""
+
+    def __init__(self, input_dim: int, num_tokens: int = 1, token_dim: int = 256):
+        super().__init__()
+        self.num_tokens = num_tokens
+        self.token_dim = token_dim
+        self.proj = nn.Linear(input_dim, num_tokens * token_dim)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.proj(x).view(x.size(0), self.num_tokens, self.token_dim)
+
+
 class OmicToTokens(nn.Module):
     """Project (B, D) -> (B, T, M) via a factorized bottleneck."""
 
@@ -331,6 +344,17 @@ class TokenOSCARModel(BaseLightningModel):
                         d_mid=self.d_mid_map[name],
                         dropout=dropout,
                         token_layernorm=token_layernorm,
+                    )
+                    for name in self.valid_omics
+                }
+            )
+        elif encoder_type == "linear":
+            self.encoders = nn.ModuleDict(
+                {
+                    name: LinearToTokens(
+                        input_dim=input_dims[name],
+                        num_tokens=self.num_tokens_map[name],
+                        token_dim=token_dim,
                     )
                     for name in self.valid_omics
                 }

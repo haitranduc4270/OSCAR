@@ -208,6 +208,14 @@ SECTIONS: dict[str, dict[str, dict]] = {
             use_gated_fusion=True,
             use_self_attention=False,
         ),
+        "no_self_attn_1x256": _default_oscar_cfg(
+            num_tokens=1,
+            rppa_tokens=1,
+            token_dim=256,
+            use_cross_attention=True,
+            use_gated_fusion=True,
+            use_self_attention=False,
+        ),
         "no_cross_attn_1x128": _default_oscar_cfg(
             num_tokens=1,
             rppa_tokens=1,
@@ -216,6 +224,18 @@ SECTIONS: dict[str, dict[str, dict]] = {
             use_gated_fusion=False,
             use_self_attention=True,
         ),
+    },
+    # Group 3b: single-token width sweep on the proposed NoSA stack (1 x M, M > 256)
+    "dimsweep": {
+        f"no_self_attn_1x{m}": _default_oscar_cfg(
+            num_tokens=1,
+            rppa_tokens=1,
+            token_dim=m,
+            use_cross_attention=True,
+            use_gated_fusion=True,
+            use_self_attention=False,
+        )
+        for m in (512, 1024, 2048)
     },
     # Group 4: Exp 2a Fixed Gates, Exp 3 Wiring, Exp 8 Attention Alternatives (9 variants)
     "exp238": {
