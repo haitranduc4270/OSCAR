@@ -133,6 +133,20 @@ VARIANTS: dict[str, dict] = {
         "learnable_edges": False,
         **_NOSA,
     },
+    "nosa_all2all_convex": {
+        "label": "NoSA all2all 6 edges, Proposed convex gate (mean over incoming)",
+        "kind": "convex",
+        "cross_order": ("CNV", "mRNA", "Proteomics"),
+        "cross_edges": list(ALL_DIRECTED_EDGES),
+        **_NOSA,
+    },
+    "nosa_bio_convex": {
+        "label": "NoSA Bio 2 edges via convex_mean path (code-path control)",
+        "kind": "convex",
+        "cross_order": ("CNV", "mRNA", "Proteomics"),
+        "cross_edges": [("CNV", "mRNA"), ("mRNA", "Proteomics")],
+        **_NOSA,
+    },
     "nosa_all2all_norm_fixed": {
         "label": "NoSA all2all_norm_fixed (Exp9-style weighted residual)",
         "kind": "learned",
@@ -232,6 +246,9 @@ def build_model(oscar_cfg: dict, dims: dict, pw_specs: dict, vcfg: dict) -> Toke
     elif kind == "all2all":
         kwargs["cross_edges"] = vcfg["cross_edges"]
         kwargs["fixed_edge_weights"] = vcfg["fixed_edge_weights"]
+    elif kind == "convex":
+        kwargs["cross_edges"] = vcfg["cross_edges"]
+        kwargs["multi_edge_fusion"] = "convex_mean"
     elif kind == "learned":
         kwargs["learnable_edges"] = bool(vcfg["learnable_edges"])
         kwargs["fixed_edge_weights"] = vcfg.get("fixed_edge_weights")
@@ -286,6 +303,8 @@ def format_markdown(results: dict) -> str:
         "nosa_mrna_prot_cnv",
         "nosa_prot_cnv_mrna",
         "nosa_all2all",
+        "nosa_all2all_convex",
+        "nosa_bio_convex",
         "nosa_all2all_norm_fixed",
         "nosa_learned_edge_free",
         "nosa_learned_edge_budget2_dag",
@@ -409,7 +428,7 @@ def main() -> None:
     configure_runtime()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     out_path = args.out_dir / "results.json"
-    summary_path = args.out_dir / "summary.md"
+    summary_path = args.out_dir / "summary_auto.md"
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"[NoSAClaim] device={device} variants={selected} cohorts={list(cohorts)}", flush=True)
 

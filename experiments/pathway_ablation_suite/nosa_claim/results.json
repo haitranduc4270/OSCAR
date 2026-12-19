@@ -2093,6 +2093,304 @@
           "fold": 5
         }
       ]
+    },
+    "nosa_all2all_convex": {
+      "label": "NoSA all2all 6 edges, Proposed convex gate (mean over incoming)",
+      "kind": "convex",
+      "params_total": 27716322,
+      "summary": {
+        "f1_macro_mean": 0.8765602076991073,
+        "f1_macro_std": 0.022194132142469007,
+        "accuracy_mean": 0.9041119360365505,
+        "accuracy_std": 0.015667087417241873,
+        "f1_per_class_mean": [
+          0.939754052741472,
+          0.7760899575141061,
+          0.9735265700483092,
+          0.8168702504925415
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 326,
+          "n_inner_val": 82,
+          "n_retrain": 408,
+          "n_test": 103,
+          "chosen_epoch": 7,
+          "inner_val_f1_macro": 0.8813532651455547,
+          "test": {
+            "loss": 0.2811194065849758,
+            "accuracy": 0.9029126213592233,
+            "f1_macro": 0.8851158645276292,
+            "f1_per_class": [
+              0.9333333333333333,
+              0.7647058823529411,
+              0.9333333333333333,
+              0.9090909090909091
+            ],
+            "support": [
+              50,
+              20,
+              22,
+              11
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 25,
+          "inner_val_f1_macro": 0.8814333814333815,
+          "test": {
+            "loss": 0.2265637049487993,
+            "accuracy": 0.9215686274509803,
+            "f1_macro": 0.9126440275606508,
+            "f1_per_class": [
+              0.9306930693069307,
+              0.8421052631578947,
+              0.9777777777777777,
+              0.9
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 11,
+          "inner_val_f1_macro": 0.8794823232323232,
+          "test": {
+            "loss": 0.1778955453751134,
+            "accuracy": 0.9215686274509803,
+            "f1_macro": 0.871425798041989,
+            "f1_per_class": [
+              0.9702970297029703,
+              0.8095238095238095,
+              1.0,
+              0.7058823529411765
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 19,
+          "inner_val_f1_macro": 0.892773860418633,
+          "test": {
+            "loss": 0.3906417231933743,
+            "accuracy": 0.8823529411764706,
+            "f1_macro": 0.8686602870813397,
+            "f1_per_class": [
+              0.9052631578947369,
+              0.7272727272727273,
+              1.0,
+              0.8421052631578947
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 35,
+          "inner_val_f1_macro": 0.908895542022477,
+          "test": {
+            "loss": 0.4149944542943701,
+            "accuracy": 0.8921568627450981,
+            "f1_macro": 0.844955061283927,
+            "f1_per_class": [
+              0.9591836734693877,
+              0.7368421052631579,
+              0.9565217391304348,
+              0.7272727272727273
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "nosa_bio_convex": {
+      "label": "NoSA Bio 2 edges via convex_mean path (code-path control)",
+      "kind": "convex",
+      "params_total": 27640290,
+      "summary": {
+        "f1_macro_mean": 0.8957582216557037,
+        "f1_macro_std": 0.03122725307905404,
+        "accuracy_mean": 0.9177993527508091,
+        "accuracy_std": 0.022038972337199182,
+        "f1_per_class_mean": [
+          0.9478669295500979,
+          0.8068592387168237,
+          0.9737156953438175,
+          0.8545910230120756
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 326,
+          "n_inner_val": 82,
+          "n_retrain": 408,
+          "n_test": 103,
+          "chosen_epoch": 11,
+          "inner_val_f1_macro": 0.8966230936819173,
+          "test": {
+            "loss": 0.26733036188282144,
+            "accuracy": 0.9223300970873787,
+            "f1_macro": 0.9045836516424752,
+            "f1_per_class": [
+              0.9523809523809523,
+              0.8235294117647058,
+              0.9333333333333333,
+              0.9090909090909091
+            ],
+            "support": [
+              50,
+              20,
+              22,
+              11
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 9,
+          "inner_val_f1_macro": 0.9210227272727272,
+          "test": {
+            "loss": 0.18711602629399768,
+            "accuracy": 0.9411764705882353,
+            "f1_macro": 0.9362453162609494,
+            "f1_per_class": [
+              0.9504950495049505,
+              0.8421052631578947,
+              1.0,
+              0.9523809523809523
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 11,
+          "inner_val_f1_macro": 0.8991064317005177,
+          "test": {
+            "loss": 0.17569173492637336,
+            "accuracy": 0.9411764705882353,
+            "f1_macro": 0.9156005732152163,
+            "f1_per_class": [
+              0.9702970297029703,
+              0.85,
+              1.0,
+              0.8421052631578947
+            ],
+            "support": [
+              50,
+              19,
+              22,
+              11
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 10,
+          "inner_val_f1_macro": 0.8892350043465662,
+          "test": {
+            "loss": 0.30565209131614834,
+            "accuracy": 0.8921568627450981,
+            "f1_macro": 0.8748500239961605,
+            "f1_per_class": [
+              0.9166666666666666,
+              0.7619047619047619,
+              0.9787234042553191,
+              0.8421052631578947
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 327,
+          "n_inner_val": 82,
+          "n_retrain": 409,
+          "n_test": 102,
+          "chosen_epoch": 9,
+          "inner_val_f1_macro": 0.9380987838173245,
+          "test": {
+            "loss": 0.29894632703679447,
+            "accuracy": 0.8921568627450981,
+            "f1_macro": 0.8475115431637172,
+            "f1_per_class": [
+              0.9494949494949495,
+              0.7567567567567568,
+              0.9565217391304348,
+              0.7272727272727273
+            ],
+            "support": [
+              49,
+              20,
+              23,
+              10
+            ]
+          },
+          "fold": 5
+        }
+      ]
     }
   },
   "LUNG": {
@@ -3938,6 +4236,260 @@
             "f1_per_class": [
               0.958904109589041,
               0.9523809523809523
+            ],
+            "support": [
+              71,
+              65
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "nosa_all2all_convex": {
+      "label": "NoSA all2all 6 edges, Proposed convex gate (mean over incoming)",
+      "kind": "convex",
+      "params_total": 28196329,
+      "summary": {
+        "f1_macro_mean": 0.9631361427909569,
+        "f1_macro_std": 0.013229927592901362,
+        "accuracy_mean": 0.9633533705452985,
+        "accuracy_std": 0.013094095018312844,
+        "f1_per_class_mean": [
+          0.9659042836913315,
+          0.9603680018905825
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 2,
+          "inner_val_f1_macro": 0.9538800033849539,
+          "test": {
+            "loss": 0.15638338888648654,
+            "accuracy": 0.948905109489051,
+            "f1_macro": 0.9485100671140939,
+            "f1_per_class": [
+              0.9530201342281879,
+              0.944
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 9,
+          "inner_val_f1_macro": 0.963225371120108,
+          "test": {
+            "loss": 0.1384822704972033,
+            "accuracy": 0.9708029197080292,
+            "f1_macro": 0.9707264957264957,
+            "f1_per_class": [
+              0.9722222222222222,
+              0.9692307692307692
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 3,
+          "inner_val_f1_macro": 0.9726163803833707,
+          "test": {
+            "loss": 0.06354950719019946,
+            "accuracy": 0.9852941176470589,
+            "f1_macro": 0.9852654387865656,
+            "f1_per_class": [
+              0.9859154929577465,
+              0.9846153846153847
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 5,
+          "inner_val_f1_macro": 0.9817941079112876,
+          "test": {
+            "loss": 0.18109669711659937,
+            "accuracy": 0.9558823529411765,
+            "f1_macro": 0.955536181342633,
+            "f1_per_class": [
+              0.9594594594594594,
+              0.9516129032258065
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 4,
+          "inner_val_f1_macro": 0.9908902691511388,
+          "test": {
+            "loss": 0.13812866486499414,
+            "accuracy": 0.9558823529411765,
+            "f1_macro": 0.9556425309849967,
+            "f1_per_class": [
+              0.958904109589041,
+              0.9523809523809523
+            ],
+            "support": [
+              71,
+              65
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "nosa_bio_convex": {
+      "label": "NoSA Bio 2 edges via convex_mean path (code-path control)",
+      "kind": "convex",
+      "params_total": 28120297,
+      "summary": {
+        "f1_macro_mean": 0.9616457318320528,
+        "f1_macro_std": 0.014361525188288732,
+        "accuracy_mean": 0.9618827823100042,
+        "accuracy_std": 0.014215464275511423,
+        "f1_per_class_mean": [
+          0.9645996522497138,
+          0.958691811414392
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 2,
+          "inner_val_f1_macro": 0.9538800033849539,
+          "test": {
+            "loss": 0.14833756019599245,
+            "accuracy": 0.948905109489051,
+            "f1_macro": 0.9485100671140939,
+            "f1_per_class": [
+              0.9530201342281879,
+              0.944
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 109,
+          "n_retrain": 545,
+          "n_test": 137,
+          "chosen_epoch": 5,
+          "inner_val_f1_macro": 0.944838056680162,
+          "test": {
+            "loss": 0.12493296304758447,
+            "accuracy": 0.9708029197080292,
+            "f1_macro": 0.9707264957264957,
+            "f1_per_class": [
+              0.9722222222222222,
+              0.9692307692307692
+            ],
+            "support": [
+              72,
+              65
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 2,
+          "inner_val_f1_macro": 0.9726163803833707,
+          "test": {
+            "loss": 0.1003081763491911,
+            "accuracy": 0.9852941176470589,
+            "f1_macro": 0.9852654387865656,
+            "f1_per_class": [
+              0.9859154929577465,
+              0.9846153846153847
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 3,
+          "inner_val_f1_macro": 0.9817941079112876,
+          "test": {
+            "loss": 0.16692726604421348,
+            "accuracy": 0.9558823529411765,
+            "f1_macro": 0.955536181342633,
+            "f1_per_class": [
+              0.9594594594594594,
+              0.9516129032258065
+            ],
+            "support": [
+              72,
+              64
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 436,
+          "n_inner_val": 110,
+          "n_retrain": 546,
+          "n_test": 136,
+          "chosen_epoch": 4,
+          "inner_val_f1_macro": 0.9908902691511388,
+          "test": {
+            "loss": 0.16013156403513515,
+            "accuracy": 0.9485294117647058,
+            "f1_macro": 0.9481904761904761,
+            "f1_per_class": [
+              0.9523809523809523,
+              0.944
             ],
             "support": [
               71,
@@ -6032,6 +6584,304 @@
               0.9629629629629629,
               0.8571428571428571,
               0.9230769230769231
+            ],
+            "support": [
+              18,
+              13,
+              7,
+              6
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "nosa_all2all_convex": {
+      "label": "NoSA all2all 6 edges, Proposed convex gate (mean over incoming)",
+      "kind": "convex",
+      "params_total": 28194364,
+      "summary": {
+        "f1_macro_mean": 0.8888054479670379,
+        "f1_macro_std": 0.031664540101976855,
+        "accuracy_mean": 0.8965656565656565,
+        "accuracy_std": 0.029772116836469565,
+        "f1_per_class_mean": [
+          0.8947875307887292,
+          0.9250896057347671,
+          0.8153446553446555,
+          0.9199999999999999
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 21,
+          "inner_val_f1_macro": 0.8767630836596354,
+          "test": {
+            "loss": 0.3073119627104865,
+            "accuracy": 0.8444444444444444,
+            "f1_macro": 0.8557692307692307,
+            "f1_per_class": [
+              0.8205128205128205,
+              0.8333333333333334,
+              0.7692307692307693,
+              1.0
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 89,
+          "inner_val_f1_macro": 0.9506688963210703,
+          "test": {
+            "loss": 0.2281528976228502,
+            "accuracy": 0.9111111111111111,
+            "f1_macro": 0.9157154673283705,
+            "f1_per_class": [
+              0.9032258064516129,
+              0.9032258064516129,
+              0.9230769230769231,
+              0.9333333333333333
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 14,
+          "inner_val_f1_macro": 0.9583333333333334,
+          "test": {
+            "loss": 0.40749036317521875,
+            "accuracy": 0.8863636363636364,
+            "f1_macro": 0.8545764664185717,
+            "f1_per_class": [
+              0.8947368421052632,
+              0.9629629629629629,
+              0.7272727272727273,
+              0.8333333333333334
+            ],
+            "support": [
+              17,
+              14,
+              6,
+              7
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 14,
+          "inner_val_f1_macro": 0.9485460191981931,
+          "test": {
+            "loss": 0.40937702086838806,
+            "accuracy": 0.9318181818181818,
+            "f1_macro": 0.9335978835978835,
+            "f1_per_class": [
+              0.9142857142857143,
+              0.9629629629629629,
+              0.8571428571428571,
+              1.0
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              6
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 38,
+          "inner_val_f1_macro": 0.8819662138627656,
+          "test": {
+            "loss": 0.23584770208055322,
+            "accuracy": 0.9090909090909091,
+            "f1_macro": 0.8843681917211329,
+            "f1_per_class": [
+              0.9411764705882353,
+              0.9629629629629629,
+              0.8,
+              0.8333333333333334
+            ],
+            "support": [
+              18,
+              13,
+              7,
+              6
+            ]
+          },
+          "fold": 5
+        }
+      ]
+    },
+    "nosa_bio_convex": {
+      "label": "NoSA Bio 2 edges via convex_mean path (code-path control)",
+      "kind": "convex",
+      "params_total": 28118332,
+      "summary": {
+        "f1_macro_mean": 0.9116190535830629,
+        "f1_macro_std": 0.030056587722063145,
+        "accuracy_mean": 0.9187878787878787,
+        "accuracy_std": 0.018400480867451666,
+        "f1_per_class_mean": [
+          0.9162442241002612,
+          0.9490598290598291,
+          0.8452747252747252,
+          0.9358974358974359
+        ]
+      },
+      "folds": [
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 15,
+          "inner_val_f1_macro": 0.8767630836596354,
+          "test": {
+            "loss": 0.25779265264670054,
+            "accuracy": 0.9111111111111111,
+            "f1_macro": 0.8935473935473937,
+            "f1_per_class": [
+              0.918918918918919,
+              0.9629629629629629,
+              0.7692307692307693,
+              0.9230769230769231
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 1
+        },
+        {
+          "n_inner_train": 141,
+          "n_inner_val": 36,
+          "n_retrain": 177,
+          "n_test": 45,
+          "chosen_epoch": 53,
+          "inner_val_f1_macro": 0.9506688963210703,
+          "test": {
+            "loss": 0.17356404993269178,
+            "accuracy": 0.9555555555555556,
+            "f1_macro": 0.9677083333333334,
+            "f1_per_class": [
+              0.9375,
+              0.9333333333333333,
+              1.0,
+              1.0
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              7
+            ]
+          },
+          "fold": 2
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 14,
+          "inner_val_f1_macro": 0.9583333333333334,
+          "test": {
+            "loss": 0.352359684353525,
+            "accuracy": 0.9090909090909091,
+            "f1_macro": 0.8951941820362874,
+            "f1_per_class": [
+              0.8947368421052632,
+              0.9629629629629629,
+              0.8,
+              0.9230769230769231
+            ],
+            "support": [
+              17,
+              14,
+              6,
+              7
+            ]
+          },
+          "fold": 3
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 11,
+          "inner_val_f1_macro": 0.9485460191981931,
+          "test": {
+            "loss": 0.4288666126402942,
+            "accuracy": 0.9090909090909091,
+            "f1_macro": 0.9172771672771672,
+            "f1_per_class": [
+              0.8888888888888888,
+              0.9230769230769231,
+              0.8571428571428571,
+              1.0
+            ],
+            "support": [
+              17,
+              14,
+              7,
+              6
+            ]
+          },
+          "fold": 4
+        },
+        {
+          "n_inner_train": 142,
+          "n_inner_val": 36,
+          "n_retrain": 178,
+          "n_test": 44,
+          "chosen_epoch": 53,
+          "inner_val_f1_macro": 0.8819662138627656,
+          "test": {
+            "loss": 0.12907514788887717,
+            "accuracy": 0.9090909090909091,
+            "f1_macro": 0.8843681917211329,
+            "f1_per_class": [
+              0.9411764705882353,
+              0.9629629629629629,
+              0.8,
+              0.8333333333333334
             ],
             "support": [
               18,

@@ -16,6 +16,8 @@ NoSA = Cross+Gate, `use_self_attention=False`, `use_self_gate=False`, `use_pos_e
 | NoSA Prot → CNV → mRNA | 87.89±1.86 | 96.02±1.28 | 89.41±2.31 | 91.11 | 92.46 | trained |
 | NoSA all2all (6 edges) | 87.58±1.58 | 95.58±1.92 | 90.22±4.60 | 91.13 | 92.57 | trained |
 | NoSA all2all_norm_fixed | 87.58±1.58 | 95.58±1.92 | 90.22±4.60 | 91.13 | 92.57 | trained |
+| NoSA all2all, Proposed convex gate *(matched rule)* | 87.66±2.22 | 96.31±1.32 | 88.88±3.17 | 90.95 | 92.13 | trained |
+| NoSA Bio via convex_mean path *(code-path control)* | 89.58±3.12 | 96.16±1.44 | 91.16±3.01 | 92.30 | 93.28 | trained |
 | NoSA CNV → Prot → mRNA | 87.43±4.39 | 96.46±1.43 | 89.01±3.40 | 90.97 | 92.42 | trained |
 | NoSA learned_edge_free | 87.79±2.09 | 95.58±2.03 | 88.56±4.00 | 90.64 | 92.03 | trained |
 
@@ -25,6 +27,8 @@ NoSA = Cross+Gate, `use_self_attention=False`, `use_self_gate=False`, `use_pos_e
 - Reverse = 91.59; mRNA-out star = 91.62
 - all2all = **91.13** → Δ (Bio − all2all) = **+1.17**
 - learned_free / budget2 = 90.64 / 91.46 → Bio vẫn hơn (+1.66 / +0.84)
+
+- all2all **cùng update rule với Proposed** (gate lồi, mean qua cạnh vào) = **90.95** → Δ (Bio − all2all matched) = **+1.35** F1 / +1.15 Acc; fold-level Bio thắng 8 / thua 2 / hòa 5. Chi tiết: [`docs/ablation_study/ALL2ALL_MATCHED_UPDATE_RULE.md`](../../../docs/ablation_study/ALL2ALL_MATCHED_UPDATE_RULE.md).
 
 **Kết luận:** đồ thị **2 cạnh Bio (hoặc Reverse)** tốt hơn **6 cạnh all-to-all** và tốt hơn learned-edge trên stack pathway NoSA.
 

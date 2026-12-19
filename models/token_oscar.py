@@ -278,6 +278,7 @@ class TokenOSCARModel(BaseLightningModel):
         fixed_edge_weights: list[float] | None = None,
         edge_tau: float = 1.0,
         edge_cascade_steps: int = 1,
+        multi_edge_fusion: str = "overwrite",
         readout_omic: str | None = None,
         stage3_causal_mask: bool = False,
     ):
@@ -306,6 +307,11 @@ class TokenOSCARModel(BaseLightningModel):
         self.use_weighted_edges = learnable_edges or (fixed_edge_weights is not None)
         self.edge_tau = float(edge_tau)
         self.edge_cascade_steps = int(edge_cascade_steps)
+        if multi_edge_fusion not in ("overwrite", "convex_mean"):
+            raise ValueError(f"Unknown multi_edge_fusion: {multi_edge_fusion}")
+        if multi_edge_fusion == "convex_mean" and self.use_weighted_edges:
+            raise ValueError("multi_edge_fusion='convex_mean' is incompatible with weighted edges")
+        self.multi_edge_fusion = multi_edge_fusion
         self.readout_omic = readout_omic
         if self.use_weighted_edges and cross_edges is None:
             self.cross_edges = list(ALL_DIRECTED_EDGES)
@@ -586,6 +592,16 @@ class TokenOSCARModel(BaseLightningModel):
                             delta = tok_gate * delta
                         acc[dst] = acc[dst] + g_edges[idx] * delta
                     tokens = {name: orig_tokens[name] + acc[name] for name in self.valid_omics}
+            elif self.cross_edges is not None and self.multi_edge_fusion == "convex_mean":
+                orig_tokens = dict(tokens)
+                acc: dict[str, list[torch.Tensor]] = {}
+                for idx, (src, dst) in enumerate(self.cross_edges):
+                    q_orig = orig_tokens[dst]
+                    enh = self.cross_layers[idx](query=q_orig, key_value=orig_tokens[src])
+                    fused_e = self.cross_gates[idx](q_orig, enh) if self.use_gated_fusion else enh
+                    acc.setdefault(dst, []).append(fused_e)
+                for dst, outs in acc.items():
+                    tokens[dst] = torch.stack(outs, dim=0).mean(dim=0)
             elif self.cross_edges is not None:
                 orig_tokens = dict(tokens)
                 for idx, (src, dst) in enumerate(self.cross_edges):
