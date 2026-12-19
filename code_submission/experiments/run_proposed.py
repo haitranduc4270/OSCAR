@@ -48,8 +48,18 @@ OUT_DIR = ROOT / "experiments/results/proposed"
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cohort", default="all", help="all, or BRCA / LUNG / COADREAD")
-    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--out-dir", type=Path, default=None)
+    parser.add_argument(
+        "--pathway-db",
+        default="pathformer",
+        choices=["pathformer", "hallmark"],
+        help="pathway database; everything else stays the proposed configuration",
+    )
     args = parser.parse_args()
+    if args.out_dir is None:
+        args.out_dir = OUT_DIR if args.pathway_db == "pathformer" else OUT_DIR.with_name(
+            f"proposed_{args.pathway_db}"
+        )
 
     vcfg = SECTIONS["proposed"][VARIANT]
     if not vcfg["use_gated_fusion"] or not vcfg["use_cross_attention"]:
@@ -62,9 +72,12 @@ def main() -> None:
 
     cohorts = ["BRCA", "LUNG", "COADREAD"] if args.cohort == "all" else [args.cohort.strip().upper()]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"[Proposed] device={device} cohorts={cohorts} variant={VARIANT}", flush=True)
+    print(
+        f"[Proposed] device={device} cohorts={cohorts} variant={VARIANT} pathway_db={args.pathway_db}",
+        flush=True,
+    )
 
-    pf_db = load_pathway_sets("pathformer")
+    pf_db = load_pathway_sets(args.pathway_db)
     for cohort in cohorts:
         if VARIANT in results.get(cohort, {}):
             s = results[cohort][VARIANT]["summary"]
@@ -98,6 +111,8 @@ def main() -> None:
         summary = summarize(rows)
         results.setdefault(cohort, {})
         results[cohort][VARIANT] = {
+            "pathway_db": args.pathway_db,
+            "num_pathways": {name: int(s["num_pathways"]) for name, s in pw_specs.items()},
             "params_total": params,
             "summary": summary,
             "folds": rows,
