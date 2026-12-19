@@ -37,7 +37,6 @@ Mọi lệnh chạy từ thư mục `code_submission`.
 | Đề xuất, 5.8–5.15 và B.2 | `uv run python experiments/run_proposed.py` | `proposed` |
 | 5.8 baseline ngoài | `uv run python -m train.baselines_matched --cohort all --models moxgate,deepmoic,mogcn,mobrca` | `moxgate`, `deepmoic`, `mogcn`, `mobrca` |
 | 5.9 Hallmark, ViT | `uv run python experiments/run_tokenizer.py` | `hallmark_tokens`, `vit_chunk_64` |
-| Hallmark thay Pathformer, giữ nguyên kiến trúc | `uv run python experiments/run_proposed.py --pathway-db hallmark` | `proposed` trong `experiments/results/proposed_hallmark/results.json` |
 | 5.9, 5.12, 5.15, B.1, B.3 Concat | `uv run python experiments/run_suite.py --section concat` | `concat` |
 | 5.10 cắt nhánh | `uv run python experiments/run_branches.py` | `no_residual`, `no_pathway` |
 | B.1, B.3 từng assay | `uv run python experiments/run_single_omic.py` | `mrna_only`, `cnv_only`, `rppa_only` |
@@ -53,16 +52,3 @@ Mọi lệnh chạy từ thư mục `code_submission`.
 Per-class F1 của Bảng B.2 nằm trong `summary.f1_per_class_mean` của `experiments/results/proposed/results.json`.
 
 Audit BRCA chạy sau `run_proposed.py`. Audit reverse chạy sau `run_wiring.py --variants reverse`.
-
-## Hallmark thay Pathformer (chỉ đổi database)
-
-`hallmark_tokens` ở Bảng 5.9 đổi cùng lúc ba thứ: database (Pathformer → Hallmark), bỏ nhánh residual, và mỗi pathway thành một token. Vì vậy không tách được ảnh hưởng của riêng database. Lần chạy này giữ nguyên cấu hình đề xuất (bottleneck pathway, nhánh residual `64 / 64 / 16`, token `256 / 256 / 16`, hai cạnh cross-attention, gate theo token) và chỉ đổi `--pathway-db pathformer` thành `hallmark` (MSigDB Hallmark, 50 pathway). Cùng protocol, nested 5-fold, seed 42.
-
-| Cohort | Đề xuất (Pathformer) F1 / Acc | Hallmark F1 / Acc | Δ F1 |
-|---|---|---|---|
-| BRCA | 89.58 / 91.78 | 80.53±4.81 / 84.55 | −9.05 |
-| LUNG | 96.16 / 96.19 | 95.57±1.54 / 95.60 | −0.59 |
-| COADREAD | 91.16 / 91.88 | 87.72±4.47 / 89.19 | −3.44 |
-| Avg | 92.30 / 93.28 | 87.94 / 89.78 | −4.36 |
-
-Cùng kiến trúc, chỉ thay bộ pathway 1.497 của Pathformer bằng 50 pathway Hallmark thì Avg F1 giảm 4.36 điểm, giảm nhiều nhất ở BRCA. Không phải bộ pathway nào cũng cho kết quả như nhau: bộ phủ rộng và chi tiết hơn là thành phần quan trọng.
