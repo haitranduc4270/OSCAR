@@ -1,8 +1,8 @@
-"""All-to-all (Table 5.11): all six directed edges instead of two.
+"""All-to-all (Table 5.12): all six directed edges instead of two.
 
-Change vs ``ProposedModel``: every ordered omic pair gets its own
-cross-attention + gate, all reading the original tokens. Each omic receives
-two gated outputs, which are averaged.
+Change vs ``ProposedModel``: every omic queries both other omics, so there are
+six cross-attentions and six gates instead of two. All edges read the original
+tokens. Each omic receives two gated outputs, which are averaged.
 """
 
 from __future__ import annotations
@@ -12,16 +12,6 @@ import torch.nn as nn
 
 from ..base import BaseLightningModel
 from ..proposed import NUM_TOKENS, OMICS, UNMAPPED_DIMS, CrossAttention, Gate, PathwayEncoder
-
-# (source, destination): destination tokens query source tokens.
-EDGES = (
-    ("CNV", "mRNA"),
-    ("CNV", "Proteomics"),
-    ("mRNA", "CNV"),
-    ("mRNA", "Proteomics"),
-    ("Proteomics", "CNV"),
-    ("Proteomics", "mRNA"),
-)
 
 
 class AllToAllModel(BaseLightningModel):
@@ -46,8 +36,18 @@ class AllToAllModel(BaseLightningModel):
                 for name in OMICS
             }
         )
-        self.cross_layers = nn.ModuleList([CrossAttention(token_dim, n_heads, dropout) for _ in EDGES])
-        self.cross_gates = nn.ModuleList([Gate(token_dim, token_dim * 2, dropout) for _ in EDGES])
+        self.cross_cnv_to_mrna = CrossAttention(token_dim, n_heads, dropout)
+        self.cross_cnv_to_prot = CrossAttention(token_dim, n_heads, dropout)
+        self.cross_mrna_to_cnv = CrossAttention(token_dim, n_heads, dropout)
+        self.cross_mrna_to_prot = CrossAttention(token_dim, n_heads, dropout)
+        self.cross_prot_to_cnv = CrossAttention(token_dim, n_heads, dropout)
+        self.cross_prot_to_mrna = CrossAttention(token_dim, n_heads, dropout)
+        self.gate_cnv_to_mrna = Gate(token_dim, token_dim * 2, dropout)
+        self.gate_cnv_to_prot = Gate(token_dim, token_dim * 2, dropout)
+        self.gate_mrna_to_cnv = Gate(token_dim, token_dim * 2, dropout)
+        self.gate_mrna_to_prot = Gate(token_dim, token_dim * 2, dropout)
+        self.gate_prot_to_cnv = Gate(token_dim, token_dim * 2, dropout)
+        self.gate_prot_to_mrna = Gate(token_dim, token_dim * 2, dropout)
         self.classifier = nn.Sequential(
             nn.Linear(token_dim * len(OMICS), fusion_hidden),
             nn.ReLU(),
@@ -57,9 +57,16 @@ class AllToAllModel(BaseLightningModel):
 
     def forward(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
         z = {name: self.encoders[name](batch[name]) for name in OMICS}
-        incoming: dict[str, list[torch.Tensor]] = {name: [] for name in OMICS}
-        for (src, dst), cross, gate in zip(EDGES, self.cross_layers, self.cross_gates):
-            incoming[dst].append(gate(z[dst], cross(z[dst], z[src])))
-        tokens = {name: torch.stack(incoming[name]).mean(dim=0) for name in OMICS}
+        mrna_from_cnv = self.gate_cnv_to_mrna(z["mRNA"], self.cross_cnv_to_mrna(z["mRNA"], z["CNV"]))
+        prot_from_cnv = self.gate_cnv_to_prot(z["Proteomics"], self.cross_cnv_to_prot(z["Proteomics"], z["CNV"]))
+        cnv_from_mrna = self.gate_mrna_to_cnv(z["CNV"], self.cross_mrna_to_cnv(z["CNV"], z["mRNA"]))
+        prot_from_mrna = self.gate_mrna_to_prot(z["Proteomics"], self.cross_mrna_to_prot(z["Proteomics"], z["mRNA"]))
+        cnv_from_prot = self.gate_prot_to_cnv(z["CNV"], self.cross_prot_to_cnv(z["CNV"], z["Proteomics"]))
+        mrna_from_prot = self.gate_prot_to_mrna(z["mRNA"], self.cross_prot_to_mrna(z["mRNA"], z["Proteomics"]))
+
+        mrna = (mrna_from_cnv + mrna_from_prot) / 2
+        cnv = (cnv_from_mrna + cnv_from_prot) / 2
+        prot = (prot_from_cnv + prot_from_mrna) / 2
+        tokens = {"mRNA": mrna, "CNV": cnv, "Proteomics": prot}
         fused = torch.cat([tokens[name].mean(dim=1) for name in OMICS], dim=-1)
         return self.classifier(fused)
