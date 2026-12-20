@@ -14,6 +14,19 @@ from .base import BaseLightningModel
 from .pathway_tokenizer import PathwayBottleneckToTokens, PathwayTokenEncoder
 
 
+class LinearToTokens(nn.Module):
+    """Project (B, D) -> (B, T, M) with a single nn.Linear (MoXGATE-style, no d_mid)."""
+
+    def __init__(self, input_dim: int, num_tokens: int = 1, token_dim: int = 256):
+        super().__init__()
+        self.num_tokens = num_tokens
+        self.token_dim = token_dim
+        self.proj = nn.Linear(input_dim, num_tokens * token_dim)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.proj(x).view(x.size(0), self.num_tokens, self.token_dim)
+
+
 class OmicToTokens(nn.Module):
     """Project (B, D) -> (B, T, M) via a factorized bottleneck."""
 
@@ -261,6 +274,7 @@ class TokenOSCARModel(BaseLightningModel):
         fixed_edge_weights: list[float] | None = None,
         edge_tau: float = 1.0,
         edge_cascade_steps: int = 1,
+        multi_edge_fusion: str = "overwrite",
         readout_omic: str | None = None,
     ):
         super().__init__(num_classes=num_classes, lr=lr, weight_decay=weight_decay)
@@ -279,6 +293,11 @@ class TokenOSCARModel(BaseLightningModel):
         self.edge_tau = float(edge_tau)
         self.edge_cascade_steps = int(edge_cascade_steps)
         self.readout_omic = readout_omic
+        if multi_edge_fusion not in ("overwrite", "convex_mean"):
+            raise ValueError(f"Unknown multi_edge_fusion: {multi_edge_fusion}")
+        if multi_edge_fusion == "convex_mean" and self.use_weighted_edges:
+            raise ValueError("multi_edge_fusion='convex_mean' is incompatible with weighted edges")
+        self.multi_edge_fusion = multi_edge_fusion
         if self.use_weighted_edges and cross_edges is None:
             self.cross_edges = list(ALL_DIRECTED_EDGES)
         else:
@@ -316,6 +335,17 @@ class TokenOSCARModel(BaseLightningModel):
                         d_mid=self.d_mid_map[name],
                         dropout=dropout,
                         token_layernorm=token_layernorm,
+                    )
+                    for name in self.valid_omics
+                }
+            )
+        elif encoder_type == "linear":
+            self.encoders = nn.ModuleDict(
+                {
+                    name: LinearToTokens(
+                        input_dim=input_dims[name],
+                        num_tokens=self.num_tokens_map[name],
+                        token_dim=token_dim,
                     )
                     for name in self.valid_omics
                 }
@@ -482,6 +512,16 @@ class TokenOSCARModel(BaseLightningModel):
                             delta = tok_gate * delta
                         acc[dst] = acc[dst] + g_edges[idx] * delta
                     tokens = {name: orig_tokens[name] + acc[name] for name in self.valid_omics}
+            elif self.cross_edges is not None and self.multi_edge_fusion == "convex_mean":
+                orig_tokens = dict(tokens)
+                acc: dict[str, list[torch.Tensor]] = {}
+                for idx, (src, dst) in enumerate(self.cross_edges):
+                    q_orig = orig_tokens[dst]
+                    enh = self.cross_layers[idx](query=q_orig, key_value=orig_tokens[src])
+                    fused_e = self.cross_gates[idx](q_orig, enh) if self.use_gated_fusion else enh
+                    acc.setdefault(dst, []).append(fused_e)
+                for dst, outs in acc.items():
+                    tokens[dst] = torch.stack(outs, dim=0).mean(dim=0)
             elif self.cross_edges is not None:
                 orig_tokens = dict(tokens)
                 for idx, (src, dst) in enumerate(self.cross_edges):
