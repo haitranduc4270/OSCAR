@@ -22,6 +22,7 @@ NUM_CHUNKS = 64
 
 class ChunkEncoder(nn.Module):
     """(B, D) -> pad to T * C -> (B, T, C) -> (B, T, M)."""
+    # 20k gene được chia thành 64 chunks, mỗi chunk có 312 tokens
 
     def __init__(self, input_dim: int, num_tokens: int, token_dim: int, dropout: float):
         super().__init__()

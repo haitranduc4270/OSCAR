@@ -209,6 +209,21 @@ def rppa_feature_to_genes(feature_name: str) -> list[str]:
 # Feature -> pathway edge index
 # =============================================================================
 
+#
+#   genes = [A, B, C, D, E, F]          nó chính là danh sách gene 
+#   pathway_dict  = {
+#                       P1: {A, B, C}, 
+#                       P2: {C}, 
+#                       P3: {D}
+#                   }
+#
+# Mỗi cặp (gene thuộc pathway) là 1 cạnh; cạnh e nối gene gene_idx[e] -> pathway pw_idx[e]:
+#   cạnh:          A-P1 B-P1 C-P1 C-P2 D-P3 
+#   gene_idx     = [0,   1,   2,   2,   3]
+#   pw_idx       = [0,   0,   0,   1,   2]
+#   pw_deg       = [3, 1, 1]     # số gene khớp của từng pathway 
+#   unmapped_idx = [4, 5]        # E, F không thuộc pathway nào -> đi nhánh residual
+
 def build_pathway_spec(
     feature_names: Sequence[str],
     pathway_dict: dict[str, set[str]],

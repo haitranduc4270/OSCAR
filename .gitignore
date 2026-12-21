@@ -76,3 +76,5 @@ scripts/*
 
 # Large fold checkpoints under experiment outputs (JSON/summaries stay tracked)
 experiments/**/ckpts/
+
+/slides/

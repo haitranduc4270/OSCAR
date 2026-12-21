@@ -22,7 +22,7 @@ LABELS = {
     "moxgate_joint": "MoXGATE-style joint (pooled tokens)",
 }
 
-
+# Dựng ra được cái model cần test
 def build_model(name, cohort):
     if name == "coattn_bidir":
         return CoAttnBidirModel(cohort.pathway_specs, **cohort.model_kwargs())

@@ -231,6 +231,7 @@ def run_oscar_fold(oscar_cfg, dims, fold, device, max_epochs: int, build) -> dic
 
     # --- 2) retrain from scratch on the whole fold train for best_epoch epochs ---
     set_seed(seed)
+    # Lấy cái bộ train = train + val
     dev_idx = np.arange(len(y_dev))
     scaled = scale_fold(fold, dev_idx, {"train": dev_idx, "test": None})
     train_loader = make_loader(

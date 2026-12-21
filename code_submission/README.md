@@ -28,6 +28,8 @@ Mọi lệnh chạy từ thư mục `code_submission`.
 - `models/variants/*.py`: mỗi ablation / đối chứng là một file, viết lại từ `proposed.py` và chỉ đổi đúng phần được ablate. Docstring đầu file ghi rõ đổi gì so với proposed.
 - `experiments/run_*.py`: mỗi script chỉ là danh sách biến thể → model. Phần nạp dữ liệu, vòng fold, lưu kết quả nằm chung trong `experiments/common.py`; vòng train nằm trong `oscar_utils.py`.
 
+
+
 ## Protocol
 
 1. Năm outer fold có sẵn.
@@ -35,6 +37,8 @@ Mọi lệnh chạy từ thư mục `code_submission`.
 3. Tối đa 120 epoch. Chọn epoch đầu tiên đạt macro-F1 cao nhất trên inner validation.
 4. Khởi tạo lại từ seed 42, train đúng số epoch đó trên toàn bộ train của fold, đánh giá một lần trên test.
 5. Mean ± std trên 5 fold, `std` với `ddof=0`.
+
+
 
 ## Lệnh theo bảng
 
@@ -101,15 +105,18 @@ uv run python experiments/run_suite.py --variants linear_1x128 linear_1x256 moxg
 
 Per-class F1 của Bảng B.2 nằm trong `summary.f1_per_class_mean` của `results.json` sau khi chạy proposed.
 
-| Bảng | Script | Khóa kết quả | Model |
-|---|---|---|---|
-| 5.8–5.15, B.2 | `run_proposed.py` | `proposed` | `proposed.py` |
-| 5.8 | `train.baselines_matched` | `moxgate`, `deepmoic`, `mogcn`, `mobrca` | `baselines/` |
-| 5.9 | `run_proposed.py --pathway-db hallmark`, `run_tokenizer.py` | `proposed` (trong `proposed_hallmark`), `vit_chunk_64` | `proposed.py`, `vit_chunks.py` |
-| 5.10 | `run_branches.py` | `no_residual`, `no_pathway` | `no_residual.py`, `no_pathway.py` |
-| 5.11, B.1 | `run_suite.py`, `run_single_omic.py` | `concat`, `mrna_only`, `cnv_only`, `rppa_only` | `concat.py`, `single_omic.py` |
-| 5.12 | `run_wiring.py` | `reverse`, `all2all` | `reverse_order.py`, `all_to_all.py` |
-| 5.13 | `run_foreign_cross.py` | `coattn_bidir`, `decoder_primary`, `moxgate_joint` | `coattn_bidir.py`, `decoder_primary.py`, `moxgate_joint.py` |
-| 5.14 | `run_no_gate.py`, `run_fixed_gate.py` | `nogate_bio`, `fixed_gate_0.5` | `no_gate.py`, `fixed_gate.py` |
-| 5.15 | `run_gate_audit.py` | đọc epoch từ `proposed` / `reverse` | `proposed.py`, `reverse_order.py` |
-| B.3 | `run_suite.py` | `linear_1x128`, `linear_1x256`, `moxgate_pathway` | `linear_one_vector.py`, `moxgate_pathway.py` |
+
+| Bảng          | Script                                                      | Khóa kết quả                                           | Model                                                       |
+| ------------- | ----------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------- |
+| 5.8–5.15, B.2 | `run_proposed.py`                                           | `proposed`                                             | `proposed.py`                                               |
+| 5.8           | `train.baselines_matched`                                   | `moxgate`, `deepmoic`, `mogcn`, `mobrca`               | `baselines/`                                                |
+| 5.9           | `run_proposed.py --pathway-db hallmark`, `run_tokenizer.py` | `proposed` (trong `proposed_hallmark`), `vit_chunk_64` | `proposed.py`, `vit_chunks.py`                              |
+| 5.10          | `run_branches.py`                                           | `no_residual`, `no_pathway`                            | `no_residual.py`, `no_pathway.py`                           |
+| 5.11, B.1     | `run_suite.py`, `run_single_omic.py`                        | `concat`, `mrna_only`, `cnv_only`, `rppa_only`         | `concat.py`, `single_omic.py`                               |
+| 5.12          | `run_wiring.py`                                             | `reverse`, `all2all`                                   | `reverse_order.py`, `all_to_all.py`                         |
+| 5.13          | `run_foreign_cross.py`                                      | `coattn_bidir`, `decoder_primary`, `moxgate_joint`     | `coattn_bidir.py`, `decoder_primary.py`, `moxgate_joint.py` |
+| 5.14          | `run_no_gate.py`, `run_fixed_gate.py`                       | `nogate_bio`, `fixed_gate_0.5`                         | `no_gate.py`, `fixed_gate.py`                               |
+| 5.15          | `run_gate_audit.py`                                         | đọc epoch từ `proposed` / `reverse`                    | `proposed.py`, `reverse_order.py`                           |
+| B.3           | `run_suite.py`                                              | `linear_1x128`, `linear_1x256`, `moxgate_pathway`      | `linear_one_vector.py`, `moxgate_pathway.py`                |
+
+

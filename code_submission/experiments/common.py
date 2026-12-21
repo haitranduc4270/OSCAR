@@ -202,9 +202,6 @@ def run_experiment(title: str, labels: dict[str, str], build_model, out_dir: Pat
         cohort = load_cohort(cohort_name, args.data_root, args.pathway_db)
         results.setdefault(cohort_name, {})
         for name in args.variants:
-            if name in results[cohort_name]:
-                print(f"[SKIP {cohort_name} {name}] {_cell(results, name, cohort_name, 'f1_macro')}", flush=True)
-                continue
             train_cfg = train_config(name, cohort) if train_config else cohort.cfg
             results[cohort_name][name] = run_variant(name, cohort, build_model, train_cfg, device)
             out_path.write_text(json.dumps(results, indent=2))

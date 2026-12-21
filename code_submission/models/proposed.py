@@ -18,6 +18,25 @@ OMICS = ("mRNA", "CNV", "Proteomics")
 NUM_TOKENS = {"mRNA": 256, "CNV": 256, "Proteomics": 16}
 UNMAPPED_DIMS = {"mRNA": 64, "CNV": 64, "Proteomics": 16}
 
+# Ví dụ với spec từ build_pathway_spec (gene [A..F], P1={A,B,C}, P2={C}, P3={D}):
+#   gene_idx = [0, 1, 2, 2, 3],
+#   pw_idx = [0, 0, 0, 1, 2],
+#   unmapped_idx = [4, 5]
+
+
+#   Thì sẽ thêm cái edge_weight = [w0, w1, w2, w3, w4]  để học
+#
+# 1 bệnh nhân x = [A, B, C, D, E, F]: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
+#   contrib = [w0*0.1, w1*0.2, w2*0.3, w3*0.4, w4*0.5]   # nhân giá trị gene với weight của cạnh
+#   pw      = [
+#               w0*A + w1*B + w2*C,              # cộng dồn theo pw_idx (index_add_)
+#               w3*C,
+#               w4*D
+#             ] + pw_bias
+
+#   res     = Linear([E, F])                    # gene ngoài pathway
+#   tokens  = expand(concat[pw, res]) -> (num_tokens, token_dim) -> Tokens sequence (T, M)
+
 
 class PathwayEncoder(nn.Module):
     """(B, D) -> concat[pathway (P), unmapped residual (U)] -> (B, T, M)."""
@@ -28,19 +47,24 @@ class PathwayEncoder(nn.Module):
         self.num_tokens = int(num_tokens)
         self.token_dim = int(token_dim)
 
+        # Tạo các buffer cho pathway và unmapped residual
         pw_idx = torch.tensor(spec["pw_idx"], dtype=torch.long)
         pw_deg = torch.tensor(spec["pw_deg"], dtype=torch.float32)
         self.register_buffer("gene_idx", torch.tensor(spec["gene_idx"], dtype=torch.long))
         self.register_buffer("pw_idx", pw_idx)
+        # Tạo các parameter cho edge_weight và pw_bias
         self.edge_weight = nn.Parameter(torch.empty(len(spec["gene_idx"])))
         self.pw_bias = nn.Parameter(torch.zeros(self.num_pathways))
+        # Khởi tạo weight. random uniform -1 đến 1, rồi chia cho sqrt(số gene của pathway)
         with torch.no_grad():
             self.edge_weight.uniform_(-1.0, 1.0).mul_(1.0 / torch.sqrt(pw_deg[pw_idx]))
 
+        # Tạo các buffer cho unmapped residual
         unmapped_idx = spec["unmapped_idx"]
         self.register_buffer("unmapped_idx", torch.tensor(unmapped_idx, dtype=torch.long))
         self.unmapped_proj = nn.Linear(len(unmapped_idx), unmapped_dim)
 
+        # Tạo các layer cho bottleneck
         bottleneck_dim = self.num_pathways + unmapped_dim
         self.expand = nn.Sequential(
             nn.LayerNorm(bottleneck_dim),
@@ -50,12 +74,15 @@ class PathwayEncoder(nn.Module):
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        B = x.size(0)
+        B = x.size(0) # batch size
+        # Tính các contribution của các gene với các weight của cạnh
         contrib = x.index_select(1, self.gene_idx) * self.edge_weight.unsqueeze(0)
+        # Tính các pathway tokens
         pw = x.new_zeros((B, self.num_pathways)).index_add_(1, self.pw_idx, contrib) + self.pw_bias
+        # Tính các unmapped residual tokens
         res = self.unmapped_proj(x.index_select(1, self.unmapped_idx))
+        # Tính các tokens
         return self.expand(torch.cat([pw, res], dim=-1)).view(B, self.num_tokens, self.token_dim)
-
 
 class CrossAttention(nn.Module):
     """Pre-LN multi-head cross-attention (query attends to key_value) + FFN, both residual."""
