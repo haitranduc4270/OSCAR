@@ -39,7 +39,6 @@ class LinearOneVectorModel(BaseLightningModel):
         weight_decay: float = 1e-5,
     ):
         super().__init__(num_classes=num_classes, lr=lr, weight_decay=weight_decay)
-        self.num_tokens_map = {name: 1 for name in OMICS}
         self.encoders = nn.ModuleDict({name: LinearEncoder(input_dims[name], token_dim) for name in OMICS})
         self.cross_cnv_to_mrna = CrossAttention(token_dim, n_heads, dropout)
         self.cross_mrna_to_prot = CrossAttention(token_dim, n_heads, dropout)

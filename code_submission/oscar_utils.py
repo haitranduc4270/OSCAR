@@ -1,4 +1,4 @@
-"""Shared data, runtime, training, and evaluation utilities for TokenOSCAR."""
+"""Shared data, runtime, training, and evaluation utilities."""
 
 from __future__ import annotations
 
@@ -15,6 +15,20 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from torch.utils.data import DataLoader, TensorDataset
 
+ROOT = Path(__file__).resolve().parent
+OMIC_NAMES = ("mRNA", "CNV", "Proteomics")
+MATCHED_MAX_EPOCHS = 120
+
+COHORTS = {
+    "BRCA": {"prefix": "BRCA", "folds": Path("csv/processed/BRCA/5-fold"), "oscar": "configs/brca.yaml"},
+    "LUNG": {"prefix": "LUNG", "folds": Path("csv/processed/LUNG/5-fold"), "oscar": "configs/lung.yaml"},
+    "COADREAD": {"prefix": "COADREAD", "folds": Path("csv/processed/COADREAD/5-fold"), "oscar": "configs/coadread.yaml"},
+}
+
+
+# =============================================================================
+# Runtime
+# =============================================================================
 
 def set_seed(seed: int) -> None:
     random.seed(seed)
@@ -37,17 +51,26 @@ def configure_runtime() -> None:
         torch.backends.cuda.enable_math_sdp(True)
 
 
-def _read_split_matrix(fold_dir: Path, stem: str) -> pd.DataFrame:
-    """Genes by samples, train columns followed by validation columns."""
-    train = pd.read_csv(fold_dir / f"{stem}_train.csv", index_col=0)
-    val = pd.read_csv(fold_dir / f"{stem}_val.csv", index_col=0)
-    val = val.reindex(train.index)
-    if val.isna().any().any():
-        raise ValueError(f"Train and val features do not align for {stem}")
-    return pd.concat([train, val], axis=1)
+# =============================================================================
+# Data loading
+# =============================================================================
+
+def default_data_root() -> Path:
+    """Directory holding ``csv/processed``: this folder, else its parent."""
+    return ROOT if (ROOT / "csv").is_dir() else ROOT.parent
+
+
+def _stems(prefix: str) -> dict[str, str]:
+    return {
+        "mRNA": f"{prefix}_mRNA",
+        "CNV": f"{prefix}_CNV_1_channel",
+        "Proteomics": f"{prefix}_proteomics",
+        "label": f"{prefix}_label_num",
+    }
 
 
 def read_pair(fold_dir: Path, stem: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Genes-by-samples train and val matrices of one omic in one fold."""
     train = pd.read_csv(fold_dir / f"{stem}_train.csv", index_col=0)
     val = pd.read_csv(fold_dir / f"{stem}_val.csv", index_col=0)
     if not train.index.equals(val.index):
@@ -55,15 +78,55 @@ def read_pair(fold_dir: Path, stem: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     return train, val
 
 
+def feature_names(fold_dir: Path, prefix: str) -> dict[str, pd.Index]:
+    """Feature (gene / antibody) names of each omic, read from one fold."""
+    stems = _stems(prefix)
+    return {name: read_pair(fold_dir, stems[name])[0].index for name in OMIC_NAMES}
+
+
+def load_fold(fold_dir: Path, reference_columns: dict[str, pd.Index], prefix: str) -> dict:
+    """One outer fold: ``dev`` (fold train) and ``test`` (fold val), samples by features."""
+    stems = _stems(prefix)
+    pairs = {name: read_pair(fold_dir, stems[name]) for name in OMIC_NAMES}
+    columns = list(pairs["mRNA"][0].columns)
+    for name, (train, _val) in pairs.items():
+        if list(train.columns) != columns:
+            raise ValueError(f"{name} sample order differs in {fold_dir.name}")
+        if not train.index.equals(reference_columns[name]):
+            raise ValueError(f"{name} feature order differs in {fold_dir.name}")
+    y_dev = pd.read_csv(fold_dir / f"{stems['label']}_train.csv").iloc[:, 0].to_numpy(dtype="int64")
+    y_test = pd.read_csv(fold_dir / f"{stems['label']}_val.csv").iloc[:, 0].to_numpy(dtype="int64")
+    if len(y_dev) != len(columns) or len(y_test) != pairs["mRNA"][1].shape[1]:
+        raise ValueError(f"Label count does not match samples in {fold_dir.name}")
+    dev = {name: train.T.to_numpy(dtype="float64") for name, (train, _) in pairs.items()}
+    test = {name: val.T.to_numpy(dtype="float64") for name, (_, val) in pairs.items()}
+    return {"dev": dev, "test": test, "y_dev": y_dev, "y_test": y_test}
+
+
+# =============================================================================
+# Fold preparation: inner split, scaling, loaders
+# =============================================================================
+
 def inner_split(y_dev: np.ndarray, seed: int) -> tuple[np.ndarray, np.ndarray]:
     indices = np.arange(len(y_dev))
-    train_idx, val_idx = train_test_split(
-        indices,
-        test_size=0.2,
-        stratify=y_dev,
-        random_state=seed,
-    )
+    train_idx, val_idx = train_test_split(indices, test_size=0.2, stratify=y_dev, random_state=seed)
     return np.sort(train_idx), np.sort(val_idx)
+
+
+def scale_fold(fold: dict, fit_idx: np.ndarray, parts: dict) -> dict:
+    """StandardScaler per omic, fit on ``fold["dev"][fit_idx]`` only.
+
+    ``parts`` maps a name to dev row indices; the name ``"test"`` takes the whole test set.
+    Returns ``scaled[omic][part]`` as float32.
+    """
+    scaled = {}
+    for name in OMIC_NAMES:
+        scaler = StandardScaler().fit(fold["dev"][name][fit_idx])
+        scaled[name] = {}
+        for part, idx in parts.items():
+            source = fold["test"][name] if part == "test" else fold["dev"][name][idx]
+            scaled[name][part] = scaler.transform(source).astype(np.float32)
+    return scaled
 
 
 def make_loader(
@@ -88,57 +151,35 @@ def make_loader(
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, generator=generator)
 
 
-def run_epoch(model, loader, optimizer, device) -> float:
+# =============================================================================
+# Training and evaluation
+# =============================================================================
+
+def run_epoch(model, loader, optimizer, device) -> None:
     model.train()
-    total = 0.0
-    seen = 0
     for mrna, cnv, protein, y in loader:
-        batch = {
-            "mRNA": mrna.to(device),
-            "CNV": cnv.to(device),
-            "Proteomics": protein.to(device),
-        }
-        y = y.to(device)
+        batch = {"mRNA": mrna.to(device), "CNV": cnv.to(device), "Proteomics": protein.to(device)}
         optimizer.zero_grad(set_to_none=True)
-        loss = F.cross_entropy(model(batch), y)
-        loss.backward()
+        F.cross_entropy(model(batch), y.to(device)).backward()
         optimizer.step()
-        total += float(loss.item()) * y.shape[0]
-        seen += y.shape[0]
-    return total / seen
 
 
 @torch.no_grad()
 def evaluate(model, loader, device) -> dict:
     model.eval()
     logits, labels = [], []
-    total = 0.0
-    seen = 0
     for mrna, cnv, protein, y in loader:
-        batch = {
-            "mRNA": mrna.to(device),
-            "CNV": cnv.to(device),
-            "Proteomics": protein.to(device),
-        }
-        y = y.to(device)
-        batch_logits = model(batch)
-        loss = F.cross_entropy(batch_logits, y)
-        total += float(loss.item()) * y.shape[0]
-        seen += y.shape[0]
-        logits.append(batch_logits.detach().cpu())
-        labels.append(y.detach().cpu())
+        batch = {"mRNA": mrna.to(device), "CNV": cnv.to(device), "Proteomics": protein.to(device)}
+        logits.append(model(batch).cpu())
+        labels.append(y)
     all_logits = torch.cat(logits)
     y_true = torch.cat(labels).numpy()
     y_pred = all_logits.argmax(dim=1).numpy()
-    n_cls = all_logits.shape[1]
-    label_ids = list(range(n_cls))
-    per_class = f1_score(y_true, y_pred, average=None, labels=label_ids)
+    label_ids = list(range(all_logits.shape[1]))
     return {
-        "loss": total / seen,
         "accuracy": float(accuracy_score(y_true, y_pred)),
         "f1_macro": float(f1_score(y_true, y_pred, average="macro", labels=label_ids)),
-        "f1_per_class": [float(value) for value in per_class],
-        "support": np.bincount(y_true, minlength=n_cls).tolist(),
+        "f1_per_class": [float(v) for v in f1_score(y_true, y_pred, average=None, labels=label_ids)],
     }
 
 
@@ -155,26 +196,22 @@ def summarize(folds: list[dict]) -> dict:
     }
 
 
+# =============================================================================
+# Matched nested protocol for one outer fold
+# =============================================================================
+
 def run_oscar_fold(oscar_cfg, dims, fold, device, max_epochs: int, build) -> dict:
+    """1) pick the epoch on an inner 20% split, 2) retrain on the whole fold train, 3) test once."""
     seed = int(oscar_cfg["train"]["seed"])
     batch_size = int(oscar_cfg["train"]["batch_size"])
     lr = float(oscar_cfg["train"]["lr"])
     weight_decay = float(oscar_cfg["train"]["weight_decay"])
     y_dev, y_test = fold["y_dev"], fold["y_test"]
-    train_idx, val_idx = inner_split(y_dev, seed)
 
-    def transform_all(fit_idx, parts):
-        scaled = {}
-        for name in ("mRNA", "CNV", "Proteomics"):
-            scaler = StandardScaler().fit(fold["dev"][name][fit_idx])
-            scaled[name] = {}
-            for part, idx in parts.items():
-                source = fold["test"][name] if part == "test" else fold["dev"][name][idx]
-                scaled[name][part] = scaler.transform(source).astype(np.float32)
-        return scaled
-
+    # --- 1) choose the epoch on the inner split ---
     set_seed(seed)
-    scaled = transform_all(train_idx, {"train": train_idx, "val": val_idx})
+    train_idx, val_idx = inner_split(y_dev, seed)
+    scaled = scale_fold(fold, train_idx, {"train": train_idx, "val": val_idx})
     train_loader = make_loader(
         scaled["mRNA"]["train"], scaled["CNV"]["train"], scaled["Proteomics"]["train"],
         y_dev[train_idx], batch_size, True, seed,
@@ -190,12 +227,12 @@ def run_oscar_fold(oscar_cfg, dims, fold, device, max_epochs: int, build) -> dic
         run_epoch(model, train_loader, optimizer, device)
         score = evaluate(model, val_loader, device)["f1_macro"]
         if score > best_f1:
-            best_f1 = score
-            best_epoch = epoch
+            best_f1, best_epoch = score, epoch
 
+    # --- 2) retrain from scratch on the whole fold train for best_epoch epochs ---
     set_seed(seed)
     dev_idx = np.arange(len(y_dev))
-    scaled = transform_all(dev_idx, {"train": dev_idx, "test": None})
+    scaled = scale_fold(fold, dev_idx, {"train": dev_idx, "test": None})
     train_loader = make_loader(
         scaled["mRNA"]["train"], scaled["CNV"]["train"], scaled["Proteomics"]["train"],
         y_dev, batch_size, True, seed,
@@ -206,15 +243,8 @@ def run_oscar_fold(oscar_cfg, dims, fold, device, max_epochs: int, build) -> dic
     )
     model = build().to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
-    for _epoch in range(best_epoch):
+    for _ in range(best_epoch):
         run_epoch(model, train_loader, optimizer, device)
-    test_metrics = evaluate(model, test_loader, device)
-    return {
-        "n_inner_train": int(len(train_idx)),
-        "n_inner_val": int(len(val_idx)),
-        "n_retrain": int(len(y_dev)),
-        "n_test": int(len(y_test)),
-        "chosen_epoch": best_epoch,
-        "inner_val_f1_macro": best_f1,
-        "test": test_metrics,
-    }
+
+    # --- 3) score once on the held-out test ---
+    return {"chosen_epoch": best_epoch, "inner_val_f1_macro": best_f1, "test": evaluate(model, test_loader, device)}

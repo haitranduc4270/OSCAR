@@ -1,7 +1,7 @@
 """Matched 5-fold runner for the four external baselines in Table 5.8:
   moxgate, deepmoic, mogcn, mobrca.
 
-Protocol matches train.token_oscar_matched:
+Protocol matches the proposed model (oscar_utils.run_oscar_fold):
   outer pre-split 5 folds -> inner 20% stratified val -> first-max val macro-F1
   -> retrain on full fold train -> score once on fold val.
 
@@ -21,7 +21,6 @@ import torch
 import torch.nn.functional as F
 import yaml
 from sklearn.metrics import accuracy_score, f1_score
-from sklearn.preprocessing import StandardScaler
 
 from baselines.models import (
     DeepMoICModel,
@@ -32,20 +31,28 @@ from baselines.models import (
 )
 from models.moxgate import MoXGATEModel
 from oscar_utils import (
-    _read_split_matrix,
+    COHORTS,
+    MATCHED_MAX_EPOCHS,
     configure_runtime,
+    default_data_root,
     evaluate as evaluate_batch,
+    feature_names,
     inner_split,
+    load_fold,
     make_loader,
     run_oscar_fold,
+    scale_fold,
     set_seed,
     summarize,
 )
-from .token_oscar_matched import COHORTS, MATCHED_MAX_EPOCHS, _stems, load_fold
 
 ALL_MODELS = ("moxgate", "deepmoic", "mogcn", "mobrca")
 OUT_DIR = Path("lightning_logs/baselines_matched")
 
+
+# =============================================================================
+# Helpers
+# =============================================================================
 
 def _metrics(logits: torch.Tensor, y: np.ndarray) -> dict:
     preds = logits.argmax(dim=-1).detach().cpu().numpy()
@@ -57,23 +64,16 @@ def _metrics(logits: torch.Tensor, y: np.ndarray) -> dict:
     }
 
 
-def _scale_fold(fold: dict, fit_idx: np.ndarray, parts: dict) -> dict:
-    scaled = {}
-    for name in ("mRNA", "CNV", "Proteomics"):
-        scaler = StandardScaler().fit(fold["dev"][name][fit_idx])
-        scaled[name] = {}
-        for part, idx in parts.items():
-            src = fold["test"][name] if part == "test" else fold["dev"][name][idx]
-            scaled[name][part] = scaler.transform(src).astype(np.float32)
-    return scaled
-
-
 def _topk_var(x: np.ndarray, k: int) -> np.ndarray:
     if x.shape[1] <= k:
         return np.arange(x.shape[1])
     var = x.var(axis=0)
     return np.sort(np.argpartition(-var, kth=k - 1)[:k])
 
+
+# =============================================================================
+# moBRCA-net: mini-batch model, same nested protocol, own lr / weight decay
+# =============================================================================
 
 def _run_batch_model_fold(
     fold: dict,
@@ -90,7 +90,7 @@ def _run_batch_model_fold(
     train_idx, val_idx = inner_split(y_dev, seed)
 
     def prep(fit_idx, parts):
-        sc = _scale_fold(fold, fit_idx, parts)
+        sc = scale_fold(fold, fit_idx, parts)
         if topk:
             for name, k in topk.items():
                 cols = _topk_var(sc[name]["train"], k)
@@ -140,6 +140,10 @@ def _run_batch_model_fold(
     }
 
 
+# =============================================================================
+# MoGCN / DeepMoIC: autoencoder + SNF graph + GCN (transductive)
+# =============================================================================
+
 def _run_snf_gcn_fold(
     fold: dict,
     num_classes: int,
@@ -154,7 +158,6 @@ def _run_snf_gcn_fold(
     train_idx, val_idx = inner_split(y_dev, seed)
 
     def fit_ae_and_snf(sc, split_a: str, split_b: str):
-        views_tr = [sc[k][split_a] for k in ("mRNA", "CNV", "Proteomics")]
         views_all = [np.concatenate([sc[k][split_a], sc[k][split_b]], axis=0) for k in ("mRNA", "CNV", "Proteomics")]
         dims = {k: sc[k][split_a].shape[1] for k in ("mRNA", "CNV", "Proteomics")}
         ae = MultiOmicAE(dims, latent_dim=128).to(device)
@@ -178,7 +181,7 @@ def _run_snf_gcn_fold(
         return DeepMoICModel(128, num_classes).to(device) if deep else MoGCNModel(128, num_classes).to(device)
 
     set_seed(seed)
-    sc = _scale_fold(fold, train_idx, {"train": train_idx, "val": val_idx})
+    sc = scale_fold(fold, train_idx, {"train": train_idx, "val": val_idx})
     z_all, adj = fit_ae_and_snf(sc, "train", "val")
     n_tr = len(train_idx)
     y_tr_t = torch.from_numpy(y_dev[train_idx]).long().to(device)
@@ -199,7 +202,7 @@ def _run_snf_gcn_fold(
 
     set_seed(seed)
     dev_idx = np.arange(len(y_dev))
-    sc = _scale_fold(fold, dev_idx, {"train": dev_idx, "test": None})
+    sc = scale_fold(fold, dev_idx, {"train": dev_idx, "test": None})
     z_all, adj = fit_ae_and_snf(sc, "train", "test")
     n_dev = len(y_dev)
     y_dev_t = torch.from_numpy(y_dev).long().to(device)
@@ -216,6 +219,10 @@ def _run_snf_gcn_fold(
         test_m = _metrics(gcn(z_all, adj)[n_dev:], y_test)
     return {"chosen_epoch": best_epoch, "inner_val_f1_macro": best_f1, "test": test_m}
 
+
+# =============================================================================
+# Per-cohort dispatch and entry point
+# =============================================================================
 
 MOXGATE_CONFIGS = {
     "BRCA": "configs/config_moxgate_brca.yaml",
@@ -235,8 +242,11 @@ def run_baseline_on_cohort(cohort_name: str, model_name: str, folds: list[dict],
                 input_dims=dims,
                 num_classes=int(mcfg["num_classes"]),
                 latent_dim=int(mcfg["latent_dim"]),
-                encoder_hidden_dim=int(mcfg["hidden_dim"]),
-                dropout=float(mcfg["dropout"]),
+                classifier_dim=int(mcfg["classifier_dim"]),
+                attn_dropout=float(mcfg["attn_dropout"]),
+                classifier_dropout=float(mcfg["classifier_dropout"]),
+                n_heads=int(mcfg["n_heads"]),
+                joint_n_heads=int(mcfg["joint_n_heads"]),
                 lr=float(tcfg["lr"]),
                 weight_decay=float(tcfg["weight_decay"]),
             )
@@ -283,13 +293,8 @@ def main() -> None:
         oscar_cfg = yaml.safe_load(open(spec["oscar"]))
         num_classes = int(oscar_cfg["model"]["num_classes"])
         prefix = spec["prefix"]
-        stems = _stems(prefix)
-        folds_dir = spec["folds"]
-        ref_cols = {
-            "mRNA": _read_split_matrix(folds_dir / "fold_1", stems["mRNA"]).index,
-            "CNV": _read_split_matrix(folds_dir / "fold_1", stems["CNV"]).index,
-            "Proteomics": _read_split_matrix(folds_dir / "fold_1", stems["Proteomics"]).index,
-        }
+        folds_dir = default_data_root() / spec["folds"]
+        ref_cols = feature_names(folds_dir / "fold_1", prefix)
         folds = [load_fold(folds_dir / f"fold_{i}", ref_cols, prefix) for i in range(1, 6)]
         dims = {k: folds[0]["dev"][k].shape[1] for k in ("mRNA", "CNV", "Proteomics")}
 

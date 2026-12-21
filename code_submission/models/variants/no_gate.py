@@ -27,7 +27,6 @@ class NoGateModel(BaseLightningModel):
         weight_decay: float = 1e-5,
     ):
         super().__init__(num_classes=num_classes, lr=lr, weight_decay=weight_decay)
-        self.num_tokens_map = dict(NUM_TOKENS)
         self.encoders = nn.ModuleDict(
             {
                 name: PathwayEncoder(

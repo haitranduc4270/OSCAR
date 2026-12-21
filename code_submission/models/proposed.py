@@ -5,10 +5,6 @@
   two cross-attention edges CNV -> mRNA and mRNA -> RPPA, both reading the
   original (pre-gate) tokens
   token-wise learned gate, mean-pool per omic, MLP classifier
-
-Module names and construction order match the flag-based ``TokenOSCARModel``
-used for the thesis runs, so the same seed gives the same weights
-(checked in ``tests/test_variants_match_legacy.py``).
 """
 
 from __future__ import annotations
@@ -116,7 +112,6 @@ class ProposedModel(BaseLightningModel):
         weight_decay: float = 1e-5,
     ):
         super().__init__(num_classes=num_classes, lr=lr, weight_decay=weight_decay)
-        self.num_tokens_map = dict(NUM_TOKENS)
         self.encoders = nn.ModuleDict(
             {
                 name: PathwayEncoder(

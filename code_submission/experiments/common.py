@@ -26,9 +26,17 @@ sys.path.insert(0, str(ROOT))
 
 from models.pathway_tokenizer import build_pathway_spec, load_pathway_sets, rppa_feature_to_genes  # noqa: E402
 from models.proposed import OMICS  # noqa: E402
-from oscar_utils import _read_split_matrix, configure_runtime, run_oscar_fold, summarize  # noqa: E402
+from oscar_utils import (  # noqa: E402
+    COHORTS,
+    MATCHED_MAX_EPOCHS,
+    configure_runtime,
+    default_data_root,
+    feature_names,
+    load_fold,
+    run_oscar_fold,
+    summarize,
+)
 from train_baselines_matched import MOXGATE_CONFIGS  # noqa: E402
-from train_token_oscar_matched import COHORTS, MATCHED_MAX_EPOCHS, _stems, load_fold  # noqa: E402
 
 COHORT_KEYS = ("BRCA", "LUNG", "COADREAD")
 PROPOSED_REF = {
@@ -37,9 +45,9 @@ PROPOSED_REF = {
 }
 
 
-def default_data_root() -> Path:
-    return ROOT if (ROOT / "csv").is_dir() else ROOT.parent
-
+# =============================================================================
+# Cohort loading
+# =============================================================================
 
 @dataclass
 class Cohort:
@@ -78,13 +86,16 @@ def load_cohort(name: str, data_root: Path | None = None, pathway_db: str = "pat
     spec = COHORTS[name]
     cfg = yaml.safe_load(open(ROOT / spec["oscar"]))
     folds_dir = (data_root or default_data_root()) / spec["folds"]
-    stems = _stems(spec["prefix"])
-    ref_cols = {n: _read_split_matrix(folds_dir / "fold_1", stems[n]).index for n in OMICS}
+    ref_cols = feature_names(folds_dir / "fold_1", spec["prefix"])
     folds = [load_fold(folds_dir / f"fold_{i}", ref_cols, spec["prefix"]) for i in range(1, 6)]
     dims = {n: folds[0]["dev"][n].shape[1] for n in OMICS}
     names = {n: list(ref_cols[n]) for n in OMICS}
     return Cohort(name, cfg, folds, dims, names, pathway_specs(names, pathway_db))
 
+
+# =============================================================================
+# Training one variant on one cohort
+# =============================================================================
 
 def count_params(model: torch.nn.Module) -> int:
     return int(sum(p.numel() for p in model.parameters()))
@@ -106,6 +117,10 @@ def run_variant(name: str, cohort: Cohort, build_model, train_cfg: dict, device:
         )
     return {"params_total": params, "summary": summarize(rows), "folds": rows}
 
+
+# =============================================================================
+# Markdown summary table
+# =============================================================================
 
 def _cell(results: dict, key: str, cohort: str, metric: str) -> str:
     block = results.get(cohort, {}).get(key)
@@ -145,6 +160,10 @@ def format_markdown(title: str, results: dict, labels: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
+# =============================================================================
+# Entry point shared by every run_*.py
+# =============================================================================
+
 def run_experiment(title: str, labels: dict[str, str], build_model, out_dir: Path, train_config=None) -> None:
     """Train every selected variant on every selected cohort.
 
@@ -152,28 +171,33 @@ def run_experiment(title: str, labels: dict[str, str], build_model, out_dir: Pat
     returns the config whose ``train`` block (seed, batch size, lr, weight decay)
     drives the loop; by default the cohort config.
     """
+    # --- 1) command-line arguments ---
     parser = argparse.ArgumentParser(description=title)
     parser.add_argument("--variants", nargs="*", default=list(labels), help=f"subset of {list(labels)}")
     parser.add_argument("--cohorts", nargs="*", default=list(COHORT_KEYS), help=f"subset of {list(COHORT_KEYS)}")
     parser.add_argument("--out-dir", type=Path, default=None, help=f"default {out_dir}")
     parser.add_argument("--data-root", type=Path, default=None, help="directory that contains csv/processed")
-    parser.add_argument("--pathway-db", default="pathformer", choices=["pathformer", "hallmark"])
+    parser.add_argument("--pathway-db", default="pathformer", choices=["pathformer", "hallmark", "pathformer+hallmark"])
     args = parser.parse_args()
 
     unknown = [v for v in args.variants if v not in labels]
     if unknown:
         raise SystemExit(f"Unknown variants {unknown}; choose from {list(labels)}")
-    if args.out_dir is None:
-        args.out_dir = out_dir if args.pathway_db == "pathformer" else out_dir.with_name(f"{out_dir.name}_{args.pathway_db}")
 
-    configure_runtime()
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    # --- 2) output folder (suffixed with the pathway database when it is not the default) ---
+    if args.out_dir is None:
+        args.out_dir = out_dir if args.pathway_db == "pathformer" else out_dir.with_name(f"{out_dir.name}_{args.pathway_db.replace('+', '_')}")
     args.out_dir.mkdir(parents=True, exist_ok=True)
     out_path = args.out_dir / "results.json"
     summary_path = args.out_dir / "summary.md"
+
+    # --- 3) runtime, and results from earlier runs (finished variants are skipped) ---
+    configure_runtime()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     results = json.loads(out_path.read_text()) if out_path.is_file() else {}
     print(f"[{title}] device={device} variants={args.variants} cohorts={args.cohorts}", flush=True)
 
+    # --- 4) every cohort x every variant; save after each finished variant ---
     for cohort_name in [c.upper() for c in args.cohorts]:
         cohort = load_cohort(cohort_name, args.data_root, args.pathway_db)
         results.setdefault(cohort_name, {})
@@ -187,6 +211,7 @@ def run_experiment(title: str, labels: dict[str, str], build_model, out_dir: Pat
             summary_path.write_text(format_markdown(title, results, labels))
             print(f"[DONE {cohort_name} {name}] F1={_cell(results, name, cohort_name, 'f1_macro')}", flush=True)
 
+    # --- 5) final table ---
     summary = format_markdown(title, results, labels)
     summary_path.write_text(summary)
     print(summary, flush=True)

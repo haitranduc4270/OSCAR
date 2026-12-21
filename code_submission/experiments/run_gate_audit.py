@@ -1,4 +1,4 @@
-"""BRCA gate audit: Table 5.14 (proposed) and Appendix B.1 (reverse order).
+"""BRCA gate-value analysis: Table 5.15 (proposed) and the reverse-order subtype values in Section 5.4.3.
 
 Each fold is retrained for the epoch chosen in the main run, then every
 test patient's gate values g are recorded (out = g * enhanced + (1 - g) * original,
@@ -18,13 +18,12 @@ import numpy as np
 import pandas as pd
 import torch
 from common import ROOT, load_cohort
-from scipy.stats import f_oneway, kruskal
-from sklearn.metrics import accuracy_score, f1_score
-from sklearn.preprocessing import StandardScaler
+from scipy.stats import kruskal
+from sklearn.metrics import f1_score
 
 from models.proposed import ProposedModel
 from models.variants.reverse_order import ReverseOrderModel
-from oscar_utils import configure_runtime, make_loader, run_epoch, set_seed
+from oscar_utils import OMIC_NAMES, configure_runtime, make_loader, run_epoch, scale_fold, set_seed
 
 CLASS_NAMES = ["LumA", "LumB", "Basal", "HER2"]
 
@@ -47,61 +46,57 @@ AUDITS = {
 }
 
 
+# =============================================================================
+# Gate statistics
+# =============================================================================
+
 def save_output_to(store: list):
     """Forward hook that appends the module output (the gate values g) to ``store``."""
 
-    def hook(module, inputs, output):
+    def hook(_module, _inputs, output):
         store.append(output.detach().cpu().numpy())
 
     return hook
 
 
 def gate_stats(v: np.ndarray) -> dict:
-    q25, q75 = np.percentile(v, 25), np.percentile(v, 75)
+    """All gate values of one patient on one edge, flattened over tokens and dims."""
     return {
         "mean": float(v.mean()),
-        "std": float(v.std()),
-        "q25": float(q25),
-        "q75": float(q75),
-        "iqr": float(q75 - q25),
+        "iqr": float(np.percentile(v, 75) - np.percentile(v, 25)),
         "min": float(v.min()),
         "max": float(v.max()),
         "frac_gt_0.5": float((v > 0.5).mean()),
-        "frac_outside_0.45_0.55": float(((v < 0.45) | (v > 0.55)).mean()),
     }
 
 
 def summarize_gates(df: pd.DataFrame) -> dict:
+    """Table 5.15 columns per gate, patient-mean α per subtype, and Kruskal–Wallis p across subtypes."""
     out = {}
     for gname, sub in df.groupby("gate"):
-        means = [g["mean"].to_numpy() for _, g in sub.groupby("class_name")]
-        fracs = [g["frac_gt_0.5"].to_numpy() for _, g in sub.groupby("class_name")]
-        kw = kruskal(*means)
+        by_class = sub.groupby("class_name")["mean"]
         out[gname] = {
-            "overall_mean": float(sub["mean"].mean()),
-            "overall_patient_mean_std": float(sub["mean"].std()),
-            "within_patient_coord_std_mean": float(sub["std"].mean()),
-            "within_patient_iqr_mean": float(sub["iqr"].mean()),
-            "within_patient_min_mean": float(sub["min"].mean()),
-            "within_patient_max_mean": float(sub["max"].mean()),
-            "frac_gt_0.5_mean": float(sub["frac_gt_0.5"].mean()),
-            "frac_outside_0.45_0.55_mean": float(sub["frac_outside_0.45_0.55"].mean()),
-            "kruskal_mean_stat": float(kw.statistic),
-            "kruskal_mean_p": float(kw.pvalue),
-            "anova_mean_p": float(f_oneway(*means).pvalue),
-            "kruskal_frac_gt_0.5_p": float(kruskal(*fracs).pvalue),
-            "by_subtype": sub.groupby("class_name")[["mean", "std", "iqr", "frac_gt_0.5", "frac_outside_0.45_0.55"]]
-            .mean()
-            .to_dict(orient="index"),
+            "mean_alpha": float(sub["mean"].mean()),
+            "within_patient_iqr": float(sub["iqr"].mean()),
+            "range_min": float(sub["min"].mean()),
+            "range_max": float(sub["max"].mean()),
+            "frac_gt_0.5": float(sub["frac_gt_0.5"].mean()),
+            "subtype_mean_alpha": by_class.mean().to_dict(),
+            "kruskal_p": float(kruskal(*[g.to_numpy() for _, g in by_class]).pvalue),
         }
         s = out[gname]
         print(
-            f"[Gate {gname}] mean={s['overall_mean']:.4f} within_std={s['within_patient_coord_std_mean']:.4f} "
-            f"frac>0.5={s['frac_gt_0.5_mean']*100:.2f}% KW_p={s['kruskal_mean_p']:.2e}",
+            f"[Gate {gname}] mean={s['mean_alpha']:.3f} IQR={s['within_patient_iqr']:.3f} "
+            f"range=[{s['range_min']:.3f}, {s['range_max']:.3f}] frac>0.5={s['frac_gt_0.5']*100:.1f}% "
+            f"KW_p={s['kruskal_p']:.2e}",
             flush=True,
         )
     return out
 
+
+# =============================================================================
+# Retrain each fold and record gate values on its test patients
+# =============================================================================
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -110,11 +105,10 @@ def main() -> None:
     args = parser.parse_args()
     model_cls, results_path, key, out_dir, gates = AUDITS[args.variant]
 
+    # --- setup: chosen epochs from the main run, BRCA cohort ---
     configure_runtime()
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "ckpts").mkdir(exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
     block = json.loads(results_path.read_text())["BRCA"][key]
     chosen = {int(r["fold"]): int(r["chosen_epoch"]) for r in block["folds"]}
     cohort = load_cohort("BRCA", args.data_root)
@@ -122,35 +116,28 @@ def main() -> None:
     kw = cohort.model_kwargs()
     print(f"[Gate audit {args.variant}] device={device} chosen_epochs={chosen}", flush=True)
 
-    records, fold_f1s, fold_accs = [], [], []
+    records, fold_f1s = [], []
     for fold_id, fold in enumerate(cohort.folds, start=1):
-        scaled = {}
-        for name in ("mRNA", "CNV", "Proteomics"):
-            scaler = StandardScaler().fit(fold["dev"][name])
-            scaled[name] = (
-                scaler.transform(fold["dev"][name]).astype(np.float32),
-                scaler.transform(fold["test"][name]).astype(np.float32),
-            )
         y_dev, y_test = fold["y_dev"], fold["y_test"]
 
+        # --- retrain on the whole fold train for the chosen epoch (step 2 of run_oscar_fold) ---
+        dev_idx = np.arange(len(y_dev))
+        scaled = scale_fold(fold, dev_idx, {"train": dev_idx, "test": None})
         set_seed(seed)
         model = model_cls(cohort.pathway_specs, **kw).to(device)
-        train_loader = make_loader(*(scaled[n][0] for n in ("mRNA", "CNV", "Proteomics")), y_dev, batch_size, True, seed)
+        train_loader = make_loader(*(scaled[n]["train"] for n in OMIC_NAMES), y_dev, batch_size, True, seed)
         optimizer = torch.optim.AdamW(model.parameters(), lr=kw["lr"], weight_decay=kw["weight_decay"])
         for _ in range(chosen[fold_id]):
             run_epoch(model, train_loader, optimizer, device)
-        torch.save(
-            {"state_dict": model.state_dict(), "chosen_epoch": chosen[fold_id], "fold": fold_id},
-            out_dir / "ckpts" / f"fold_{fold_id}.pt",
-        )
 
+        # --- predict on test while hooks capture g from each gate MLP ---
         model.eval()
         captured = {g: [] for g in gates}
-        hooks = []
-        for g, (module, _edge) in gates.items():
-            gate_mlp = getattr(model, module).gate
-            hooks.append(gate_mlp.register_forward_hook(save_output_to(captured[g])))
-        test_loader = make_loader(*(scaled[n][1] for n in ("mRNA", "CNV", "Proteomics")), y_test, batch_size, False, seed)
+        hooks = [
+            getattr(model, module).gate.register_forward_hook(save_output_to(captured[g]))
+            for g, (module, _edge) in gates.items()
+        ]
+        test_loader = make_loader(*(scaled[n]["test"] for n in OMIC_NAMES), y_test, batch_size, False, seed)
         preds = []
         with torch.no_grad():
             for mrna, cnv, prot, _y in test_loader:
@@ -159,54 +146,34 @@ def main() -> None:
         for h in hooks:
             h.remove()
 
-        y_pred = np.concatenate(preds)
-        fold_f1s.append(float(f1_score(y_test, y_pred, average="macro")))
-        fold_accs.append(float(accuracy_score(y_test, y_pred)))
-        print(f"[fold {fold_id}] epoch={chosen[fold_id]} F1={fold_f1s[-1]*100:.2f}% Acc={fold_accs[-1]*100:.2f}%", flush=True)
+        # --- sanity check: F1 should match the main run ---
+        fold_f1s.append(float(f1_score(y_test, np.concatenate(preds), average="macro")))
+        print(f"[fold {fold_id}] epoch={chosen[fold_id]} F1={fold_f1s[-1]*100:.2f}%", flush=True)
 
+        # --- one row per test patient and gate ---
         for g, (module, edge) in gates.items():
             values = np.concatenate(captured[g]).reshape(len(y_test), -1)
-            for i, v in enumerate(values):
+            for label, v in zip(y_test, values):
                 records.append(
-                    {
-                        "fold": fold_id,
-                        "gate": g,
-                        "module": module,
-                        "edge": edge,
-                        "class_idx": int(y_test[i]),
-                        "class_name": CLASS_NAMES[int(y_test[i])],
-                        **gate_stats(v),
-                    }
+                    {"fold": fold_id, "gate": g, "edge": edge, "class_name": CLASS_NAMES[int(label)], **gate_stats(v)}
                 )
         del model
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
 
+    # --- save per-patient rows and the summary ---
     df = pd.DataFrame(records)
     df.to_csv(out_dir / "brca_gate_coord_stats.csv", index=False)
     summary = {
-        "protocol": {
-            "cohort": "BRCA",
-            "variant": args.variant,
-            "gates": {g: {"module": m, "edge": e} for g, (m, e) in gates.items()},
-            "seed": seed,
-            "chosen_epochs": chosen,
-        },
-        "fold_metrics": {
-            "f1_macro_mean": float(np.mean(fold_f1s)),
-            "f1_macro_std": float(np.std(fold_f1s)),
-            "accuracy_mean": float(np.mean(fold_accs)),
-            "accuracy_std": float(np.std(fold_accs)),
-            "per_fold_f1": fold_f1s,
-            "per_fold_acc": fold_accs,
-            "suite_reference_f1_mean": block["summary"]["f1_macro_mean"],
-        },
+        "variant": args.variant,
+        "chosen_epochs": chosen,
+        "f1_macro_mean": float(np.mean(fold_f1s)),
+        "main_run_f1_macro_mean": block["summary"]["f1_macro_mean"],
         "gate_audit": summarize_gates(df),
     }
     (out_dir / "gate_audit_summary.json").write_text(json.dumps(summary, indent=2))
     print(
-        f"[DONE] F1={np.mean(fold_f1s)*100:.2f}±{np.std(fold_f1s)*100:.2f}% "
-        f"(main run {block['summary']['f1_macro_mean']*100:.2f}%) -> {out_dir}",
+        f"[DONE] F1={np.mean(fold_f1s)*100:.2f}% (main run {block['summary']['f1_macro_mean']*100:.2f}%) -> {out_dir}",
         flush=True,
     )
 

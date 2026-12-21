@@ -53,7 +53,6 @@ class ViTChunksModel(BaseLightningModel):
         weight_decay: float = 1e-5,
     ):
         super().__init__(num_classes=num_classes, lr=lr, weight_decay=weight_decay)
-        self.num_tokens_map = {name: NUM_CHUNKS for name in OMICS}
         self.encoders = nn.ModuleDict(
             {name: ChunkEncoder(input_dims[name], NUM_CHUNKS, token_dim, dropout) for name in OMICS}
         )

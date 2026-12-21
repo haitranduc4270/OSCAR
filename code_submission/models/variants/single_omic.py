@@ -28,7 +28,6 @@ class SingleOmicModel(BaseLightningModel):
     ):
         super().__init__(num_classes=num_classes, lr=lr, weight_decay=weight_decay)
         self.omic = omic
-        self.num_tokens_map = {omic: NUM_TOKENS[omic]}
         self.encoders = nn.ModuleDict(
             {
                 omic: PathwayEncoder(
