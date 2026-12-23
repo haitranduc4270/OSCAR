@@ -31,6 +31,7 @@ COHORTS = {
 # =============================================================================
 
 def set_seed(seed: int) -> None:
+    """Fix every RNG (python, numpy, torch CPU/GPU, hash) so runs are repeatable."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -39,6 +40,7 @@ def set_seed(seed: int) -> None:
 
 
 def configure_runtime() -> None:
+    """Make cuDNN / attention kernels deterministic (call once at startup)."""
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
     # Opt-in (OSCAR_DETERMINISTIC=1): CUDA index_add_ (used by the pathway bottleneck) uses float atomics
@@ -61,6 +63,7 @@ def default_data_root() -> Path:
 
 
 def _stems(prefix: str) -> dict[str, str]:
+    """CSV file-name stems (without ``_train.csv`` / ``_val.csv``) of each omic and the label."""
     return {
         "mRNA": f"{prefix}_mRNA",
         "CNV": f"{prefix}_CNV_1_channel",
@@ -89,15 +92,18 @@ def load_fold(fold_dir: Path, reference_columns: dict[str, pd.Index], prefix: st
     stems = _stems(prefix)
     pairs = {name: read_pair(fold_dir, stems[name]) for name in OMIC_NAMES}
     columns = list(pairs["mRNA"][0].columns)
+    # Sanity checks: all omics share the same sample order, and features match fold_1's reference.
     for name, (train, _val) in pairs.items():
         if list(train.columns) != columns:
             raise ValueError(f"{name} sample order differs in {fold_dir.name}")
         if not train.index.equals(reference_columns[name]):
             raise ValueError(f"{name} feature order differs in {fold_dir.name}")
+    # Labels: first column of the label CSV, as int64 class ids.
     y_dev = pd.read_csv(fold_dir / f"{stems['label']}_train.csv").iloc[:, 0].to_numpy(dtype="int64")
     y_test = pd.read_csv(fold_dir / f"{stems['label']}_val.csv").iloc[:, 0].to_numpy(dtype="int64")
     if len(y_dev) != len(columns) or len(y_test) != pairs["mRNA"][1].shape[1]:
         raise ValueError(f"Label count does not match samples in {fold_dir.name}")
+    # Transpose genes-by-samples -> samples-by-features (rows = patients) for sklearn / torch.
     dev = {name: train.T.to_numpy(dtype="float64") for name, (train, _) in pairs.items()}
     test = {name: val.T.to_numpy(dtype="float64") for name, (_, val) in pairs.items()}
     return {"dev": dev, "test": test, "y_dev": y_dev, "y_test": y_test}
@@ -108,6 +114,7 @@ def load_fold(fold_dir: Path, reference_columns: dict[str, pd.Index], prefix: st
 # =============================================================================
 
 def inner_split(y_dev: np.ndarray, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """Stratified 80/20 split of the dev set into inner-train / inner-val indices (for epoch selection)."""
     indices = np.arange(len(y_dev))
     train_idx, val_idx = train_test_split(indices, test_size=0.2, stratify=y_dev, random_state=seed)
     return np.sort(train_idx), np.sort(val_idx)
@@ -138,6 +145,7 @@ def make_loader(
     shuffle: bool,
     seed: int,
 ) -> DataLoader:
+    """DataLoader yielding ``(mRNA, CNV, protein, label)`` batches; seeded generator keeps shuffling reproducible."""
     dataset = TensorDataset(
         torch.from_numpy(np.ascontiguousarray(mrna)),
         torch.from_numpy(np.ascontiguousarray(cnv)),
@@ -156,6 +164,7 @@ def make_loader(
 # =============================================================================
 
 def run_epoch(model, loader, optimizer, device) -> None:
+    """One training pass over ``loader`` with cross-entropy loss."""
     model.train()
     for mrna, cnv, protein, y in loader:
         batch = {"mRNA": mrna.to(device), "CNV": cnv.to(device), "Proteomics": protein.to(device)}
@@ -166,6 +175,7 @@ def run_epoch(model, loader, optimizer, device) -> None:
 
 @torch.no_grad()
 def evaluate(model, loader, device) -> dict:
+    """Predict on ``loader`` (no grad); return accuracy, macro-F1 and per-class F1."""
     model.eval()
     logits, labels = [], []
     for mrna, cnv, protein, y in loader:
@@ -184,6 +194,7 @@ def evaluate(model, loader, device) -> dict:
 
 
 def summarize(folds: list[dict]) -> dict:
+    """Mean / std over outer folds of test macro-F1 and accuracy, plus mean per-class F1."""
     f1 = np.array([row["test"]["f1_macro"] for row in folds])
     acc = np.array([row["test"]["accuracy"] for row in folds])
     per_class = np.array([row["test"]["f1_per_class"] for row in folds])

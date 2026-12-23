@@ -36,9 +36,12 @@ from oscar_utils import (  # noqa: E402
     run_oscar_fold,
     summarize,
 )
-from train_baselines_matched import MOXGATE_CONFIGS  # noqa: E402
-
 COHORT_KEYS = ("BRCA", "LUNG", "COADREAD")
+MOXGATE_CONFIGS = {
+    "BRCA": "configs/config_moxgate_brca.yaml",
+    "LUNG": "configs/config_moxgate_lung.yaml",
+    "COADREAD": "configs/config_moxgate_crc.yaml",
+}
 PROPOSED_REF = {
     "f1_macro": {"BRCA": 89.58, "LUNG": 96.16, "COADREAD": 91.16, "avg": 92.30},
     "accuracy": {"BRCA": 91.78, "LUNG": 96.19, "COADREAD": 91.88, "avg": 93.28},

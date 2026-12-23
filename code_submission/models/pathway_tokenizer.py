@@ -66,6 +66,11 @@ def load_pathway_sets(source: str) -> dict[str, set[str]]:
 # Curated RPPA antibody base name (uppercased, stripped of hyphens/underscores/phospho/TCPA suffix)
 # -> HGNC gene symbol(s). Multi-isoform antibodies map to their target paralogs so each
 # phospho-site/antibody receives independent learned edge weights into its pathways.
+# Hand-curated; reference annotation (MD Anderson RPPA core, distributed by GDC):
+# resources/gdc/TCGA_antibodies_descriptions.gencode.v36.tsv
+# (https://gdc.cancer.gov/about-data/gdc-data-processing/gdc-reference-files).
+# Paralog sets differ from that file for some pan/phospho antibodies (P38, P90RSK, JNK, PKC-pan, ...),
+# and the PDK1 antibody falls through to PDK1 although the reference target is PDPK1.
 RPPA_ALIAS_TO_GENES: dict[str, list[str]] = {
     "1433BETA": ["YWHAB"],
     "1433EPSILON": ["YWHAE"],

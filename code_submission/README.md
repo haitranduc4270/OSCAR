@@ -52,11 +52,6 @@ uv run python experiments/run_proposed.py --cohorts BRCA --out-dir /tmp/demo/pro
 ```
 
 ```bash
-# Bảng 5.8: baseline ngoài (MoXGATE, DeepMoIC, MoGCN, moBRCA-net), ghi vào lightning_logs/baselines_matched/brca_report.json
-uv run python -m train.baselines_matched --cohort BRCA --models moxgate,deepmoic,mogcn,mobrca
-```
-
-```bash
 # Bảng 5.9: Hallmark (proposed, chỉ đổi từ điển Pathformer → 50 pathway Hallmark), BRCA ra 80.53±4.81
 # (fold 5 train hơn 100 epoch nên có thể lệch nhẹ: index_add_ trên GPU không tất định)
 uv run python experiments/run_proposed.py --pathway-db hallmark --cohorts BRCA --out-dir /tmp/demo/proposed_hallmark
@@ -109,7 +104,6 @@ Per-class F1 của Bảng B.2 nằm trong `summary.f1_per_class_mean` của `res
 | Bảng          | Script                                                      | Khóa kết quả                                           | Model                                                       |
 | ------------- | ----------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------- |
 | 5.8–5.15, B.2 | `run_proposed.py`                                           | `proposed`                                             | `proposed.py`                                               |
-| 5.8           | `train.baselines_matched`                                   | `moxgate`, `deepmoic`, `mogcn`, `mobrca`               | `baselines/`                                                |
 | 5.9           | `run_proposed.py --pathway-db hallmark`, `run_tokenizer.py` | `proposed` (trong `proposed_hallmark`), `vit_chunk_64` | `proposed.py`, `vit_chunks.py`                              |
 | 5.10          | `run_branches.py`                                           | `no_residual`, `no_pathway`                            | `no_residual.py`, `no_pathway.py`                           |
 | 5.11, B.1     | `run_suite.py`, `run_single_omic.py`                        | `concat`, `mrna_only`, `cnv_only`, `rppa_only`         | `concat.py`, `single_omic.py`                               |
